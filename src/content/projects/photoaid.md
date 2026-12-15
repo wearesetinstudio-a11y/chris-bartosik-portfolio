@@ -27,7 +27,7 @@ year: 2026
 liveLabel: photoaid.com
 liveUrl: https://photoaid.com/
 overviewLabel: Intro
-overviewTitle: Scaling a Global Leader in Biometric Photography
+overviewTitle: Scaling a global leader in biometric photography
 overviewText: >-
   During my four years at PhotoAiD, I led user research, interface design, and
   optimization for our flagship biometric mobile application. Built on
@@ -57,7 +57,7 @@ overviewText: >-
   iterative funnel optimizations.
 sections:
   - label: Scalability
-    title: Functional Design System and Multi-Brand Architecture
+    title: Functional Design System and multi-brand architecture
     text: >-
       Rapid business growth prompted a strategic expansion into the US market
       leveraging our sub-brand, Passport Photo Online (PPO), which carried
@@ -85,7 +85,7 @@ sections:
       eliminated cross-brand design debt.
     afterGroup: 1
   - label: Camera UX
-    title: Advanced Gyroscope-Driven Camera Assistance
+    title: Advanced gyroscope-driven camera assistance
     text: >-
       The camera screen represented the most critical touchpoint in the
       application, as initial framing quality directly dictates government
@@ -110,7 +110,7 @@ sections:
       accelerating overall order fulfillment.
     afterGroup: 2
   - label: Onboarding & Conversion
-    title: Dynamic Onboarding and Streamlined Document Selection
+    title: Dynamic onboarding and streamlined document selection
     text: >-
       The initial seconds following app launch were vital for trust acquisition,
       yet the legacy onboarding funnel presented two critical conversion
@@ -139,7 +139,7 @@ sections:
       conversion.
     afterGroup: 3
   - label: Product Page Optimization
-    title: Unprecedented Funnel Expansion That Optimizes Conversion and User
+    title: Unprecedented funnel expansion that optimizes conversion and user
       Experience
     text: >-
       One of the most surprising yet highly effective solutions in the
@@ -162,7 +162,7 @@ sections:
       changer that substantially lifted downstream conversion.
     afterGroup: 4
   - label: Checkout Optimization and A/B Testing
-    title: Iterative Validation and Friction Mitigation in Checkout Flows
+    title: Iterative validation and friction mitigation in checkout flows
     text: >-
       The checkout funnel stood as our primary optimization focal point,
       undergoing continuous operational testing over a four-year cycle. During
@@ -197,7 +197,7 @@ sections:
       peak purchasing moments directly maximize business revenue.
     afterGroup: 5
   - label: Summary
-    title: Key Product Takeaways and Measurable Business Impact
+    title: Key product takeaways and measurable business impact
     text: >-
       Over four years, scaling and optimizing the PhotoAiD application required
       a continuous balance between complex artificial intelligence engineering

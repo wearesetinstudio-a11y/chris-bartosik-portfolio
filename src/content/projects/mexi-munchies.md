@@ -1,5 +1,5 @@
 ---
-title: MexiMunchies Rebranding
+title: MexiMunchies rebranding
 client: MexiMunchies
 tags:
   - Brand Design
@@ -20,7 +20,7 @@ industry: "FMCG, E-commerce"
 market: Panama
 year: 2026
 overviewLabel: Context
-overviewTitle: A Taste of Mexico in Every Bite!
+overviewTitle: A taste of Mexico in every bite!
 overviewText: |-
   The snack market is saturated with loud, disposable visuals that fail to build lasting connections. My objective was to give MexiMunchies robust visual and strategic foundations. Moving away from scattered graphics, I crafted a cohesive identity that preserves its authentic social media energy while establishing the credibility required for retail growth and long-term partnerships.
 sections:

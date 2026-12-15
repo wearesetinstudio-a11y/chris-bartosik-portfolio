@@ -66,34 +66,34 @@ export const dictionary = {
 			s1Title: 'Product Design',
 			s1Intro:
 				'I design digital products built around real business goals. Over the last five years I have worked on mobile apps, websites, design systems, and custom IoT interfaces. My work focuses on solving actual user problems while driving measurable business growth.',
-			s1F1Title: 'Research and User Testing',
+			s1F1Title: 'Research and user testing',
 			s1F1Body:
 				'Before jumping into layouts, I need to understand how people actually interact with a product. I run AB tests, user interviews, and behavioral observations using tools like Hotjar and Clarity. Every design choice is backed by real user data rather than guesswork.',
-			s1F2Title: 'Flows and Structure',
+			s1F2Title: 'Flows and structure',
 			s1F2Body:
 				'A good product starts with logic, not decoration. I map out user journeys and build early wireframes to make sure the core structure works smoothly. Once the foundation is solid, I scale it up into clean, accessible interfaces and reusable design systems.',
-			s1F3Title: 'Motion and Micro-interactions',
+			s1F3Title: 'Motion and micro-interactions',
 			s1F3Body:
 				'Details shape how a product feels in daily use. I create subtle UI feedback and interactive components in Rive and Lottie to guide users naturally through the interface. Good motion is never just eye candy, it makes the entire experience feel responsive and intuitive.',
 			s2Title: 'Brand Design',
 			s2Intro:
 				'My approach to brand design comes straight from my background in UX and product. Instead of treating branding as a purely visual exercise, I build identities as practical business tools designed to increase company value and revenue.',
-			s2F1Title: 'Business and Customer Research',
+			s2F1Title: 'Business and customer research',
 			s2F1Body:
 				'Every brand project starts with deep research into business goals and customer behavior. I analyze how a brand communicates across different touchpoints, from websites to Instagram and social channels, to spot friction and define what the audience truly needs.',
-			s2F2Title: 'Identity and Experience',
+			s2F2Title: 'Identity and experience',
 			s2F2Body:
 				'Once the strategy is clear, I translate those insights into cohesive visual systems. I design brands across all touchpoints so that every element works together consistently. The goal is simple, to create a memorable customer experience that performs in the real market.',
 			s3Title: 'Design Engineering',
 			s3Intro:
 				'I bridge the gap between design and development by taking products from an initial concept all the way to live code. Understanding how things are built allows me to ship faster and push visual polish much further.',
-			s3F1Title: 'AI-Assisted Code and No-Code',
+			s3F1Title: 'AI-assisted code and no-code',
 			s3F1Body:
 				'Today I rely heavily on AI-assisted workflows using Cursor and Claude, alongside Figma layers, to build everything from functional prototypes to production websites. I also have extensive hands-on experience with Webflow and Framer, which gives me a deep understanding of web limitations, layouts, and performance.',
-			s3F2Title: 'Analytics and Iteration',
+			s3F2Title: 'Analytics and iteration',
 			s3F2Body:
 				'Shipping a website is only half the job. I connect analytics tools like Google Analytics to track how visitors behave after launch. When I spot anomalies or drop-offs, I adjust the interface and refine the experience based on real traffic data.',
-			s3F3Title: 'Developer Collaboration',
+			s3F3Title: 'Developer collaboration',
 			s3F3Body:
 				'Because I understand code and have worked closely with engineers across different tech stacks for years, handoffs are smooth and practical. When I deliver a working front-end foundation, developers can focus on heavy logic while I fine-tune micro-interactions and every visual detail.',
 		},

@@ -1,5 +1,5 @@
 ---
-title: Bar Turysta Rebrand
+title: Bar Turysta rebrand
 client: Bar Turysta
 tags:
   - Brand Design

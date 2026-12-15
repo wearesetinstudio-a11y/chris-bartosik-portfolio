@@ -1,5 +1,5 @@
 ---
-title: Web Platform for Control System Provider
+title: Web platform for control system provider
 client: NRV Control Systems
 tags:
   - Motion
@@ -19,7 +19,7 @@ video: /portfolio/nrv-web/cover.webm
 heroImage: /portfolio/nrv-web/bg.webp
 logo: /logos/nrv.svg
 clientLabel: Client
-heroSubtitle: Web Platform for Control System Provider
+heroSubtitle: Web platform for control system provider
 service: "UX/UI Design, SEO Optimization, Webflow Development & CMS"
 industry: "Security & Control Technology"
 market: Panama
@@ -28,56 +28,56 @@ year: 2026
 liveLabel: nrvsystems.com
 liveUrl: "https://www.nrvsystems.com/"
 overviewLabel: Overview
-overviewTitle: Evolving the Brand Identity into a Functional Digital Platform
+overviewTitle: Evolving the brand identity into a functional digital platform
 overviewText: |-
   My work with NRV Control Systems began with a comprehensive rebranding initiative. As Panama’s leading provider of physical security, access control, and building automation, the company needed a visual identity that accurately reflected its technical capability. While the new brand identity established a strong foundation, I quickly identified their legacy website as the primary bottleneck in client engagement.
   
   The existing site was outdated, visually disconnected from the new branding, and structured like an unorganized document repository. Rather than building confidence among corporate buyers, it created friction during early-stage research. I set out to bridge this gap by designing and developing a streamlined B2B web platform that translates brand authority into direct commercial inquiries.
 sections:
   - label: "Audit & Research"
-    title: Uncovering Usability Bottlenecks Through Stakeholder Audits
+    title: Uncovering usability bottlenecks through stakeholder audits
     text: |-
       I grounded my design process in hard facts by conducting a complete UX audit alongside structured interviews with NRV’s executive leadership, sales engineers, and long-standing B2B clients. This diagnostic phase revealed critical usability breakdowns. The navigation was fragmented, forcing visitors through confusing paths just to locate basic product specification sheets.
       
       My review of GA4 analytics confirmed that incoming traffic was dropping off without converting. The site functioned as a passive brochure rather than an active sales channel. I restructured the entire information architecture to resolve navigation errors, establish intuitive user paths, and ensure every page encourages direct business inquiries.
     afterGroup: 1
   - label: Information Architecture
-    title: Restructuring Technical Catalogs Around User Mental Models
+    title: Restructuring technical catalogs around user mental models
     text: |-
       NRV’s catalog contains hundreds of specialized security products that were previously listed under raw factory model numbers. For procurement managers searching for specific capabilities, these codes created immediate confusion and led to high bounce rates. I needed a logical taxonomy that could transform this technical inventory into an accessible structure.
       
       I ran card sorting sessions with target B2B buyers to map out how they naturally categorize equipment during sourcing. Based on their input, I replaced internal model codes with functional groups—such as clustering currency equipment under Contadoras. I backed this structure with clean category cards that explain product application at a glance.
     afterGroup: 2
   - label: Product Page UX
-    title: Balancing Technical Spec Density with Constant Conversion Triggers
+    title: Balancing technical spec density with constant conversion triggers
     text: |-
       Security product pages require dense technical tables, compliance standards, and physical dimensions. On the legacy site, long specification lists pushed the inquiry option entirely off the screen. As buyers scrolled through mechanical details, they lost sight of the contact button, which severely reduced direct sales leads.
       
       I resolved this by designing a desktop split-screen product page layout. The left pane remains pinned while scrolling, keeping the product title, a brief summary, three core business benefits, and a high-contrast inquiry CTA continuously visible. The right pane scrolls smoothly through technical data and hardware photography, ensuring buyers can review detailed specifications without losing access to the sales team.
     afterGroup: 3
   - label: Device Strategy
-    title: Aligning Desktop-First UX with B2B Procurement Workflows
+    title: Aligning desktop-first UX with B2B procurement workflows
     text: |-
       While agencies routinely default to a mobile-first approach, I verified user intent before choosing my design strategy. GA4 metrics and user interviews revealed a consistent pattern: enterprise buyers, system architects, and engineers evaluate access control hardware during business hours from desktop computers at their workstations.
       
       Forcing complex spec grids into narrow mobile layouts created unnecessary friction for these professional users. I intentionally prioritized a Desktop-First methodology tailored for multi-monitor office environments. This spacious layout allowed me to organize complex parameter tables, side-by-side spec views, and clear visual hierarchies designed specifically for corporate evaluation processes.
     afterGroup: 4
   - label: SEO Strategy
-    title: Disavowing Toxic Backlinks to Reclaim Local Search Authority
+    title: Disavowing toxic backlinks to reclaim local search authority
     text: |-
       During my technical audit, I uncovered a severe SEO defect paralyzing the domain. The legacy site had accumulated thousands of spam backlinks from irrelevant international locations, including Singapore, Russia, and Saudi Arabia. This low-quality global traffic diluted NRV’s domain authority and severely damaged its search rankings within Panama.
       
       I executed a comprehensive link disavow process to eliminate these toxic sources and rebuild search engine trust. Following the cleanup, I established a localized SEO framework focused on Panamanian business queries. I launched an engineering-focused B2B blog addressing regional security challenges and fully updated all site metadata to secure domain authority locally.
     afterGroup: 5
   - label: AI Readiness
-    title: Structuring Product Infrastructure for AI-Driven Discovery
+    title: Structuring product infrastructure for AI-driven discovery
     text: |-
       Standard SEO practices are no longer sufficient as corporate buyers and engineers increasingly use AI assistants and Large Language Models to research equipment specifications. NRV’s legacy site structure was unreadable to modern AI crawlers, locking them out of this rapidly growing search channel.
       
       I future-proofed NRV’s digital architecture by deploying structured llms.txt files across the domain root. This technical implementation presents their complex product taxonomy in a clean format optimized for machine processing. As a result, AI discovery tools can accurately parse NRV’s catalog and recommend their access control solutions to corporate clients searching online.
     afterGroup: 6
   - label: "Results & Impact"
-    title: Capturing Local Market Share with Measurable Inquiry Growth
+    title: Capturing local market share with measurable inquiry growth
     text: |-
       The overhaul of NRV Control Systems’ digital platform generated immediate commercial results. Unqualified global traffic dropped away, establishing Panama as the indisputable primary source of incoming site visits. The new platform directly connects with local decision-makers managing commercial and public infrastructure projects.
       

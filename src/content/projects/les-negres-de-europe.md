@@ -1,5 +1,5 @@
 ---
-title: Les Negres de Europe
+title: Les negres de Europe
 client: Les Negres de Europe
 tags: ['AI Direction', 'Motion']
 categories: ['ai-direction', 'motion']

@@ -1,5 +1,5 @@
 ---
-title: The Pole Who Documented Panama's National Symbol
+title: The Pole who documented Panama's national symbol
 client: Self-initiated Project
 tags:
   - AI Direction
@@ -14,14 +14,14 @@ comingSoon: false
 video: /portfolio/warszewicz/cover.mp4
 heroImage: /portfolio/warszewicz/bg.webp
 clientLabel: Client
-heroSubtitle: The Pole Who Documented Panama's National Symbol
+heroSubtitle: The Pole who documented Panama's national symbol
 service: Video Production, Motion Design, AI Art Direction
 industry: Culture, History, Education
 market: Poland / Panama
 tools: Midjourney, Kling, Seedance, Magnific AI
 year: 2026
 overviewLabel: Context
-overviewTitle: The Pole Who Documented Panama's National Symbol
+overviewTitle: The Pole who documented Panama's national symbol
 overviewText: |-
   Józef Warszewicz was a 19th-century Polish botanist and explorer who braved extreme conditions across Central America. Despite the technological limits of his era, he documented thousands of plant species unknown to Europe, becoming a central figure in global botany. His research introduced the world to unique orchid species that remain a point of national pride for Panama today. I created a short historical video to honor his legacy and raise awareness of this unique connection between Poland and Panama. Instead of relying on dry textbook formats, I translated this history into the language of modern digital media. By combining generative AI tools, cinematic tropical imagery, and archival notes, I built a visual piece that immediately captures attention and bridges two distant worlds.
 overviewYoutube: 'https://youtu.be/J7tUKIalQow'

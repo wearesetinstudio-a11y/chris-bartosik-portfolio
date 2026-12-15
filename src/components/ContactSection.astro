@@ -304,6 +304,12 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 			overflow: visible;
 		}
 
+		/* Press roll needs a clipped 1-line viewport or both copies show stacked. */
+		.contact-social__link.is-pressed .contact-social__label-wrap {
+			height: 1.5em;
+			overflow: hidden;
+		}
+
 		.contact-social__link:not(.is-pressed) .contact-social__roll {
 			transform: none !important;
 		}

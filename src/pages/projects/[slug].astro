@@ -51,7 +51,6 @@ const clientLabel = data.clientLabel;
 const heroImage = withPublicAssetVersion(data.heroImage || heroBackground);
 const year = data.year;
 const logo = data.logo ?? '';
-const service = data.service ?? '';
 const industry = data.industry ?? '';
 const market = data.market ?? '';
 const tools = data.tools ?? '';
@@ -126,7 +125,6 @@ type InfoRow = {
 };
 
 const infoRows = [
-	service ? { label: 'role', value: service, fieldKey: 'service' } : null,
 	client ? { label: 'client', value: client, fieldKey: 'client' } : null,
 	market ? { label: 'market', value: market, fieldKey: 'market' } : null,
 	liveUrl
@@ -220,7 +218,7 @@ const navItems: SidebarNavItem[] = [
 						) : null
 					}
 
-					<div class="project-page__content flex min-w-0 flex-col gap-20 pt-24 pb-20 md:gap-28 md:pt-36 md:pb-24 lg:gap-36 lg:pt-48 lg:pb-24">
+					<div class="project-page__content flex min-w-0 flex-col gap-20 pt-12 pb-20 md:gap-28 md:pt-36 md:pb-24 lg:gap-36 lg:pt-48 lg:pb-24">
 						{
 							showOverview ? (
 								<ProjectOverviewSection
@@ -343,7 +341,7 @@ const navItems: SidebarNavItem[] = [
 
 	.project-page__body {
 		--project-grid-pad: var(--page-gutter);
-		background: #fafafa;
+		background: #ffffff;
 		min-width: 0;
 		max-width: 100%;
 		overflow-x: clip;
@@ -356,7 +354,7 @@ const navItems: SidebarNavItem[] = [
 	}
 
 	.project-page__content {
-		background: #fafafa;
+		background: #ffffff;
 		padding-left: var(--project-grid-pad);
 		padding-right: var(--project-grid-pad);
 	}
@@ -373,9 +371,20 @@ const navItems: SidebarNavItem[] = [
 			overflow: visible;
 		}
 
-		.project-page__layout {
+		.project-page__layout:has(.project-sidebar) {
+			display: grid;
+			grid-template-columns: 14rem minmax(0, 1fr);
+			column-gap: 8rem;
 			align-items: stretch;
 			overflow: visible;
+			/* Match the previous left gutter on both sides */
+			padding-left: var(--page-gutter);
+			padding-right: var(--page-gutter);
+		}
+
+		.project-page__layout:has(.project-sidebar) .project-page__content {
+			padding-left: 0;
+			padding-right: 0;
 		}
 	}
 

@@ -1,5 +1,5 @@
 ---
-title: Brand Identity for See More Logistics
+title: Brand identity for See More Logistics
 client: See More Logistics
 tags:
   - Brand Design

@@ -181,7 +181,7 @@ const hasBody = hasTitle || hasText;
 		letter-spacing: var(--letter-spacing-ui);
 		color: #131415;
 		margin-top: 0;
-		margin-bottom: 1.5rem;
+		margin-bottom: var(--copy-from-title-gap);
 		width: 100%;
 		max-width: 100%;
 	}
@@ -204,7 +204,7 @@ const hasBody = hasTitle || hasText;
 
 	.project-content-block__copy {
 		color: rgba(0, 0, 0, 0.7);
-		gap: 1.75rem;
+		gap: var(--copy-paragraph-gap);
 	}
 
 	@media (min-width: 768px) {
@@ -213,11 +213,7 @@ const hasBody = hasTitle || hasText;
 		}
 
 		.project-content-block__heading {
-			margin-bottom: 1.5rem;
-		}
-
-		.project-content-block__copy {
-			gap: 2rem;
+			margin-bottom: var(--copy-from-title-gap);
 		}
 	}
 

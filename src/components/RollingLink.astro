@@ -35,7 +35,7 @@ const text =
 const isFooter = variant === 'footer';
 
 const lineClass = isFooter
-	? 'site-footer__roll-line flex h-[1.35em] items-center leading-none uppercase'
+	? 'site-footer__roll-line flex h-[1.35em] min-w-0 items-center overflow-hidden text-ellipsis whitespace-nowrap leading-none uppercase'
 	: inverted
 		? 'flex h-[1.5em] items-center leading-none text-[1.05rem] font-semibold uppercase text-black'
 		: 'flex h-[1.5em] items-center leading-none text-[1.05rem] font-semibold uppercase text-setin-fg';
@@ -54,10 +54,10 @@ const lineClass = isFooter
 		underlined && 'rolling-link--underlined',
 	]}
 >
-	<span class="rolling-link__label relative inline-block min-w-0">
-		<div class:list={['flex flex-col overflow-hidden', isFooter ? 'h-[1.35em]' : 'h-[1.5em]']}>
+	<span class:list={['rolling-link__label relative min-w-0', isFooter ? 'block flex-1' : 'inline-block']}>
+		<div class:list={['flex flex-col overflow-hidden', isFooter ? 'h-[1.35em] min-w-0' : 'h-[1.5em]']}>
 			<div
-				class="flex flex-col transition-transform duration-300 ease-in group-hover:-translate-y-1/2 group-hover:duration-[450ms] group-hover:ease-out"
+				class="flex min-w-0 flex-col transition-transform duration-300 ease-in group-hover:-translate-y-1/2 group-hover:duration-[450ms] group-hover:ease-out"
 			>
 				<span
 					class={lineClass}
@@ -79,12 +79,12 @@ const lineClass = isFooter
 			</div>
 		</div>
 		{
-			underlined && (
+			underlined && !isFooter ? (
 				<span
 					class="rolling-link__underline absolute left-0 top-[calc(100%+0.15em)] h-[1.5px] w-full origin-left scale-x-100 bg-current transition-transform duration-300 ease-out group-hover:origin-right group-hover:scale-x-0"
 					aria-hidden="true"
 				/>
-			)
+			) : null
 		}
 	</span>
 
@@ -107,6 +107,15 @@ const lineClass = isFooter
 			</svg>
 		) : null
 	}
+
+	{
+		underlined && isFooter ? (
+			<span
+				class="rolling-link__underline rolling-link__underline--footer absolute left-0 right-0 top-[calc(50%+0.85em)] h-[1.5px] origin-left scale-x-100 bg-current transition-transform duration-300 ease-out group-hover:origin-right group-hover:scale-x-0"
+				aria-hidden="true"
+			/>
+		) : null
+	}
 </a>
 
 <style is:global>
@@ -115,6 +124,9 @@ const lineClass = isFooter
 		flex-direction: row;
 		align-items: center;
 		gap: 0.5em;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
 		min-height: 44px;
 		height: 44px;
 		justify-content: flex-start;
@@ -151,6 +163,12 @@ const lineClass = isFooter
 	}
 
 	.rolling-link--footer .site-footer__roll-line {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 		font-size: inherit;
 		font-weight: 500;
 		letter-spacing: 0.06em;
@@ -190,7 +208,16 @@ const lineClass = isFooter
 		text-decoration: none;
 	}
 
+	.rolling-link--footer.rolling-link--underlined {
+		position: relative;
+	}
+
 	.rolling-link__underline {
 		pointer-events: none;
+	}
+
+	.rolling-link__underline--footer {
+		/* Span text + gap + arrow so the stroke ends with the icon */
+		width: auto;
 	}
 </style>

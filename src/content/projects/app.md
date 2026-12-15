@@ -1,5 +1,5 @@
 ---
-title: Agencia Panamá Pacífico Rebranding
+title: Agencia Panamá Pacífico rebranding
 client: Agencia Panamá Pacífico
 tags:
   - Brand Design
@@ -14,56 +14,56 @@ comingSoon: false
 video: /portfolio/app/Cover.webm
 heroImage: /portfolio/app/bg.webp
 clientLabel: Client
-heroSubtitle: "A New Visual Identity for Panama’s Premier Free Trade Zone Authority"
+heroSubtitle: "A new visual identity for Panama’s premier free trade zone authority"
 service: rebranding
 industry: Government Sector, Special Economic Zones, Public Administration
 market: Panama
 tools: Brand Strategy, Visual Identity, Art Direction
 year: 2025
 overviewLabel: Context
-overviewTitle: Rebranding a Key Government Hub for International Investment
+overviewTitle: Rebranding a key government hub for international investment
 overviewText: |-
   Agencia Panamá Pacífico is the state authority managing the Panama Pacífico Special Economic Area, a primary business and logistics hub in Latin America. By offering competitive tax incentives and dedicated infrastructure, the zone attracts global companies such as Dell and Huawei.
 
   The agency's identity had remained untouched for over twenty years. As the zone expanded, this legacy visual presence failed to reflect modern market standards, projecting a rigid bureaucratic image rather than an agile business partner. I was brought in to design a contemporary visual identity that reflects the organization's operational standard.
 sections:
   - label: Challenge
-    title: Moving from Bureaucratic Stereotypes to Business Partnership
+    title: Moving from bureaucratic stereotypes to business partnership
     text: |-
       My initial audit revealed that the legacy identity suffered from a lack of standardization, poor visual contrast, and obsolete social media layouts. This rigid aesthetic reinforced investor fears of bureaucratic friction, hindering effective promotion.
 
       Based on these findings, I defined the core rebrand objective: shifting from a conventional public office model to an agile, corporate-grade entity. My goal was to balance state authority with business efficiency, while highlighting the zone’s unique green and sustainable environment.
     afterGroup: 1
   - label: Symbol
-    title: Merging Panama’s Geography with Fluid Administrative Processes
+    title: Merging Panama’s geography with fluid administrative processes
     text: |-
       I approached the logo redesign by seeking a geometry that conveys authority without rigidity. I designed the resulting symbol using two cylindrical wave lines that shape the geographic outline of Panama. The inward fluid movement represents the zone's status as a central hub for regional and global trade.
 
       The underlying circular geometry references a roundtable—a symbol of governance, administrative continuity, and institutional partnership. I paired the mark with a functional wordmark crafted for both primary and secondary layouts to ensure versatility across applications.
     afterGroup: 2
   - label: System
-    title: Accessible Typography and a Sustainable Color Palette
+    title: Accessible typography and a sustainable color palette
     text: |-
       For typography, I selected Ubuntu Sans. Its rounded letterforms complement the fluid wave motif of the symbol, balancing corporate structure with an approachable aesthetic.
 
       I replaced the former low-contrast palette with a structured system based on two distinct greens: Forest Green and Lime Green. This update eliminated digital accessibility issues while highlighting the natural environment of the zone. Additionally, I introduced a dynamic wave line as a core supporting graphic asset across all brand touchpoints.
     afterGroup: 3
   - label: Strategy
-    title: A Shared Motto Building Community and Alignment
+    title: A shared motto building community and alignment
     text: |-
       To anchor the brand positioning, I introduced the core motto “Todos somos Panamá Pacífico”. The tagline utilizes Ubuntu Sans Condensed with italicized accents to create a distinct visual treatment within the typography system.
 
       This messaging pivots the narrative from an isolated government entity to an inclusive ecosystem uniting investors, businesses, and residents. The motto was integrated across all official communications and promotional materials.
     afterGroup: 4
   - label: Communication
-    title: Standardizing Digital Channels for Corporate Audiences
+    title: Standardizing digital channels for corporate audiences
     text: |-
       Prior to finalizing the brand guidelines, I created a standardized social media template framework. I replaced disjointed posts with clean, structured grid systems focused on clarity and professionalism.
 
       As a result, the agency’s digital communication aligned with the expectations of corporate decision-makers, effectively balancing business incentives with lifestyle benefits in the zone.
     afterGroup: 5
   - label: Summary
-    title: Comprehensive Brandbook and Strategic Framework
+    title: Comprehensive brandbook and strategic framework
     text: |-
       The project concluded with my delivery of a complete Brandbook and strategic framework. I documented brand positioning, core values, tone of voice guidelines, and technical specifications for logo usage, color palettes, and typography.
 

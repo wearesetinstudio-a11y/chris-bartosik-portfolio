@@ -1,5 +1,5 @@
 ---
-title: Avendin Branding
+title: Avendin branding
 client: Avendin
 tags:
   - Brand Design
@@ -15,42 +15,42 @@ video: /portfolio/avendin/Cover.webm
 heroImage: /portfolio/avendin/bg.webp
 logo: /logos/avendin.svg
 clientLabel: Client
-heroSubtitle: High-Tech Brand Identity for Panama’s Smart Vending Provider
+heroSubtitle: High-tech brand identity for Panama’s smart vending provider
 service: "Brand Strategy, Visual Identity, Branding"
 industry: "Vending & Smart Retail"
 market: Panama
 tools: Figma
 year: 2026
 overviewLabel: Overview
-overviewTitle: Establishing a New Smart Retail Brand in Panama
+overviewTitle: Establishing a new smart retail brand in Panama
 overviewText: |-
   Panama’s snack and beverage distribution relied on traditional retail setups for years. Recognizing an emerging gap, the founders of Snacks Lovers Pty and Mexi Munchies established Avendin to import high-tech vending hardware directly from the USA and Asia. Starting from a blank slate, the business required a positioning system that would assert its technical capability and secure immediate authority in the region.
   
   Analyzing their commercial model revealed a distinct communication challenge. While end-consumers buy the items inside the machine, the primary business decision-makers are facility managers, shopping center owners, real estate developers, and public administrators. Rather than a loud consumer graphic layer, I created a restrained and business-focused visual identity that builds institutional trust during B2B lease negotiations.
 sections:
   - label: Research
-    title: Defining the B2B Target Audience Through Focused Workshops
+    title: Defining the B2B target audience through focused workshops
     text: |-
       Due to the absence of baseline market research, I initiated the project with stakeholder interviews and an intensive brand sprint alongside the founders. I mapped out the operational requirements of commercial real estate directors and public institution managers, using visual moodboards and competitive auditing to establish the strategic boundaries for the new identity.
       
       Building on these findings, I determined that the brand framework had to communicate technological sophistication, reliability, and modern engineering. Instead of generic decorative graphics, I centered the system on operational facts: zero upfront investment ($0.00 USD) for property managers, full maintenance coverage, and TCN High-Tech machine hardware. This direction positioned Avendin as an infrastructure partner rather than a simple machine operator.
     afterGroup: 1
   - label: Mark
-    title: Custom Typography Designed for Technical Precision
+    title: Custom typography designed for technical precision
     text: |-
       Vending operators routinely rely on repetitive snack or cup illustrations. I bypassed these visual tropes to focus on the typographic potential of the name AVENDIN, constructing a clean mark with a distinct industrial edge.
       
       Translating this concept into letterforms, I implemented a calculated mix of uppercase and lowercase shapes. The characters A, V, D, and I use uppercase proportions, while E and N feature lowercase geometry. This balance gave me exact control over letter spacing and internal counter-forms. To solidify the technical character, I applied 65-degree diagonal cuts to the letters A and E, providing a dynamic visual signature while maintaining high legibility.
     afterGroup: 2
   - label: System
-    title: High-Contrast Palette and Digital Typographic Layouts
+    title: High-contrast palette and digital typographic layouts
     text: |-
       Building a complete visual system required tools that reinforce high-tech capability. I specified Instrument Sans as the primary typeface due to its structural clarity across digital displays, technical spec sheets, and printed pitch decks.
       
       The color system relies on deep background tones—Deep Nebula (#0D002E) and Urban Graphite (#373340)—to establish a solid technical foundation. I contrasted these with Signal Violet (#8B64FF) and Pure Light (#FFFFFF) to highlight key performance metrics. The resulting color hierarchy projects transparency and clarity, ensuring B2B proposals remain easy to digest for corporate clients.
     afterGroup: 3
   - label: Results
-    title: Market Entry Success and Stronger Corporate Trust
+    title: Market entry success and stronger corporate trust
     text: |-
       Translating business goals into a structured brand identity enabled Avendin to enter the market as an established infrastructure provider. Removing graphic clutter and focusing on technical reliability helped the company open doors to high-tier commercial locations.
       

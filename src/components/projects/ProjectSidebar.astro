@@ -62,7 +62,7 @@ const { items } = Astro.props;
 </aside>
 
 <!-- Mobile collapsible section dropdown list (fixed to bottom) -->
-<div class="project-sidebar-mobile fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 px-[var(--page-gutter)] backdrop-blur-md transition-all duration-500 lg:hidden" data-project-sidebar-mobile>
+<div class="project-sidebar-mobile fixed inset-x-0 bottom-0 z-40 border-t border-black/[0.06] bg-white/95 px-[var(--page-gutter)] backdrop-blur-md transition-all duration-500 lg:hidden" data-project-sidebar-mobile>
 	<div
 		id="project-mobile-dropdown"
 		class="project-sidebar-mobile__dropdown grid grid-rows-[0fr] border-b border-transparent transition-[grid-template-rows,border-color,opacity] duration-300 ease-in"
@@ -75,17 +75,17 @@ const { items } = Astro.props;
 						<a
 							href={`#${item.id}`}
 							class:list={[
-								'project-sidebar-mobile__link group flex items-baseline gap-2 text-[0.9rem] transition-colors duration-200',
+								'project-sidebar-mobile__link group flex items-baseline gap-2 transition-colors duration-200',
 								idx === 0 && 'is-active',
 							]}
 							data-section-target={item.id}
 							data-project-section={item.sectionIndex != null ? item.sectionIndex : undefined}
 						>
-							<span class="project-sidebar-mobile__link-num font-semibold text-black/40 transition-colors duration-200 group-hover:text-black group-[.is-active]:text-black">
+							<span class="project-sidebar-mobile__link-num text-black/40 transition-colors duration-200 group-hover:text-black group-[.is-active]:text-black">
 								{item.num}
 							</span>
 							<span class="project-sidebar-mobile__link-sep text-black/40 group-[.is-active]:text-black">/</span>
-							<span class="project-sidebar-mobile__link-label font-semibold lowercase tracking-[0.02em] text-black/40 transition-colors duration-200 group-hover:text-black group-[.is-active]:text-black">
+							<span class="project-sidebar-mobile__link-label lowercase text-black/40 transition-colors duration-200 group-hover:text-black group-[.is-active]:text-black">
 								[
 								{item.isOverview ? (
 									<span
@@ -110,7 +110,7 @@ const { items } = Astro.props;
 
 	<button
 		type="button"
-		class="project-sidebar-mobile__trigger flex w-full items-center justify-between py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] text-left text-[0.95rem] font-semibold tracking-[0.02em] text-black transition-colors"
+		class="project-sidebar-mobile__trigger flex w-full items-center justify-between py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] text-left text-black transition-colors"
 		aria-expanded="false"
 		aria-controls="project-mobile-dropdown"
 		data-mobile-nav-trigger
@@ -146,80 +146,54 @@ const { items } = Astro.props;
 <style>
 	@media (min-width: 1024px) {
 		.project-sidebar {
-			position: absolute;
-			top: 0;
-			bottom: 0;
-			/* Site grid gutter — same left edge as See live / page chrome */
-			left: var(--page-gutter);
+			position: relative;
 			z-index: 30;
-			width: max-content;
+			width: 100%;
 			/* Match content top padding so 01 sits level with overview */
 			padding: 12rem 0 6rem;
 			box-sizing: border-box;
-			pointer-events: none;
 			overflow: visible;
 		}
 
 		.project-sidebar__inner {
 			position: sticky;
-			/* Starts at 01; after scrolling past, sticks mid-viewport */
 			top: max(6.5rem, calc(50vh - 8rem));
-			width: max-content;
-			max-width: none;
+			width: 100%;
 			display: block;
-			pointer-events: none;
-			overflow: visible;
 		}
 
 		.project-sidebar__nav {
-			--pill-ease: cubic-bezier(0.4, 0, 0.2, 1);
-			--pill-duration: 0.28s;
-			--pill-pad: 1.55rem;
 			display: flex;
 			flex-direction: column;
 			align-items: stretch;
 			gap: 0;
-			width: max-content;
-			min-width: 3.75rem;
-			max-width: none;
+			width: 100%;
 			margin: 0;
-			/* Equal inset on all sides — numbers stay put on expand */
-			padding: var(--pill-pad);
-			border-radius: 20px;
-			background: #ffffff;
-			box-shadow: 0 1px 4px rgba(0, 0, 0, 0.012);
-			overflow: hidden;
-			pointer-events: auto;
-			flex-shrink: 0;
-			transform-origin: left center;
-			transition: box-shadow var(--pill-duration) var(--pill-ease);
-		}
-
-		.project-sidebar__nav:hover,
-		.project-sidebar__nav:focus-within,
-		.project-sidebar__nav.is-expanded {
-			box-shadow: 0 1px 5px rgba(0, 0, 0, 0.015);
+			padding: 0;
+			background: transparent;
+			box-shadow: none;
+			overflow: visible;
 		}
 
 		.project-sidebar__link {
 			display: flex;
 			align-items: baseline;
 			justify-content: flex-start;
-			gap: 0;
+			gap: 0.4rem;
 			flex: 0 0 auto;
 			width: 100%;
 			min-width: 0;
-			padding-block: 0.65rem;
-			font-size: 0.92rem;
-			font-weight: 600;
-			line-height: 1.2;
-			letter-spacing: 0.01em;
+			padding-block: 0.55rem;
+			font-family: inherit;
+			font-size: var(--body-text-size);
+			font-weight: var(--body-text-weight);
+			line-height: var(--body-text-lh);
+			letter-spacing: 0;
 			text-decoration: none;
 			color: rgba(0, 0, 0, 0.28);
-			white-space: nowrap;
-			transition:
-				color 0.2s var(--pill-ease),
-				gap var(--pill-duration) var(--pill-ease);
+			white-space: normal;
+			overflow-wrap: break-word;
+			transition: color 0.2s ease;
 		}
 
 		.project-sidebar__link:first-child {
@@ -230,85 +204,57 @@ const { items } = Astro.props;
 			padding-bottom: 0;
 		}
 
-		.project-sidebar__link:not(:last-child) {
-			border-bottom: 1px solid rgba(0, 0, 0, 0.035);
-		}
-
-		.project-sidebar__nav:hover .project-sidebar__link,
-		.project-sidebar__nav:focus-within .project-sidebar__link,
-		.project-sidebar__nav.is-expanded .project-sidebar__link {
-			gap: 0.4rem;
-		}
-
 		.project-sidebar__num {
 			display: inline-block;
 			flex: 0 0 auto;
 			min-width: 2ch;
 			font-variant-numeric: tabular-nums;
-			font-weight: 600;
-			text-align: center;
+			text-align: left;
 		}
 
-		/* Stay in flow — animate open without shrinking/clipping names */
-		.project-sidebar__divider,
-		.project-sidebar__label {
+		.project-sidebar__divider {
 			display: inline-block;
 			flex: 0 0 auto;
-			max-width: 0;
-			opacity: 0;
-			overflow: hidden;
+			opacity: 1;
 			text-transform: lowercase;
 			white-space: nowrap;
 			vertical-align: baseline;
-			pointer-events: none;
-			transition:
-				max-width var(--pill-duration) var(--pill-ease),
-				opacity calc(var(--pill-duration) * 0.85) var(--pill-ease);
 		}
 
-		.project-sidebar__nav:hover .project-sidebar__divider,
-		.project-sidebar__nav:focus-within .project-sidebar__divider,
-		.project-sidebar__nav.is-expanded .project-sidebar__divider {
-			max-width: 1.5rem;
+		.project-sidebar__label {
+			display: inline;
+			flex: 1 1 auto;
+			min-width: 0;
 			opacity: 1;
-			pointer-events: auto;
-		}
-
-		.project-sidebar__nav:hover .project-sidebar__label,
-		.project-sidebar__nav:focus-within .project-sidebar__label,
-		.project-sidebar__nav.is-expanded .project-sidebar__label {
-			max-width: 20rem;
-			opacity: 1;
-			overflow: visible;
-			pointer-events: auto;
+			text-transform: lowercase;
+			overflow-wrap: break-word;
+			vertical-align: baseline;
 		}
 
 		.project-sidebar__label-text {
 			display: inline;
-			letter-spacing: 0.02em;
-			white-space: nowrap;
+			letter-spacing: 0;
 		}
 
 		.project-sidebar__link.is-active,
 		.project-sidebar__link:hover {
 			color: #131415;
 		}
-
-		.project-sidebar__link.is-active {
-			font-weight: 700;
-		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.project-sidebar__nav,
-		.project-sidebar__divider,
-		.project-sidebar__label {
-			transition: none;
-		}
+	.project-sidebar-mobile__trigger,
+	.project-sidebar-mobile__link {
+		font-family: inherit;
+		font-size: var(--body-text-size);
+		font-weight: var(--body-text-weight);
+		letter-spacing: 0;
+		line-height: var(--body-text-lh);
 	}
 
 	.project-sidebar-mobile__link-num,
-	.project-sidebar-mobile__current-num {
+	.project-sidebar-mobile__link-sep,
+	.project-sidebar-mobile__current-num,
+	.project-sidebar-mobile__current-sep {
 		display: inline-block;
 		flex: 0 0 auto;
 		flex-shrink: 0;
@@ -320,11 +266,12 @@ const { items } = Astro.props;
 	.project-sidebar-mobile__link.is-active .project-sidebar-mobile__link-sep,
 	.project-sidebar-mobile__link.is-active .project-sidebar-mobile__link-label {
 		color: #000000;
-		font-weight: 700;
+		font-weight: var(--body-text-weight);
 	}
 
 	.project-sidebar-mobile__chevron {
 		transform: rotate(180deg);
+		color: rgba(0, 0, 0, 0.45);
 	}
 
 	.project-sidebar-mobile.is-open .project-sidebar-mobile__chevron {
@@ -333,7 +280,7 @@ const { items } = Astro.props;
 
 	.project-sidebar-mobile.is-open .project-sidebar-mobile__dropdown {
 		grid-template-rows: 1fr;
-		border-color: rgba(0, 0, 0, 0.1);
+		border-color: rgba(0, 0, 0, 0.06);
 		transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 		transition-duration: 350ms;
 	}
@@ -344,8 +291,8 @@ const { items } = Astro.props;
 	}
 
 	:global(.project-page--dark) .project-sidebar__nav {
-		background: #1c1d1e;
-		box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+		background: transparent;
+		box-shadow: none;
 	}
 
 	:global(.project-page--dark) .project-sidebar__link {

@@ -237,6 +237,11 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 		letter-spacing: 0.06em;
 	}
 
+	.site-footer__list > li {
+		min-width: 0;
+		max-width: 100%;
+	}
+
 	.site-footer__list .rolling-link--footer {
 		font-size: 0.84rem;
 		letter-spacing: 0.06em;
@@ -315,7 +320,7 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 		.site-footer__grid {
 			--footer-col-gap: 3rem;
 			display: grid;
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.35fr);
 			align-items: start;
 			justify-content: stretch;
 			width: 100%;

@@ -48,7 +48,7 @@ const overviewParagraphs = text.split('\n\n').map((part) => part.trim()).filter(
 const hasGraphic = Boolean(graphicSrc);
 ---
 
-<section id={id} class="project-overview relative z-10 bg-[#fafafa]">
+<section id={id} class="project-overview relative z-10 bg-white">
 	<div class="project-overview__content w-full min-w-0">
 		{
 			rows.length > 0 ? (
@@ -372,6 +372,7 @@ const hasGraphic = Boolean(graphicSrc);
 	}
 
 	:global(.project-page--dark) .project-overview__meta-item:not(:last-child) {
+		border-bottom-color: rgba(255, 255, 255, 0.07);
 		border-right-color: rgba(255, 255, 255, 0.12);
 	}
 
@@ -386,10 +387,10 @@ const hasGraphic = Boolean(graphicSrc);
 
 	.project-overview__meta {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
 		column-gap: 0;
-		row-gap: 1.5rem;
+		row-gap: 0;
 		margin: 0 0 2.5rem;
 		padding: 0 0 2.5rem;
 		border-bottom: 1px solid rgba(0, 0, 0, 0.1);
@@ -397,8 +398,10 @@ const hasGraphic = Boolean(graphicSrc);
 
 	@media (min-width: 768px) {
 		.project-overview__meta {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			row-gap: 0;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: flex-start;
+			column-gap: 0;
 		}
 	}
 
@@ -408,30 +411,33 @@ const hasGraphic = Boolean(graphicSrc);
 
 	.project-overview__meta-item {
 		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.25rem;
+		flex-direction: row;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
 		margin: 0;
 		min-width: 0;
-		padding-right: 1.5rem;
+		padding: 1.25rem 0;
 	}
 
 	.project-overview__meta-item:not(:last-child) {
-		border-right: none;
-	}
-
-	@media (max-width: 767px) {
-		.project-overview__meta-item {
-			padding-right: 0;
-		}
+		border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 	}
 
 	@media (min-width: 768px) {
 		.project-overview__meta-item {
-			padding-inline: 1.75rem;
+			flex: 0 1 auto;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: flex-start;
+			gap: 0.25rem;
+			width: max-content;
+			max-width: 100%;
+			padding: 0 2.75rem;
 		}
 
 		.project-overview__meta-item:not(:last-child) {
+			border-bottom: none;
 			border-right: 1px solid rgba(0, 0, 0, 0.1);
 		}
 
@@ -441,6 +447,11 @@ const hasGraphic = Boolean(graphicSrc);
 
 		.project-overview__meta-item:last-child {
 			padding-right: 0;
+		}
+
+		.project-overview__meta-value,
+		.project-overview__meta-link {
+			white-space: nowrap;
 		}
 	}
 
@@ -461,6 +472,13 @@ const hasGraphic = Boolean(graphicSrc);
 		line-height: var(--body-text-lh);
 		letter-spacing: 0;
 		color: inherit;
+		text-align: right;
+	}
+
+	@media (min-width: 768px) {
+		.project-overview__meta-value {
+			text-align: left;
+		}
 	}
 
 	.project-overview__meta-link {
@@ -484,10 +502,10 @@ const hasGraphic = Boolean(graphicSrc);
 	}
 
 	.project-overview__text-wrap {
-		margin-top: 1.5rem;
+		margin-top: var(--copy-from-title-gap);
 		display: flex;
 		flex-direction: column;
-		gap: 1.75rem;
+		gap: var(--copy-paragraph-gap);
 		color: rgba(0, 0, 0, 0.7);
 	}
 
@@ -497,8 +515,7 @@ const hasGraphic = Boolean(graphicSrc);
 		}
 
 		.project-overview__text-wrap {
-			margin-top: 1.5rem;
-			gap: 2rem;
+			margin-top: var(--copy-from-title-gap);
 		}
 	}
 

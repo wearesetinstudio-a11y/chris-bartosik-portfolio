@@ -209,11 +209,11 @@ const cases = [
 		align-items: baseline;
 		justify-content: flex-start;
 		gap: 0.4rem 0.55rem;
-		font-size: 0.8rem;
-		font-weight: 500;
-		line-height: 1.3;
-		letter-spacing: var(--label-text-tracking);
-		text-transform: uppercase;
+		font-size: var(--body-text-size);
+		font-weight: var(--body-text-weight);
+		line-height: var(--body-text-lh);
+		letter-spacing: 0;
+		text-transform: none;
 		color: rgba(0, 0, 0, 0.4);
 	}
 
@@ -305,7 +305,6 @@ const cases = [
 
 		.cases-page__meta {
 			gap: 0.45rem 0.65rem;
-			font-size: 0.85rem;
 		}
 
 		.cases-page__copy {
@@ -388,9 +387,6 @@ const cases = [
 			width: 11.5rem;
 		}
 
-		.cases-page__meta {
-			font-size: 0.95rem;
-		}
 	}
 </style>
 
