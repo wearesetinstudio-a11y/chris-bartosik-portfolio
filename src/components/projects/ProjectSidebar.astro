@@ -157,7 +157,8 @@ const { items } = Astro.props;
 
 		.project-sidebar__inner {
 			position: sticky;
-			top: max(6.5rem, calc(50vh - 8rem));
+			/* Sit nearer vertical center — previous 50vh-8rem pinned the block too low */
+			top: max(5.5rem, calc(50vh - 14rem));
 			width: 100%;
 			display: block;
 		}
@@ -183,7 +184,7 @@ const { items } = Astro.props;
 			flex: 0 0 auto;
 			width: 100%;
 			min-width: 0;
-			padding-block: 0.55rem;
+			padding-block: 0.95rem;
 			font-family: inherit;
 			font-size: var(--body-text-size);
 			font-weight: var(--body-text-weight);
@@ -193,15 +194,23 @@ const { items } = Astro.props;
 			color: rgba(0, 0, 0, 0.28);
 			white-space: normal;
 			overflow-wrap: break-word;
-			transition: color 0.2s ease;
-		}
-
-		.project-sidebar__link:first-child {
-			padding-top: 0;
+			border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+			transition:
+				color 0.2s ease,
+				border-color 0.2s ease;
 		}
 
 		.project-sidebar__link:last-child {
-			padding-bottom: 0;
+			border-bottom: none;
+		}
+
+		/* Darker stroke only under the active item */
+		.project-sidebar__link.is-active {
+			border-bottom-color: rgba(0, 0, 0, 0.28);
+		}
+
+		.project-sidebar__link.is-active:last-child {
+			border-bottom: 1px solid rgba(0, 0, 0, 0.28);
 		}
 
 		.project-sidebar__num {
@@ -297,6 +306,15 @@ const { items } = Astro.props;
 
 	:global(.project-page--dark) .project-sidebar__link {
 		color: rgba(255, 255, 255, 0.35);
+		border-bottom-color: rgba(255, 255, 255, 0.1);
+	}
+
+	:global(.project-page--dark) .project-sidebar__link.is-active {
+		border-bottom-color: rgba(255, 255, 255, 0.35);
+	}
+
+	:global(.project-page--dark) .project-sidebar__link.is-active:last-child {
+		border-bottom: 1px solid rgba(255, 255, 255, 0.35);
 	}
 
 	:global(.project-page--dark) .project-sidebar__link.is-active,
