@@ -85,10 +85,9 @@ const projectFilters = [
 		{!standalone && <SeeAllProjectsCard count={projects.length} href="/projects" />}
 	</div>
 
-	<div id="project-cursor" class="project-cursor pointer-events-none fixed z-[200]" aria-hidden="true">
+	<div id="project-cursor" class="project-cursor pointer-events-none fixed z-[9999]" aria-hidden="true">
 		<span class="project-cursor__label">
 			<span class="project-cursor__text" data-i18n="project.view">{t('project.view', 'en')}</span>
-			<span class="project-cursor__line"></span>
 		</span>
 	</div>
 </section>
@@ -201,59 +200,47 @@ const projectFilters = [
 	.project-cursor {
 		left: 0;
 		top: 0;
-		display: flex;
-		width: 7.5rem;
-		height: 7.5rem;
-		align-items: center;
-		justify-content: center;
-		border-radius: 9999px;
-		background-color: #ffffff;
+		display: block;
+		width: max-content;
+		height: auto;
 		opacity: 0;
 		visibility: hidden;
-		transform: translate3d(-9999px, -9999px, 0) translate(-50%, -50%) scale(0.92);
-		transition: opacity 0.22s ease-out, visibility 0s linear 0.22s;
+		transform: translate3d(-9999px, -9999px, 0);
+		transition: opacity 0.16s ease-out, visibility 0s linear 0.16s;
 		backface-visibility: hidden;
 	}
 
 	.project-cursor.is-active {
 		opacity: 1;
 		visibility: visible;
-		transition: opacity 0.22s ease-out, visibility 0s linear 0s;
+		transition: opacity 0.16s ease-out, visibility 0s linear 0s;
 		will-change: transform;
 	}
 
 	.project-cursor__label {
-		display: flex;
-		flex-direction: column;
+		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		text-align: center;
-		gap: 0.125rem;
-		font-size: 1.2rem;
-		font-weight: 800;
+		padding: 0.35rem;
+		border-radius: 1px;
+		background-color: #ffffff;
+		font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+		font-size: 0.85rem;
+		font-weight: 600;
 		line-height: 1;
+		letter-spacing: 0.04em;
 		text-transform: uppercase;
 		color: #18191b;
+		white-space: nowrap;
+		box-shadow: none;
 	}
 
 	.project-cursor__text {
-		text-align: center;
+		display: block;
 	}
 
 	.project-cursor.is-coming-soon .project-cursor__text {
-		max-width: 5.4rem;
-		line-height: 1.05;
-		white-space: normal;
-	}
-
-	.project-cursor.is-coming-soon .project-cursor__line {
-		display: none;
-	}
-
-	.project-cursor__line {
-		width: 100%;
-		height: 1.5px;
-		background-color: #18191b;
+		white-space: nowrap;
 	}
 
 	body[data-project-cursor-init='true'] .project-card__cursor-target {
@@ -383,24 +370,21 @@ const projectFilters = [
 		let targetY = window.innerHeight / 2;
 		let currentX = targetX;
 		let currentY = targetY;
-		let currentScale = 0.92;
-		const lag = 0.32;
-		const scaleLag = 0.42;
+		const lag = 0.42;
+		// Sit just right of the 21px site-cursor tip.
+		const offsetX = 26;
+		const offsetY = 2;
 
 		function animateCursor() {
 			currentX += (targetX - currentX) * lag;
 			currentY += (targetY - currentY) * lag;
 
-			const targetScale = hovering ? 1 : 0.92;
-			currentScale += (targetScale - currentScale) * scaleLag;
-
-			cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%) scale(${currentScale})`;
+			cursor.style.transform = `translate3d(${currentX + offsetX}px, ${currentY + offsetY}px, 0)`;
 
 			const positionSettled =
 				Math.abs(targetX - currentX) < 0.4 && Math.abs(targetY - currentY) < 0.4;
-			const scaleSettled = Math.abs(targetScale - currentScale) < 0.002;
 
-			if (hovering || !positionSettled || !scaleSettled) {
+			if (hovering || !positionSettled) {
 				rafId = requestAnimationFrame(animateCursor);
 			} else {
 				rafId = 0;
@@ -421,7 +405,6 @@ const projectFilters = [
 			if (!hovering) {
 				currentX = clientX;
 				currentY = clientY;
-				currentScale = 0.97;
 			}
 			hovering = true;
 			cursor.classList.add('is-active');

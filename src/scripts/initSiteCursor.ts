@@ -21,8 +21,13 @@ export function initSiteCursor() {
 	}
 
 	if (!cursor.querySelector('.site-cursor__dot')) {
-		const dot = document.createElement('span');
+		const dot = document.createElement('img');
 		dot.className = 'site-cursor__dot';
+		dot.src = '/icons/Cursor.svg';
+		dot.alt = '';
+		dot.width = 21;
+		dot.height = 21;
+		dot.draggable = false;
 		cursor.append(dot);
 	}
 
@@ -171,10 +176,9 @@ export function initSiteCursor() {
 		const length = lerp(1, 0.78 + Math.min(1.35, speed * 0.07), s);
 		const glowAlpha = lerp(0.55, 0.82, s);
 
-		const projectActive = Boolean(document.querySelector('.project-cursor.is-active'));
-		cursor.classList.toggle('is-visible', visible && !projectActive);
+		cursor.classList.toggle('is-visible', visible);
 		cursor.classList.toggle('is-orange', useOrangeCursor(x, y));
-		cursor.classList.toggle('is-hover', hoveringInteractive && visible && !projectActive);
+		cursor.classList.toggle('is-hover', hoveringInteractive && visible);
 		cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 		glow.style.width = `${width.toFixed(1)}px`;
 		glow.style.height = `${height.toFixed(1)}px`;

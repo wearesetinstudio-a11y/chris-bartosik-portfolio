@@ -49,8 +49,8 @@ export const dictionary = {
 			year: 'Year',
 			live: 'Live',
 			seeResult: 'SEE LIVE',
-			view: 'view',
-			comingSoon: 'coming soon',
+			view: 'Click to read',
+			comingSoon: 'Coming soon',
 		},
 		skills: {
 			pageTitle: 'Skills',

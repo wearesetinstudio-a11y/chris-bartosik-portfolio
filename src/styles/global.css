@@ -536,64 +536,37 @@ body.intro-active {
 	position: absolute;
 	top: 0;
 	left: 0;
-	width: 12px;
-	height: 12px;
+	display: block;
+	width: 21px;
+	height: 21px;
+	max-width: none;
+	max-height: none;
 	border-radius: 0;
-	background-color: #ffffff;
-	transform: translate(-50%, -50%) scale(1);
-	transition:
-		background-color 0.22s ease,
-		transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+	background: none;
+	transform: translate(0, 0) scale(1);
+	transform-origin: 1px 1px;
+	transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 	will-change: transform;
+	user-select: none;
+	pointer-events: none;
 }
 
 .site-cursor.is-hover .site-cursor__dot {
-	transform: translate(-50%, -50%) scale(1.55);
+	transform: translate(0, 0) scale(1.12);
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.site-cursor__dot {
-		transition: background-color 0.22s ease;
+		transition: none;
 	}
 
 	.site-cursor.is-hover .site-cursor__dot {
-		transform: translate(-50%, -50%) scale(1.35);
+		transform: translate(0, 0) scale(1.06);
 	}
 }
 
 .site-cursor__glow {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 72px;
-	height: 72px;
-	border-radius: 999px;
-	background: radial-gradient(
-		ellipse 88% 78% at var(--gx, 50%) 50%,
-		rgba(255, 255, 255, 0.28) 0%,
-		rgba(255, 255, 255, 0.1) 36%,
-		rgba(255, 255, 255, 0.03) 64%,
-		transparent 80%
-	);
-	filter: blur(11px);
-	mix-blend-mode: screen;
-	transform-origin: 50% 50%;
-	transform: translate(-50%, -50%);
-	will-change: transform, width, height, opacity;
-}
-
-.site-cursor.is-orange .site-cursor__dot {
-	background-color: #f54100;
-}
-
-.site-cursor.is-orange .site-cursor__glow {
-	background: radial-gradient(
-		ellipse 88% 78% at var(--gx, 50%) 50%,
-		rgba(255, 154, 74, 0.32) 0%,
-		rgba(245, 65, 0, 0.12) 36%,
-		rgba(245, 65, 0, 0.03) 64%,
-		transparent 80%
-	);
+	display: none;
 }
 
 .site-cursor.is-visible {
