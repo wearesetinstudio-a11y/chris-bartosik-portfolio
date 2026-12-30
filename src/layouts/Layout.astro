@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import ChrisLogo from '../components/ChrisLogo.astro';
 import ContactModal from '../components/ContactModal.astro';
 import { t } from '../utils/i18n.ts';
 
@@ -113,7 +112,7 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 							}
 						}
 						if (document.body) document.body.classList.remove('intro-active');
-					}, 4500);
+					}, 6500);
 				}
 				var KEY = 'cb-load-scroll';
 				var TOP = 24;
@@ -175,11 +174,12 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 			<div class="page-transition-bars">
 				<div class="page-transition-bar" aria-hidden="true"></div>
 				<div class="page-transition-bar" aria-hidden="true"></div>
-				<div class="page-transition-bar page-transition-bar--center">
-					<ChrisLogo size="intro" handOnly />
-				</div>
+				<div class="page-transition-bar page-transition-bar--center" aria-hidden="true"></div>
 				<div class="page-transition-bar" aria-hidden="true"></div>
 				<div class="page-transition-bar" aria-hidden="true"></div>
+			</div>
+			<div class="page-transition-progress" aria-hidden="true">
+				<span class="page-transition-progress__value" data-overlay-progress>0%</span>
 			</div>
 		</div>
 
@@ -410,9 +410,48 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 		animation-delay: var(--bar-reveal-delay);
 	}
 
-	.page-transition-overlay .logo-mark {
-		position: relative;
-		z-index: 1;
+	.page-transition-progress {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		pointer-events: none;
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	html.intro-pending:not(.intro-revealing) .page-transition-progress {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	html.intro-pending .page-transition-progress.is-exiting,
+	.page-transition-progress.is-exiting {
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 220ms ease, visibility 0s linear 220ms;
+	}
+
+	.page-transition-progress__value {
+		color: #ffffff;
+		font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+		font-size: 120px;
+		font-weight: 500;
+		letter-spacing: -0.045em;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+
+	@media (max-width: 767px) {
+		.page-transition-progress__value {
+			font-size: 3rem;
+			font-weight: 600;
+		}
 	}
 
 	.noise-overlay {

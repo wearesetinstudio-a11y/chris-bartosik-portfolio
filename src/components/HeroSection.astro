@@ -2,6 +2,7 @@
 import { t } from '../utils/i18n.ts';
 import { withPublicAssetVersion } from '../utils/withPublicAssetVersion';
 import HeroStickers from './HeroStickers.astro';
+import { STICKERS_ENABLED } from '../scripts/stickerFlags.ts';
 
 const mobileNav = [
 	{ href: '/about', label: t('nav.about', 'en'), i18nKey: 'nav.about' },
@@ -9,7 +10,7 @@ const mobileNav = [
 	{ href: '/cases', label: t('nav.articles', 'en'), i18nKey: 'nav.articles' },
 ];
 const arrowSrc = withPublicAssetVersion('/icons/arrow.svg');
-const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
+const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 ---
 
 <section
@@ -116,7 +117,7 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 		</p>
 	</div>
 
-	<HeroStickers />
+	{STICKERS_ENABLED ? <HeroStickers /> : null}
 </section>
 
 <style is:global>
@@ -334,7 +335,7 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 		margin: 0;
 		max-width: 16.5rem;
 		color: #6F6F6F;
-		font-size: 1.05rem;
+		font-size: 1.1rem;
 		font-weight: 500;
 		line-height: 1.35;
 		letter-spacing: -0.01em;

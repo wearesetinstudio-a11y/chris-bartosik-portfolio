@@ -20,7 +20,7 @@ import {
 } from './pageTransitionPanel.ts';
 
 /** Hard ceiling so a hung animation never leaves the site covered after deploy. */
-const INTRO_HARD_TIMEOUT_MS = 4500;
+const INTRO_HARD_TIMEOUT_MS = 6500;
 
 /** Clear intro locks without touching an in-flight page-transition overlay. */
 function dismissIntroFlagsOnly() {

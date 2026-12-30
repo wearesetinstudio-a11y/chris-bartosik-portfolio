@@ -1,3 +1,5 @@
+import { STICKERS_ENABLED } from './stickerFlags.ts';
+
 const PHOTO_REVEAL_MS = 600;
 const STICKER_STAGGER_MS = 140;
 const STICKER_APPEAR_MS = 420;
@@ -127,7 +129,7 @@ export function initHeroStickers() {
 	cleanupHeroStickers?.();
 	cleanupHeroStickers = null;
 
-	if (!hero) {
+	if (!STICKERS_ENABLED || !hero) {
 		removeStickerLayers();
 		return;
 	}

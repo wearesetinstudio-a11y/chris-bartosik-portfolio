@@ -67,7 +67,7 @@ export const dictionary = {
 			taglineLine1: 'I turn complex problems',
 			taglineLine2: 'into converting solutions.',
 			scroll: 'Scroll down',
-			grabSticker: 'Grab sticker',
+			grabSticker: 'Into the pixels',
 			roleTitle: '[ Digital product designer ]',
 			roleTitleStart: '[ Digital product designer ',
 			roleTitleEnd: ']',

@@ -4,7 +4,11 @@ import {
 	wait,
 	waitForAnimation,
 } from './sygnetFlipAnimation.ts';
-import { playHandWave, resetHandWave } from './preloaderWave.ts';
+import {
+	hideOverlayProgress,
+	playOverlayProgress,
+	resetOverlayProgress,
+} from './preloaderProgress.ts';
 
 export const PAGE_TRANSITION_OVERLAY_ID = 'page-transition-overlay';
 export const BAR_STAGGER_MS = 75;
@@ -69,14 +73,14 @@ export function hrefFromUnknown(value: unknown): string {
 }
 
 export function applyOverlayDestination(_overlay: HTMLElement, _destination?: OverlayDestination) {
-	// Hand-only overlay — no destination labels.
+	// Percentage overlay — no destination labels.
 }
 
 export function resetPageTransitionOverlay(overlay: HTMLElement) {
 	overlay.classList.remove('is-covering', 'is-revealing', 'is-covered', 'is-active');
 	overlay.style.pointerEvents = 'none';
 	resetBarAnimations(overlay);
-	resetHandWave(overlay);
+	resetOverlayProgress(overlay);
 }
 
 export async function slidePanelIn(
@@ -93,7 +97,7 @@ export async function slidePanelIn(
 	overlay.classList.remove('is-revealing', 'is-covered');
 	overlay.classList.add('is-active');
 	overlay.style.pointerEvents = 'auto';
-	resetHandWave(overlay);
+	resetOverlayProgress(overlay);
 	resetBarAnimations(overlay);
 
 	void overlay.offsetWidth;
@@ -135,7 +139,7 @@ export async function showOverlayCover(overlay: HTMLElement): Promise<void> {
 }
 
 export function applyOverlayCover(overlay: HTMLElement): void {
-	resetHandWave(overlay);
+	resetOverlayProgress(overlay);
 	overlay.classList.remove('is-covering', 'is-revealing');
 	overlay.classList.add('is-active', 'is-covered');
 	overlay.style.pointerEvents = 'auto';
@@ -147,7 +151,8 @@ export async function animateIntroCover(): Promise<void> {
 	if (!overlay) return;
 
 	await showOverlayCover(overlay);
-	await playHandWave(overlay);
+	await playOverlayProgress(overlay);
+	await hideOverlayProgress(overlay);
 }
 
 export async function animatePageTransitionCover(
@@ -159,7 +164,6 @@ export async function animatePageTransitionCover(
 	if (destination?.source?.closest('.hero-cta')) await wait(240);
 
 	await slidePanelIn(overlay, destination);
-	await playHandWave(overlay);
 }
 
 export async function animatePageTransitionReveal(): Promise<boolean> {

@@ -38,7 +38,7 @@ const nav = [
 
 const logoLetters = ['c', 'h', 'r', 'i', 's'] as const;
 const arrowSrc = withPublicAssetVersion('/icons/arrow.svg');
-const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
+const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 const panamaTime = formatPanamaClock();
 
 const headerClass = waitForIntro
@@ -59,24 +59,15 @@ const playNavIntro = currentPath === '/';
 		<span class="site-header__reveal-inner">
 			<span class="site-header__logo" aria-hidden="true">
 				{
-					logoLetters.map((letter, index) => (
-						<span
-							class:list={[
-								'site-header__logo-cube',
-								index % 2 === 1 && 'site-header__logo-cube--low',
-							]}
-							data-logo-cube
-						>
-							<img
-								src={withPublicAssetVersion(`/logos/${letter}.svg`)}
-								alt=""
-								width="24"
-								height="24"
-								class="site-header__logo-letter"
-								data-logo-cube-inner
-								decoding="async"
-							/>
-						</span>
+					logoLetters.map((letter) => (
+						<img
+							src={withPublicAssetVersion(`/logos/${letter}.svg`)}
+							alt=""
+							width="24"
+							height="24"
+							class="site-header__logo-letter"
+							decoding="async"
+						/>
 					))
 				}
 			</span>
@@ -412,7 +403,7 @@ const playNavIntro = currentPath === '/';
 	.site-header__logo-spacer {
 		display: block;
 		width: 100px;
-		height: 22px;
+		height: 20px;
 		justify-self: start;
 	}
 
@@ -422,36 +413,14 @@ const playNavIntro = currentPath === '/';
 
 	.site-header__logo {
 		display: flex;
-		align-items: flex-start;
+		align-items: center;
 		gap: 0;
-		padding-bottom: 2px;
-	}
-
-	.site-header__logo-cube {
-		display: block;
-		width: 20px;
-		height: 20px;
-	}
-
-	.site-header__logo-cube--low {
-		margin-top: 2px;
 	}
 
 	.site-header__logo-letter {
 		display: block;
 		width: 20px;
 		height: 20px;
-		transform: rotate(0deg);
-		transform-origin: center;
-		will-change: transform;
-	}
-
-	#site-logo .site-header__reveal {
-		overflow: visible;
-	}
-
-	#site-logo.site-header--nav-intro:not(.is-visible) .site-header__reveal {
-		overflow: hidden;
 	}
 
 	.site-header__reveal {
@@ -1350,7 +1319,6 @@ const playNavIntro = currentPath === '/';
 		setMobileNavOpen,
 	} from '../scripts/mobileNavPanel.ts';
 	import { formatPanamaClock } from '../scripts/initHeroTime.ts';
-	import { initLogoScroll } from '../scripts/initLogoScroll.ts';
 	import { initPressFeedback } from '../scripts/initPressFeedback.ts';
 	import { onScrollFrame } from '../scripts/scrollFrame.ts';
 	import { t } from '../utils/i18n.ts';
@@ -1431,7 +1399,7 @@ const playNavIntro = currentPath === '/';
 		}
 
 		window.addEventListener('intro-complete', revealHeader, { once: true });
-		window.setTimeout(revealHeader, 3500);
+		window.setTimeout(revealHeader, 5500);
 	}
 
 	function initNavDock() {
@@ -1563,7 +1531,7 @@ const playNavIntro = currentPath === '/';
 		window.addEventListener('intro-complete', start, { once: true });
 		window.setTimeout(() => {
 			if (!document.querySelector('[data-nav-reveal].is-visible')) start();
-		}, 3500);
+		}, 5500);
 	}
 
 	function initHeader() {
@@ -1572,7 +1540,6 @@ const playNavIntro = currentPath === '/';
 		initNavIntro();
 		initNavTime();
 		initNavDock();
-		initLogoScroll();
 		initPressFeedback();
 	}
 
