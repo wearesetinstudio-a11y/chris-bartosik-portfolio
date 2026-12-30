@@ -45,10 +45,15 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 									<a href={item.href} class="hero-mobile-nav__link">
 										<span class="hero-mobile-follow-clip">
 											<span class="hero-mobile-follow-inner" data-hero-follow-item>
-												<span aria-hidden="true">[</span>
-												<span data-i18n={item.i18nKey}>{item.label}</span>
-												<img src={arrowSrc} alt="" width="14" height="14" aria-hidden="true" />
-												<span aria-hidden="true">]</span>
+												<span class="hero-mobile-nav__bracket hero-mobile-nav__bracket--open" aria-hidden="true">[</span>
+												<span class="hero-mobile-nav__label">
+													<span class="hero-mobile-nav__roll">
+														<span data-i18n={item.i18nKey}>{item.label}</span>
+														<span data-i18n={item.i18nKey} aria-hidden="true">{item.label}</span>
+													</span>
+												</span>
+												<img src={arrowSrc} alt="" width="14" height="14" class="hero-mobile-nav__arrow" aria-hidden="true" />
+												<span class="hero-mobile-nav__bracket hero-mobile-nav__bracket--close" aria-hidden="true">]</span>
 											</span>
 										</span>
 									</a>
@@ -58,8 +63,15 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 						<a href="#contact" class="hero-mobile-talk" data-open-contact>
 							<span class="hero-mobile-follow-clip hero-mobile-talk__clip">
 								<span class="hero-mobile-follow-inner hero-mobile-talk__inner" data-hero-follow-item>
-									<img src={portraitSrc} alt="" width="32" height="32" />
-									<span data-i18n="cta.letsTalk">{t('cta.letsTalk', 'en')}</span>
+									<span class="hero-mobile-talk__photo-wrap">
+										<img src={portraitSrc} alt="" width="32" height="32" class="hero-mobile-talk__photo" />
+									</span>
+									<span class="hero-mobile-talk__label">
+										<span class="hero-mobile-talk__roll">
+											<span data-i18n="cta.letsTalk">{t('cta.letsTalk', 'en')}</span>
+											<span data-i18n="cta.letsTalk" aria-hidden="true">{t('cta.letsTalk', 'en')}</span>
+										</span>
+									</span>
 									<img src={arrowSrc} alt="" width="16" height="16" class="hero-mobile-talk__arrow" aria-hidden="true" />
 								</span>
 							</span>
@@ -257,6 +269,15 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 		.hero-line::after,
 		.hero-line--name::before {
 			transform: scaleX(1);
+			transition: none;
+		}
+
+		.hero-mobile-nav__bracket,
+		.hero-mobile-nav__arrow,
+		.hero-mobile-nav__roll,
+		.hero-mobile-talk__arrow,
+		.hero-mobile-talk__roll,
+		.hero-mobile-talk__photo {
 			transition: none;
 		}
 	}
@@ -496,7 +517,7 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 		.hero-line--name {
 			padding-right: 0;
 			padding-block: 4px;
-			min-height: 3.2rem;
+			min-height: 3rem;
 		}
 
 		.hero-grid,
@@ -519,7 +540,7 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 		.hero-copy {
 			display: flex;
 			flex-direction: column;
-			font-size: 3.2rem;
+			font-size: 3rem;
 		}
 
 		.hero-line--name,
@@ -595,29 +616,66 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 			text-decoration: none;
 			text-transform: uppercase;
 			white-space: nowrap;
+			touch-action: manipulation;
+			-webkit-tap-highlight-color: transparent;
 		}
 
 		.hero-mobile-nav__link .hero-mobile-follow-inner {
 			gap: 0.3em;
 		}
 
+		.hero-mobile-nav__bracket {
+			display: inline-block;
+			transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		.hero-mobile-nav__label,
+		.hero-mobile-talk__label {
+			display: block;
+			height: 1.15em;
+			overflow: hidden;
+		}
+
+		.hero-mobile-nav__roll,
+		.hero-mobile-talk__roll {
+			display: flex;
+			flex-direction: column;
+			transition: transform 0.3s ease-in;
+		}
+
+		.hero-mobile-nav__roll > span,
+		.hero-mobile-talk__roll > span {
+			display: flex;
+			align-items: center;
+			height: 1.15em;
+		}
+
+		.hero-mobile-nav__arrow,
 		.hero-mobile-nav__link img {
 			display: block;
 			width: 1.12em;
 			height: 1.12em;
 		}
 
+		.hero-mobile-nav__arrow {
+			transform: rotate(0deg);
+			transform-origin: center;
+			transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
 		.hero-mobile-talk {
 			display: block;
 			width: 100%;
-			color: #151515;
+			color: #ffffff;
 			text-decoration: none;
+			touch-action: manipulation;
+			-webkit-tap-highlight-color: transparent;
 		}
 
 		.hero-mobile-talk__clip {
 			display: block;
 			width: 100%;
-			border-radius: 12px;
+			border-radius: 999px;
 		}
 
 		.hero-mobile-talk__inner {
@@ -628,8 +686,9 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 			width: 100%;
 			min-height: 52px;
 			padding: 8px 14px 8px 8px;
-			border-radius: 12px;
-			background: #ffffff;
+			border-radius: 999px;
+			background: #151515;
+			color: #ffffff;
 			font-size: 0.88rem;
 			font-weight: 600;
 			letter-spacing: 0.04em;
@@ -637,18 +696,101 @@ const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 			text-transform: uppercase;
 		}
 
-		.hero-mobile-talk__inner img:first-child {
+		.hero-mobile-talk__photo-wrap {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 36px;
+			height: 36px;
+			flex-shrink: 0;
+		}
+
+		.hero-mobile-talk__photo {
+			display: block;
 			width: 36px;
 			height: 36px;
 			border-radius: 999px;
 			object-fit: cover;
 			object-position: center 18%;
+			transition:
+				width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+				height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 		}
 
 		.hero-mobile-talk__arrow {
 			width: 16px;
 			height: 16px;
 			margin-left: auto;
+			filter: brightness(0) invert(1);
+			transform: rotate(0deg);
+			transform-origin: center;
+			transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		@media (hover: hover) and (pointer: fine) {
+			.hero-mobile-nav__link:hover .hero-mobile-nav__bracket--open {
+				transform: translateX(2px);
+			}
+
+			.hero-mobile-nav__link:hover .hero-mobile-nav__bracket--close {
+				transform: translateX(-2px);
+			}
+
+			.hero-mobile-nav__link:hover .hero-mobile-nav__arrow,
+			.hero-mobile-talk:hover .hero-mobile-talk__arrow {
+				transform: rotate(45deg);
+			}
+
+			.hero-mobile-nav__link:hover .hero-mobile-nav__roll,
+			.hero-mobile-talk:hover .hero-mobile-talk__roll {
+				transform: translateY(-50%);
+				transition-duration: 450ms;
+				transition-timing-function: ease-out;
+			}
+
+			.hero-mobile-talk:hover .hero-mobile-talk__photo {
+				width: 34px;
+				height: 34px;
+			}
+		}
+
+		.hero-mobile-nav__link:focus-visible .hero-mobile-nav__bracket--open,
+		.hero-mobile-nav__link.is-pressed .hero-mobile-nav__bracket--open,
+		.hero-mobile-nav__link:active .hero-mobile-nav__bracket--open {
+			transform: translateX(2px);
+		}
+
+		.hero-mobile-nav__link:focus-visible .hero-mobile-nav__bracket--close,
+		.hero-mobile-nav__link.is-pressed .hero-mobile-nav__bracket--close,
+		.hero-mobile-nav__link:active .hero-mobile-nav__bracket--close {
+			transform: translateX(-2px);
+		}
+
+		.hero-mobile-nav__link:focus-visible .hero-mobile-nav__arrow,
+		.hero-mobile-nav__link.is-pressed .hero-mobile-nav__arrow,
+		.hero-mobile-nav__link:active .hero-mobile-nav__arrow,
+		.hero-mobile-talk:focus-visible .hero-mobile-talk__arrow,
+		.hero-mobile-talk.is-pressed .hero-mobile-talk__arrow,
+		.hero-mobile-talk:active .hero-mobile-talk__arrow {
+			transform: rotate(45deg);
+		}
+
+		.hero-mobile-nav__link:focus-visible .hero-mobile-nav__roll,
+		.hero-mobile-nav__link.is-pressed .hero-mobile-nav__roll,
+		.hero-mobile-nav__link:active .hero-mobile-nav__roll,
+		.hero-mobile-talk:focus-visible .hero-mobile-talk__roll,
+		.hero-mobile-talk.is-pressed .hero-mobile-talk__roll,
+		.hero-mobile-talk:active .hero-mobile-talk__roll {
+			transform: translateY(-50%);
+			transition-duration: 450ms;
+			transition-timing-function: ease-out;
+		}
+
+		.hero-mobile-talk:focus-visible .hero-mobile-talk__photo,
+		.hero-mobile-talk.is-pressed .hero-mobile-talk__photo,
+		.hero-mobile-talk:active .hero-mobile-talk__photo {
+			width: 34px;
+			height: 34px;
 		}
 
 		.hero-portrait {

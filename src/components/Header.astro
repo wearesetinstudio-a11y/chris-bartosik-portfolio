@@ -337,9 +337,11 @@ const playNavIntro = currentPath === '/';
 							]}
 							aria-current={selected ? 'page' : active ? 'true' : undefined}
 							data-mobile-nav-link
-							data-i18n={item.i18nKey}
 						>
-							{item.label}
+							<span class="mobile-nav-link__roll">
+								<span data-i18n={item.i18nKey}>{item.label}</span>
+								<span data-i18n={item.i18nKey} aria-hidden="true">{item.label}</span>
+							</span>
 						</a>
 					);
 				})
@@ -349,9 +351,11 @@ const playNavIntro = currentPath === '/';
 				class="mobile-nav-link text-[2rem] font-semibold uppercase leading-none text-setin-fg"
 				data-mobile-nav-link
 				data-open-contact
-				data-i18n="cta.letsTalk"
 			>
-				{t('cta.letsTalk', 'en')}
+				<span class="mobile-nav-link__roll">
+					<span data-i18n="cta.letsTalk">{t('cta.letsTalk', 'en')}</span>
+					<span data-i18n="cta.letsTalk" aria-hidden="true">{t('cta.letsTalk', 'en')}</span>
+				</span>
 			</a>
 		</nav>
 	</div>
@@ -400,6 +404,8 @@ const playNavIntro = currentPath === '/';
 		height: 72px;
 		text-decoration: none;
 		pointer-events: auto;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
 		transition: opacity 0.25s ease;
 	}
 
@@ -410,7 +416,7 @@ const playNavIntro = currentPath === '/';
 		justify-self: start;
 	}
 
-	.site-header__logo-link:hover {
+	.site-header__logo-link:focus-visible {
 		opacity: 0.72;
 	}
 
@@ -506,6 +512,8 @@ const playNavIntro = currentPath === '/';
 		text-decoration: none;
 		text-transform: uppercase;
 		white-space: nowrap;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
 		transition: opacity 0.25s ease;
 	}
 
@@ -554,9 +562,9 @@ const playNavIntro = currentPath === '/';
 		gap: 0.75rem;
 		margin-left: 0.35rem;
 		padding: 8px 10px 8px 8px;
-		border-radius: 12px;
-		background: #ffffff;
-		color: #151515;
+		border-radius: 999px;
+		background: #151515;
+		color: #ffffff;
 		font-size: 0.82rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
@@ -564,6 +572,8 @@ const playNavIntro = currentPath === '/';
 		text-decoration: none;
 		text-transform: uppercase;
 		white-space: nowrap;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
 		transition: opacity 0.25s ease;
 	}
 
@@ -592,7 +602,7 @@ const playNavIntro = currentPath === '/';
 		width: 16px;
 		height: 16px;
 		margin-left: calc(0.45em - 0.75rem);
-		filter: none;
+		filter: brightness(0) invert(1);
 	}
 
 	.site-header__meta {
@@ -635,58 +645,154 @@ const playNavIntro = currentPath === '/';
 	}
 
 	.mobile-nav-link {
+		display: block;
+		overflow: hidden;
+		height: 1.15em;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
 		transition: opacity 0.25s ease;
+	}
+
+	.mobile-nav-link__roll {
+		display: flex;
+		flex-direction: column;
+		transition: transform 0.3s ease-in;
+	}
+
+	.mobile-nav-link__roll > span {
+		display: block;
+		height: 1.15em;
 	}
 
 	.mobile-nav-link--current {
 		opacity: 0.38;
 	}
 
+	.site-header__talk:focus-visible .site-header__arrow,
+	.site-header__link:focus-visible .site-header__arrow {
+		transform: rotate(45deg);
+	}
+
+	.site-header__talk:focus-visible .site-header__link-roll,
+	.site-header__link:focus-visible .site-header__link-roll,
+	.mobile-nav-link:focus-visible .mobile-nav-link__roll {
+		transform: translateY(-50%);
+		transition-duration: 450ms;
+		transition-timing-function: ease-out;
+	}
+
+	.site-header__talk:focus-visible .site-header__talk-photo {
+		width: 26px;
+		height: 26px;
+	}
+
+	.site-header__link:focus-visible .site-header__bracket--open {
+		transform: translateX(2px);
+	}
+
+	.site-header__link:focus-visible .site-header__bracket--close {
+		transform: translateX(-2px);
+	}
+
+	.site-header__link--current:focus-visible,
+	.mobile-nav-link--current:focus-visible {
+		opacity: 1;
+	}
+
 	@media (hover: hover) and (pointer: fine) {
-		.site-header__talk:hover .site-header__arrow,
-		.site-header__talk:focus-visible .site-header__arrow {
+		.site-header__logo-link:hover {
+			opacity: 0.72;
+		}
+
+		.site-header__talk:hover .site-header__arrow {
 			transform: rotate(45deg);
 		}
 
-		.site-header__talk:hover .site-header__link-roll,
-		.site-header__talk:focus-visible .site-header__link-roll {
+		.site-header__talk:hover .site-header__link-roll {
 			transform: translateY(-50%);
 			transition-duration: 450ms;
 			transition-timing-function: ease-out;
 		}
 
-		.site-header__talk:hover .site-header__talk-photo,
-		.site-header__talk:focus-visible .site-header__talk-photo {
+		.site-header__talk:hover .site-header__talk-photo {
 			width: 26px;
 			height: 26px;
 		}
 
-		.site-header__link:hover .site-header__bracket--open,
-		.site-header__link:focus-visible .site-header__bracket--open {
+		.site-header__link:hover .site-header__bracket--open {
 			transform: translateX(2px);
 		}
 
-		.site-header__link:hover .site-header__bracket--close,
-		.site-header__link:focus-visible .site-header__bracket--close {
+		.site-header__link:hover .site-header__bracket--close {
 			transform: translateX(-2px);
 		}
 
-		.site-header__link:hover .site-header__arrow,
-		.site-header__link:focus-visible .site-header__arrow {
+		.site-header__link:hover .site-header__arrow {
 			transform: rotate(45deg);
 		}
 
-		.site-header__link:hover .site-header__link-roll,
-		.site-header__link:focus-visible .site-header__link-roll {
+		.site-header__link:hover .site-header__link-roll {
 			transform: translateY(-50%);
 			transition-duration: 450ms;
 			transition-timing-function: ease-out;
 		}
 
 		.site-header__link--current:hover,
-		.site-header__link--current:focus-visible,
-		.mobile-nav-link--current:hover,
-		.mobile-nav-link--current:focus-visible {
+		.mobile-nav-link--current:hover {
+			opacity: 1;
+		}
+
+		.mobile-nav-link:hover .mobile-nav-link__roll {
+			transform: translateY(-50%);
+			transition-duration: 450ms;
+			transition-timing-function: ease-out;
+		}
+	}
+
+	@media (hover: none), (pointer: coarse) {
+		.site-header__logo-link.is-pressed,
+		.site-header__logo-link:active {
+			opacity: 0.72;
+		}
+
+		.site-header__talk.is-pressed .site-header__arrow,
+		.site-header__talk:active .site-header__arrow,
+		.site-header__link.is-pressed .site-header__arrow,
+		.site-header__link:active .site-header__arrow {
+			transform: rotate(45deg);
+		}
+
+		.site-header__talk.is-pressed .site-header__link-roll,
+		.site-header__talk:active .site-header__link-roll,
+		.site-header__link.is-pressed .site-header__link-roll,
+		.site-header__link:active .site-header__link-roll,
+		.mobile-nav-link.is-pressed .mobile-nav-link__roll,
+		.mobile-nav-link:active .mobile-nav-link__roll {
+			transform: translateY(-50%);
+			transition-duration: 450ms;
+			transition-timing-function: ease-out;
+		}
+
+		.site-header__talk.is-pressed .site-header__talk-photo,
+		.site-header__talk:active .site-header__talk-photo {
+			width: 26px;
+			height: 26px;
+		}
+
+		.site-header__link.is-pressed .site-header__bracket--open,
+		.site-header__link:active .site-header__bracket--open {
+			transform: translateX(2px);
+		}
+
+		.site-header__link.is-pressed .site-header__bracket--close,
+		.site-header__link:active .site-header__bracket--close {
+			transform: translateX(-2px);
+		}
+
+		.site-header__link--current.is-pressed,
+		.site-header__link--current:active,
+		.mobile-nav-link--current.is-pressed,
+		.mobile-nav-link--current:active {
 			opacity: 1;
 		}
 	}
@@ -695,7 +801,8 @@ const playNavIntro = currentPath === '/';
 		.site-header__bracket,
 		.site-header__arrow,
 		.site-header__link-roll,
-		.site-header__talk-photo {
+		.site-header__talk-photo,
+		.mobile-nav-link__roll {
 			transition: none;
 		}
 	}
@@ -1049,7 +1156,7 @@ const playNavIntro = currentPath === '/';
 		align-items: center;
 		gap: 0.2rem;
 		padding: 6px;
-		border-radius: 16px;
+		border-radius: 999px;
 		background: #ffffff;
 		box-shadow:
 			0 10px 30px rgba(21, 21, 21, 0.12),
@@ -1094,7 +1201,9 @@ const playNavIntro = currentPath === '/';
 	}
 
 	.site-nav-dock .site-header__talk:hover .site-header__talk-photo,
-	.site-nav-dock .site-header__talk:focus-visible .site-header__talk-photo {
+	.site-nav-dock .site-header__talk:focus-visible .site-header__talk-photo,
+	.site-nav-dock .site-header__talk.is-pressed .site-header__talk-photo,
+	.site-nav-dock .site-header__talk:active .site-header__talk-photo {
 		width: 100%;
 		height: 100%;
 	}
@@ -1242,6 +1351,7 @@ const playNavIntro = currentPath === '/';
 	} from '../scripts/mobileNavPanel.ts';
 	import { formatPanamaClock } from '../scripts/initHeroTime.ts';
 	import { initLogoScroll } from '../scripts/initLogoScroll.ts';
+	import { initPressFeedback } from '../scripts/initPressFeedback.ts';
 	import { onScrollFrame } from '../scripts/scrollFrame.ts';
 	import { t } from '../utils/i18n.ts';
 
@@ -1463,6 +1573,7 @@ const playNavIntro = currentPath === '/';
 		initNavTime();
 		initNavDock();
 		initLogoScroll();
+		initPressFeedback();
 	}
 
 	initHeader();

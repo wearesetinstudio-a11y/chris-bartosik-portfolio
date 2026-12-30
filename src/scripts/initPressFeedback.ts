@@ -1,6 +1,12 @@
 const PRESS_SELECTOR = [
 	'.hero-cta',
 	'.hero-pillar',
+	'.hero-mobile-nav__link',
+	'.hero-mobile-talk',
+	'.site-header__logo-link',
+	'.site-header__link',
+	'.site-header__talk',
+	'.mobile-nav-link',
 	'.project-card:not(.project-card--soon)',
 	'.see-all-projects',
 	'.work-with-us-button',
