@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 const BRAND_ORANGE = '#F54100';
 const DEFAULT_SRC = '/chris-portrait-dither.png';
-/** Shared CSS px per grid cell — About face & Skills icons (desktop + mobile). */
+/** Shared CSS px per grid cell — About face (desktop + mobile). */
 /** Finer grid — face detail matches the reference dither (mobile + desktop). */
 export const PIXEL_ART_CELL_CSS = 3;
 
@@ -33,19 +33,19 @@ const GLITCH_PHASE2_FAST = 48;
 type PixelArtProps = {
 	src?: string;
 	/**
-	 * Target CSS pixels per cell. Defaults to PIXEL_ART_CELL_CSS so About and
-	 * Skills always share the same physical square size.
+	 * Target CSS pixels per cell. Defaults to PIXEL_ART_CELL_CSS so the
+	 * portrait keeps the same physical square size.
 	 */
 	cellCss?: number;
 	/** When false, animation loop pauses (stacked layers). */
 	active?: boolean;
 	/**
 	 * How much of the square the subject should fill (0.5–1).
-	 * Crops to orange bounds, then centers — keeps skill icons aligned.
+	 * Crops to orange bounds, then centers.
 	 */
 	subjectFill?: number;
 	/**
-	 * `subject` — crop to orange bounds (skills icons).
+	 * `subject` — crop to orange bounds.
 	 * `image` — keep the source framing (portrait matches the PNG composition).
 	 */
 	frame?: 'subject' | 'image';
@@ -157,7 +157,6 @@ export default function PixelArt({
 
 		const orange = parseHex(BRAND_ORANGE);
 		const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 		let cancelled = false;
 		let raf = 0;
 		let cssSize = 0;
@@ -202,10 +201,6 @@ export default function PixelArt({
 		}
 
 		function onScroll() {
-			if (reduceMotion.matches) {
-				scrollBoost = 0;
-				return;
-			}
 			const now = performance.now();
 			const y = window.scrollY || 0;
 			const dt = Math.max(8, now - lastScrollT);
@@ -294,7 +289,7 @@ export default function PixelArt({
 			const nextBase: Cell[] = [];
 			const nextGhost: Cell[] = [];
 
-			// Normalize orange brightness so darker skill JPGs match the face.
+			// Normalize orange brightness so darker artwork matches the face.
 			let maxOrangeR = 1;
 			for (let i = 0; i < data.length; i += 4) {
 				const r = data[i];
@@ -312,7 +307,7 @@ export default function PixelArt({
 					const b = data[i + 2];
 					if (!isWarmOrange(r, g, b)) continue;
 
-					// Relative cover — skills (~R118) map like portrait (~R191).
+					// Relative cover maps darker sources onto the same density as the portrait.
 					const cover = Math.min(1, r / maxOrangeR);
 					if (cover < 0.05) continue;
 
@@ -394,19 +389,14 @@ export default function PixelArt({
 			const noisePhase = timeMs * 0.0018;
 
 			const presenceTarget = Math.min(1, Math.max(0, presenceRef.current));
-			if (reduceMotion.matches) {
+			presenceSmooth += (presenceTarget - presenceSmooth) * 0.14;
+			if (Math.abs(presenceTarget - presenceSmooth) < 0.002) {
 				presenceSmooth = presenceTarget;
+			}
+			// Slower than morph — squares assemble one-by-one on scroll-in.
+			introSmooth += (introTarget - introSmooth) * 0.055;
+			if (Math.abs(introTarget - introSmooth) < 0.002) {
 				introSmooth = introTarget;
-			} else {
-				presenceSmooth += (presenceTarget - presenceSmooth) * 0.14;
-				if (Math.abs(presenceTarget - presenceSmooth) < 0.002) {
-					presenceSmooth = presenceTarget;
-				}
-				// Slower than morph — squares assemble one-by-one on scroll-in.
-				introSmooth += (introTarget - introSmooth) * 0.055;
-				if (Math.abs(introTarget - introSmooth) < 0.002) {
-					introSmooth = introTarget;
-				}
 			}
 			const morphGate = presenceSmooth * introSmooth;
 
@@ -507,7 +497,6 @@ export default function PixelArt({
 								} else if (!entry.isIntersecting) {
 									// Reset so re-entering replays the pixel assemble.
 									introTarget = 0;
-									if (reduceMotion.matches) introSmooth = 0;
 								}
 							}
 						},

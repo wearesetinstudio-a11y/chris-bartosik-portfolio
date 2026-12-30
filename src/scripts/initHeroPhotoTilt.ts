@@ -22,7 +22,6 @@ export function initHeroPhotoTilt() {
 		return;
 	}
 
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 	if (hero.dataset.photoTiltInit === 'true' && hero.isConnected) return;
 
 	cleanupHeroPhotoTilt?.();

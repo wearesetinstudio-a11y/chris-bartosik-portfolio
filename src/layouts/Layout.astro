@@ -31,7 +31,7 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 	data-title-key={titleKey}
 	data-description-key={descriptionKey}
 	transition:animate="none"
-	style="background-color: #131415;"
+	style="background-color: #151515;"
 >
 	<head>
 		<meta charset="UTF-8" />
@@ -52,6 +52,22 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 		}
 		<ClientRouter />
 		<style is:inline>
+			html {
+				overflow-y: scroll;
+				scrollbar-gutter: stable;
+			}
+
+			html::-webkit-scrollbar {
+				width: 4px;
+				height: 4px;
+			}
+
+			html::-webkit-scrollbar-button {
+				display: none;
+				width: 0;
+				height: 0;
+			}
+
 			html.intro-pending #page-transition-overlay {
 				pointer-events: auto;
 			}
@@ -60,6 +76,11 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 			   back to cover after the stripe-out animation and blink away. */
 			html.intro-pending:not(.intro-revealing) .page-transition-bar {
 				transform: translateY(0);
+			}
+
+			html.intro-pending {
+				overflow-x: clip;
+				overflow-y: scroll;
 			}
 
 			html.intro-pending body {
@@ -140,7 +161,7 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 			})();
 		</script>
 	</head>
-	<body class="relative flex min-h-screen max-w-[100vw] flex-col overflow-x-clip bg-[#131415] font-sans text-base text-setin-fg antialiased">
+	<body class="relative flex min-h-screen max-w-[100vw] flex-col overflow-x-clip bg-[#151515] font-sans text-base text-setin-fg antialiased">
 		<div class="noise-overlay noise-overlay--coarse" aria-hidden="true"></div>
 		<div class="noise-overlay noise-overlay--fine" aria-hidden="true"></div>
 		<div class="noise-scanlines" aria-hidden="true"></div>
@@ -177,10 +198,19 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 				class="site-cursor__dot"
 				src="/icons/Cursor.svg"
 				alt=""
-				width="21"
-				height="21"
+				width="18"
+				height="18"
 				draggable="false"
 			/>
+		</div>
+
+		<div
+			id="site-cursor-label"
+			class="site-cursor-label"
+			transition:persist="site-cursor-label"
+			aria-hidden="true"
+		>
+			<span class="site-cursor-label__text"></span>
 		</div>
 
 		<script>
@@ -196,6 +226,8 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 			import { initHandParticles } from '../scripts/initHandParticles.ts';
 			import { initPressFeedback } from '../scripts/initPressFeedback.ts';
 			import { initPixelButtonHover } from '../scripts/initPixelButtonHover.ts';
+			import { initPixelSeam } from '../scripts/initPixelSeam.ts';
+			import { initHeroStickers } from '../scripts/initHeroStickers.ts';
 
 			function bootRivePlayers() {
 				// Dynamic import so a Rive/Vite dep failure can't block hero boot.
@@ -219,6 +251,8 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 				initHandParticles();
 				initPressFeedback();
 				initPixelButtonHover();
+				initPixelSeam();
+				initHeroStickers();
 				bootRivePlayers();
 			}
 
@@ -234,6 +268,8 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 				initHandParticles();
 				initPressFeedback();
 				initPixelButtonHover();
+				initPixelSeam();
+				initHeroStickers();
 				bootRivePlayers();
 			});
 		</script>
@@ -320,7 +356,7 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 	.page-transition-bar {
 		flex: 1 1 20%;
 		height: 100%;
-		background-color: #1f1f1f;
+		background-color: #151515;
 		transform: translateY(-100%);
 		will-change: transform;
 	}
@@ -377,21 +413,6 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 	.page-transition-overlay .logo-mark {
 		position: relative;
 		z-index: 1;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.page-transition-overlay.is-covering .page-transition-bar,
-		.page-transition-overlay.is-revealing .page-transition-bar {
-			animation: none !important;
-		}
-
-		.page-transition-overlay.is-covered .page-transition-bar {
-			transform: translateY(0);
-		}
-
-		.page-transition-overlay:not(.is-covered):not(.is-active) .page-transition-bar {
-			transform: translateY(-100%);
-		}
 	}
 
 	.noise-overlay {

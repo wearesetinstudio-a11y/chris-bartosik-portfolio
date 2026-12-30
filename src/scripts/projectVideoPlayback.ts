@@ -61,22 +61,7 @@ export function initObservedProjectVideos({
 		prepareProjectVideo(video);
 	});
 
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const cleanups: Array<() => void> = [];
-
-	if (reduceMotion) {
-		videos.forEach((video) => {
-			if (eagerWarm) {
-				warmProjectVideo(video);
-				onWarm?.(video);
-			}
-			pauseProjectVideo(video);
-		});
-		win[cleanupKey] = () => {
-			videos.forEach(pauseProjectVideo);
-		};
-		return;
-	}
 
 	if (typeof IntersectionObserver === 'undefined') {
 		videos.forEach((video) => {

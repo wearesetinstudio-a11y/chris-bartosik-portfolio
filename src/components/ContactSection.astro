@@ -26,7 +26,7 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 ];
 ---
 
-<section id="contact" class="relative bg-[#131415] px-[var(--page-gutter)] py-[var(--section-padding-y)]">
+<section id="contact" class="relative bg-[#151515] px-[var(--page-gutter)] py-[var(--section-padding-y)]">
 	<div class="grid gap-8 md:gap-16 lg:grid-cols-2 lg:items-start lg:gap-24">
 		<div class="flex flex-col">
 			<h2 id="contact-heading" class="contact-heading uppercase leading-[1.15] text-setin-fg">
@@ -329,36 +329,6 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.contact-email-cta:hover,
-		.contact-email-cta:focus-visible,
-		.contact-email-cta.is-hovering {
-			background-color: #ffffff;
-		}
-
-		.contact-email-cta:hover .contact-email-cta__label-line--default,
-		.contact-email-cta:focus-visible .contact-email-cta__label-line--default,
-		.contact-email-cta.is-hovering .contact-email-cta__label-line--default {
-			color: #18191b;
-		}
-
-		.contact-email-cta:hover .contact-email-cta__roll-inner,
-		.contact-email-cta:focus-visible .contact-email-cta__roll-inner,
-		.contact-email-cta.is-hovering .contact-email-cta__roll-inner {
-			transform: none;
-		}
-
-		.contact-email-cta:hover .contact-email-cta__hand img,
-		.contact-email-cta:focus-visible .contact-email-cta__hand img {
-			filter: none;
-		}
-
-		.contact-email-cta__hand.is-waving,
-		.contact-email-cta:hover .contact-email-cta__hand,
-		.contact-email-cta:focus-visible .contact-email-cta__hand {
-			animation: none;
-		}
-	}
 </style>
 
 <script>
@@ -407,7 +377,7 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 		}
 
 		function startHandWaveLoop() {
-			if (!hand || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+			if (!hand) return;
 			if (isButtonHovered || handWaveIntervalId !== null) return;
 
 			playHandWave();

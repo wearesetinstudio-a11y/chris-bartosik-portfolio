@@ -1,0 +1,11 @@
+<svg width="79" height="52" viewBox="0 0 79 52" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<use xlink:href="#stroke0_2279_63529" fill="#146EF5"/>
+<mask id="stroke1_2279_63529" maskUnits="userSpaceOnUse" x="0" y="0" width="79" height="52" fill="black">
+<rect fill="white" width="79" height="52"/>
+<use xlink:href="#stroke0_2279_63529"/>
+</mask>
+<path d="M75 4L52.3448 48H31.0651L40.5463 29.7645H40.1209C32.299 39.8523 20.6286 46.493 4 48L4 30.0168C4 30.0168 14.6377 29.3927 20.8913 22.8607H4L4 4.00039L22.984 4.00039V19.5127L23.41 19.511L31.1676 4.00033L45.5247 4.00033V19.4144L45.9509 19.4138L53.9994 4L75 4Z" stroke-width="8" stroke-linejoin="round" stroke="white" mask="url(#stroke1_2279_63529)"/>
+<defs>
+<path id="stroke0_2279_63529" d="M75 4L52.3448 48H31.0651L40.5463 29.7645H40.1209C32.299 39.8523 20.6286 46.493 4 48L4 30.0168C4 30.0168 14.6377 29.3927 20.8913 22.8607H4L4 4.00039L22.984 4.00039V19.5127L23.41 19.511L31.1676 4.00033L45.5247 4.00033V19.4144L45.9509 19.4138L53.9995 4L75 4Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</svg>

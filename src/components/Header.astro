@@ -1,8 +1,7 @@
 ---
-import RollingLink from './RollingLink.astro';
-import WorkWithUsButton from './WorkWithUsButton.astro';
-import ChrisLogo from './ChrisLogo.astro';
 import { t } from '../utils/i18n.ts';
+import { withPublicAssetVersion } from '../utils/withPublicAssetVersion';
+import { formatPanamaClock } from '../scripts/initHeroTime.ts';
 
 interface Props {
 	projectCount?: number;
@@ -11,12 +10,10 @@ interface Props {
 }
 
 const {
-	projectCount = 0,
 	waitForIntro = false,
 	theme = 'default',
 } = Astro.props;
 
-const workWithUsHref = '#contact';
 const isLightBg = theme === 'light-bg';
 const isOverDark = theme === 'over-dark';
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -34,74 +31,172 @@ function isNavActive(href: string) {
 }
 
 const nav = [
-	{ href: '/', label: t('nav.home', 'en'), i18nKey: 'nav.home' },
-	{ href: '/skills', label: t('nav.skills', 'en'), i18nKey: 'nav.skills' },
-	{ href: '/projects', label: t('nav.projects', 'en'), i18nKey: 'nav.projects' },
-	{ href: '/cases', label: t('nav.cases', 'en'), i18nKey: 'nav.cases' },
 	{ href: '/about', label: t('nav.about', 'en'), i18nKey: 'nav.about' },
+	{ href: '/projects', label: t('nav.portfolio', 'en'), i18nKey: 'nav.portfolio' },
+	{ href: '/cases', label: t('nav.articles', 'en'), i18nKey: 'nav.articles' },
 ];
+
+const logoLetters = ['c', 'h', 'r', 'i', 's'] as const;
+const arrowSrc = withPublicAssetVersion('/icons/arrow.svg');
+const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
+const panamaTime = formatPanamaClock();
 
 const headerClass = waitForIntro
 	? 'opacity-0 -translate-y-2 pointer-events-none'
 	: 'opacity-100 translate-y-0';
+const playNavIntro = currentPath === '/';
 ---
+
+<a
+	href="/"
+	id="site-logo"
+	class:list={['site-header__logo-link', playNavIntro && 'site-header--nav-intro', headerClass]}
+	aria-label={t('nav.homeAria', 'en')}
+	data-i18n-aria="nav.homeAria"
+	data-nav-reveal
+>
+	<span class="site-header__reveal">
+		<span class="site-header__reveal-inner">
+			<span class="site-header__logo" aria-hidden="true">
+				{
+					logoLetters.map((letter, index) => (
+						<span
+							class:list={[
+								'site-header__logo-cube',
+								index % 2 === 1 && 'site-header__logo-cube--low',
+							]}
+							data-logo-cube
+						>
+							<img
+								src={withPublicAssetVersion(`/logos/${letter}.svg`)}
+								alt=""
+								width="24"
+								height="24"
+								class="site-header__logo-letter"
+								data-logo-cube-inner
+								decoding="async"
+							/>
+						</span>
+					))
+				}
+			</span>
+		</span>
+	</span>
+</a>
 
 <header
 	id="site-header"
 	data-wait-intro={waitForIntro ? 'true' : 'false'}
 	data-theme={theme}
 	class:list={[
-		'site-header fixed inset-x-0 top-0 z-50 bg-transparent transition-[background-color] duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]',
+		'site-header absolute inset-x-0 top-0 z-50 bg-transparent',
 		isLightBg && 'site-header--light-bg',
 		isOverDark && 'site-header--over-dark',
+		playNavIntro && 'site-header--nav-intro',
 		headerClass,
 	]}
 >
-	<div class="site-header__inner grid h-[72px] w-full grid-cols-[1fr_auto] items-center md:h-[100px] md:grid-cols-[1fr_auto_1fr]">
-		<a
-			href="/"
-			class="site-header__logo-link block w-fit justify-self-start transition-opacity hover:opacity-70"
-			aria-label={t('nav.homeAria', 'en')}
-			data-i18n-aria="nav.homeAria"
-		>
-			<div class="site-header__logo-mark flex items-center" aria-hidden="true">
-				<ChrisLogo size="nav" />
-			</div>
-		</a>
+	<div class="site-header__inner">
+		<span class="site-header__logo-spacer" aria-hidden="true"></span>
 
 		<nav
-			class="site-header__nav hidden items-center justify-center gap-5 md:flex lg:gap-8 xl:gap-10"
+			class="site-header__nav"
 			aria-label={t('nav.main', 'en')}
 			data-i18n-aria="nav.main"
 		>
 			{
-				nav.map((item) => (
-					<RollingLink
-						href={item.href}
-						label={item.label}
-						inverted={isLightBg}
-						i18nKey={item.i18nKey}
-						current={isNavSelected(item.href)}
-						active={isNavActive(item.href)}
-					/>
-				))
+				nav.map((item) => {
+					const selected = isNavSelected(item.href);
+					const active = isNavActive(item.href);
+					return (
+						<a
+							href={item.href}
+							class:list={[
+								'site-header__link',
+								selected && 'site-header__link--current',
+								active && !selected && 'site-header__link--active',
+							]}
+							aria-current={selected ? 'page' : active ? 'true' : undefined}
+							data-nav-reveal
+						>
+							<span class="site-header__reveal">
+								<span class="site-header__reveal-inner">
+									<span class="site-header__bracket site-header__bracket--open" aria-hidden="true">[</span>
+									<span class="site-header__link-label">
+										<span class="site-header__link-roll">
+											<span data-i18n={item.i18nKey}>{item.label}</span>
+											<span data-i18n={item.i18nKey} aria-hidden="true">{item.label}</span>
+										</span>
+									</span>
+									<img
+										src={arrowSrc}
+										alt=""
+										width="16"
+										height="16"
+										class="site-header__arrow"
+										aria-hidden="true"
+									/>
+									<span class="site-header__bracket site-header__bracket--close" aria-hidden="true">]</span>
+								</span>
+							</span>
+						</a>
+					);
+				})
 			}
+
+			<span class="site-header__reveal" data-nav-reveal>
+				<span class="site-header__reveal-inner">
+					<a
+						href="#contact"
+						class="site-header__talk"
+						data-open-contact
+					>
+						<span class="site-header__talk-photo-wrap">
+							<img
+								src={portraitSrc}
+								alt=""
+								width="32"
+								height="32"
+								class="site-header__talk-photo"
+								decoding="async"
+							/>
+						</span>
+						<span class="site-header__link-label">
+							<span class="site-header__link-roll">
+								<span data-i18n="cta.letsTalk">{t('cta.letsTalk', 'en')}</span>
+								<span data-i18n="cta.letsTalk" aria-hidden="true">{t('cta.letsTalk', 'en')}</span>
+							</span>
+						</span>
+						<img
+							src={arrowSrc}
+							alt=""
+							width="16"
+							height="16"
+							class="site-header__arrow site-header__arrow--talk"
+							aria-hidden="true"
+						/>
+					</a>
+				</span>
+			</span>
 		</nav>
 
-		<div class="site-header__cta hidden justify-self-end md:block">
-			<WorkWithUsButton href={workWithUsHref} variant="solid" i18nKey="cta.workWithMe" />
-		</div>
+		<p class="site-header__meta">
+			<span class="site-header__reveal" data-nav-reveal>
+				<span class="site-header__reveal-inner" data-i18n="nav.location">{t('nav.location', 'en')}</span>
+			</span>
+			<span class="site-header__reveal" data-nav-reveal>
+				<span class="site-header__reveal-inner site-header__meta-time">
+					<span class="site-header__meta-sep" aria-hidden="true">/</span>
+					<time data-nav-time>{panamaTime}</time>
+				</span>
+			</span>
+		</p>
 
-		<div class="header-mobile-tools relative z-[60] flex items-center gap-5 md:hidden">
-			<WorkWithUsButton
-				href={workWithUsHref}
-				variant="solid"
-				i18nKey="cta.workWithMe"
-			/>
+		<div class="header-mobile-tools">
 			<button
 				type="button"
 				id="mobile-nav-toggle"
-				class="mobile-nav-toggle relative flex h-10 w-10 items-center justify-center"
+				class="mobile-nav-toggle"
 				aria-expanded="false"
 				aria-controls="mobile-nav-panel"
 				aria-label={t('nav.openMenu', 'en')}
@@ -117,6 +212,100 @@ const headerClass = waitForIntro
 		</div>
 	</div>
 </header>
+
+<nav
+	id="site-nav-dock"
+	class="site-nav-dock"
+	aria-label={t('nav.main', 'en')}
+	data-i18n-aria="nav.main"
+	aria-hidden="true"
+	inert
+>
+	<div class="site-nav-dock__inner">
+		{
+			nav.map((item) => {
+				const selected = isNavSelected(item.href);
+				const active = isNavActive(item.href);
+				return (
+					<a
+						href={item.href}
+						class:list={[
+							'site-header__link',
+							selected && 'site-header__link--current',
+							active && !selected && 'site-header__link--active',
+						]}
+						aria-current={selected ? 'page' : active ? 'true' : undefined}
+					>
+						<span class="site-header__bracket site-header__bracket--open" aria-hidden="true">[</span>
+						<span class="site-header__link-label">
+							<span class="site-header__link-roll">
+								<span data-i18n={item.i18nKey}>{item.label}</span>
+								<span data-i18n={item.i18nKey} aria-hidden="true">{item.label}</span>
+							</span>
+						</span>
+						<img
+							src={arrowSrc}
+							alt=""
+							width="16"
+							height="16"
+							class="site-header__arrow"
+							aria-hidden="true"
+						/>
+						<span class="site-header__bracket site-header__bracket--close" aria-hidden="true">]</span>
+					</a>
+				);
+			})
+		}
+
+		<a
+			href="#contact"
+			class="site-header__talk"
+			data-open-contact
+		>
+			<span class="site-header__talk-photo-wrap">
+				<img
+					src={portraitSrc}
+					alt=""
+					width="32"
+					height="32"
+					class="site-header__talk-photo"
+					decoding="async"
+				/>
+			</span>
+			<span class="site-header__link-label">
+				<span class="site-header__link-roll">
+					<span data-i18n="cta.letsTalk">{t('cta.letsTalk', 'en')}</span>
+					<span data-i18n="cta.letsTalk" aria-hidden="true">{t('cta.letsTalk', 'en')}</span>
+				</span>
+			</span>
+			<img
+				src={arrowSrc}
+				alt=""
+				width="16"
+				height="16"
+				class="site-header__arrow site-header__arrow--talk"
+				aria-hidden="true"
+			/>
+		</a>
+
+		<span class="site-nav-dock__divider" aria-hidden="true"></span>
+		<button
+			type="button"
+			class="mobile-nav-toggle site-nav-dock__menu"
+			aria-expanded="false"
+			aria-controls="mobile-nav-panel"
+			aria-label={t('nav.openMenu', 'en')}
+			data-i18n-aria="nav.openMenu"
+		>
+			<span class="mobile-nav-toggle__dots" aria-hidden="true">
+				<span class="mobile-nav-toggle__dot"></span>
+				<span class="mobile-nav-toggle__dot"></span>
+				<span class="mobile-nav-toggle__dot"></span>
+				<span class="mobile-nav-toggle__dot"></span>
+			</span>
+		</button>
+	</div>
+</nav>
 
 <div
 	id="mobile-nav-panel"
@@ -155,250 +344,442 @@ const headerClass = waitForIntro
 					);
 				})
 			}
+			<a
+				href="#contact"
+				class="mobile-nav-link text-[2rem] font-semibold uppercase leading-none text-setin-fg"
+				data-mobile-nav-link
+				data-open-contact
+				data-i18n="cta.letsTalk"
+			>
+				{t('cta.letsTalk', 'en')}
+			</a>
 		</nav>
-
 	</div>
 </div>
 
 <style is:global>
 	.site-header {
 		pointer-events: none;
+		--header-fg: #f5f5f5;
+		--header-muted: rgba(245, 245, 245, 0.42);
+		--header-arrow-filter: brightness(0) invert(1);
+	}
+
+	.site-header--light-bg {
+		--header-fg: #151515;
+		--header-muted: rgba(21, 21, 21, 0.42);
+		--header-arrow-filter: none;
 	}
 
 	.site-header__logo-link,
-	.site-header nav,
-	.site-header__cta,
+	.site-header__nav,
+	.site-header__meta,
 	.header-mobile-tools,
 	.mobile-nav-toggle {
 		pointer-events: auto;
 	}
 
-	.site-header.header-solid {
-		background-color: #131415;
-	}
-
-	.site-header--light-bg.header-solid,
-	.site-header--light-bg.is-scrolled {
-		background-color: #ffffff;
-	}
-
 	.site-header__inner {
-		position: relative;
-		padding-left: calc(var(--page-gutter) - 20px);
-		padding-right: calc(var(--page-gutter) - 20px);
-		transition: padding 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.site-header__inner::after {
-		content: '';
-		position: absolute;
-		left: calc(var(--page-gutter) - 20px);
-		right: calc(var(--page-gutter) - 20px);
-		bottom: 0;
-		height: 1px;
-		background-color: var(--color-setin-border, rgba(255, 255, 255, 0.12));
-		opacity: 0;
-		pointer-events: none;
-		transition:
-			left 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-			right 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-			opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.site-header.is-scrolled .site-header__inner,
-	.site-header.header-solid .site-header__inner {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		width: 100%;
+		height: 72px;
 		padding-left: var(--page-gutter);
 		padding-right: var(--page-gutter);
 	}
 
-	.site-header.is-scrolled .site-header__inner::after,
-	.site-header.header-solid .site-header__inner::after {
+	.site-header__logo-link {
+		position: fixed;
+		top: 0;
 		left: var(--page-gutter);
-		right: var(--page-gutter);
+		z-index: 9998;
+		display: flex;
+		align-items: center;
+		width: fit-content;
+		height: 72px;
+		text-decoration: none;
+		pointer-events: auto;
+		transition: opacity 0.25s ease;
+	}
+
+	.site-header__logo-spacer {
+		display: block;
+		width: 100px;
+		height: 22px;
+		justify-self: start;
+	}
+
+	.site-header__logo-link:hover {
+		opacity: 0.72;
+	}
+
+	.site-header__logo {
+		display: flex;
+		align-items: flex-start;
+		gap: 0;
+		padding-bottom: 2px;
+	}
+
+	.site-header__logo-cube {
+		display: block;
+		width: 20px;
+		height: 20px;
+	}
+
+	.site-header__logo-cube--low {
+		margin-top: 2px;
+	}
+
+	.site-header__logo-letter {
+		display: block;
+		width: 20px;
+		height: 20px;
+		transform: rotate(0deg);
+		transform-origin: center;
+		will-change: transform;
+	}
+
+	#site-logo .site-header__reveal {
+		overflow: visible;
+	}
+
+	#site-logo.site-header--nav-intro:not(.is-visible) .site-header__reveal {
+		overflow: hidden;
+	}
+
+	.site-header__reveal {
+		display: inline-flex;
+		overflow: hidden;
+		vertical-align: middle;
+	}
+
+	.site-header__reveal-inner {
+		display: inline-flex;
+		align-items: center;
+		gap: inherit;
+	}
+
+	.site-header__link .site-header__reveal,
+	.site-header__talk .site-header__reveal,
+	.site-header__link .site-header__reveal-inner,
+	.site-header__talk .site-header__reveal-inner {
+		gap: inherit;
+	}
+
+	.site-header--nav-intro .site-header__reveal-inner {
+		opacity: 0;
+		transform: translate3d(0, 110%, 0);
+	}
+
+	.site-header--nav-intro [data-nav-reveal].is-visible .site-header__reveal-inner,
+	.site-header__logo-link.site-header--nav-intro.is-visible .site-header__reveal-inner {
 		opacity: 1;
+		transform: translate3d(0, 0, 0);
+		transition:
+			transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 450ms cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	@media (max-width: 767px) {
-		.site-header__inner {
-			padding-left: calc(var(--page-gutter) - 6px);
-			padding-right: calc(var(--page-gutter) - 6px);
-		}
-
-		.site-header__inner::after {
-			left: calc(var(--page-gutter) - 6px);
-			right: calc(var(--page-gutter) - 6px);
-		}
-
-		.site-header.is-scrolled .site-header__inner,
-		.site-header.header-solid .site-header__inner {
-			padding-left: var(--page-gutter);
-			padding-right: var(--page-gutter);
-		}
-
-		.site-header.is-scrolled .site-header__inner::after,
-		.site-header.header-solid .site-header__inner::after {
-			left: var(--page-gutter);
-			right: var(--page-gutter);
-		}
+	.site-header--nav-intro.is-nav-intro-resetting .site-header__reveal-inner {
+		transition: none;
 	}
 
-	.rolling-link,
+	.site-header__nav {
+		display: none;
+	}
+
+	.site-header__link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.45em;
+		box-sizing: border-box;
+		min-height: 44px;
+		padding: 6px 16px;
+		border-radius: 12px;
+		color: var(--header-fg);
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		line-height: 1;
+		text-decoration: none;
+		text-transform: uppercase;
+		white-space: nowrap;
+		transition: opacity 0.25s ease;
+	}
+
+	.site-header__link--current {
+		opacity: 0.42;
+	}
+
+	.site-header__bracket {
+		display: inline-block;
+		font-weight: 600;
+		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.site-header__link-label {
+		display: block;
+		height: 1.15em;
+		overflow: hidden;
+	}
+
+	.site-header__link-roll {
+		display: flex;
+		flex-direction: column;
+		transition: transform 0.3s ease-in;
+	}
+
+	.site-header__link-roll > span {
+		display: flex;
+		align-items: center;
+		height: 1.15em;
+	}
+
+	.site-header__arrow {
+		display: block;
+		width: 14px;
+		height: 14px;
+		flex-shrink: 0;
+		filter: var(--header-arrow-filter);
+		transform: rotate(0deg);
+		transform-origin: center;
+		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.site-header__talk {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-left: 0.35rem;
+		padding: 8px 10px 8px 8px;
+		border-radius: 12px;
+		background: #ffffff;
+		color: #151515;
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		line-height: 1;
+		text-decoration: none;
+		text-transform: uppercase;
+		white-space: nowrap;
+		transition: opacity 0.25s ease;
+	}
+
+	.site-header__talk-photo-wrap {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		flex-shrink: 0;
+	}
+
+	.site-header__talk-photo {
+		display: block;
+		width: 28px;
+		height: 28px;
+		border-radius: 999px;
+		object-fit: cover;
+		object-position: center 18%;
+		transition:
+			width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+			height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.site-header__arrow--talk {
+		width: 16px;
+		height: 16px;
+		margin-left: calc(0.45em - 0.75rem);
+		filter: none;
+	}
+
+	.site-header__meta {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		justify-self: end;
+		gap: 0.4rem;
+		margin: 0;
+		color: #6F6F6F;
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		line-height: 1;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.site-header__meta-time {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.site-header__meta-sep {
+		display: none;
+	}
+
+	.site-header__meta [data-nav-time] {
+		display: inline-block;
+		width: 8.75em;
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1;
+		letter-spacing: 0.06em;
+		text-align: right;
+	}
+
+	.header-mobile-tools {
+		display: none;
+	}
+
 	.mobile-nav-link {
 		transition: opacity 0.25s ease;
 	}
 
-	.rolling-link--current,
 	.mobile-nav-link--current {
 		opacity: 0.38;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.rolling-link--current:hover,
-		.rolling-link--current:focus-visible,
+		.site-header__talk:hover .site-header__arrow,
+		.site-header__talk:focus-visible .site-header__arrow {
+			transform: rotate(45deg);
+		}
+
+		.site-header__talk:hover .site-header__link-roll,
+		.site-header__talk:focus-visible .site-header__link-roll {
+			transform: translateY(-50%);
+			transition-duration: 450ms;
+			transition-timing-function: ease-out;
+		}
+
+		.site-header__talk:hover .site-header__talk-photo,
+		.site-header__talk:focus-visible .site-header__talk-photo {
+			width: 26px;
+			height: 26px;
+		}
+
+		.site-header__link:hover .site-header__bracket--open,
+		.site-header__link:focus-visible .site-header__bracket--open {
+			transform: translateX(2px);
+		}
+
+		.site-header__link:hover .site-header__bracket--close,
+		.site-header__link:focus-visible .site-header__bracket--close {
+			transform: translateX(-2px);
+		}
+
+		.site-header__link:hover .site-header__arrow,
+		.site-header__link:focus-visible .site-header__arrow {
+			transform: rotate(45deg);
+		}
+
+		.site-header__link:hover .site-header__link-roll,
+		.site-header__link:focus-visible .site-header__link-roll {
+			transform: translateY(-50%);
+			transition-duration: 450ms;
+			transition-timing-function: ease-out;
+		}
+
+		.site-header__link--current:hover,
+		.site-header__link--current:focus-visible,
 		.mobile-nav-link--current:hover,
 		.mobile-nav-link--current:focus-visible {
 			opacity: 1;
 		}
 	}
 
-	@media (hover: none), (pointer: coarse) {
-		.rolling-link--current.is-pressed,
-		.mobile-nav-link--current.is-pressed {
-			opacity: 1;
+	@media (prefers-reduced-motion: reduce) {
+		.site-header__bracket,
+		.site-header__arrow,
+		.site-header__link-roll,
+		.site-header__talk-photo {
+			transition: none;
 		}
 	}
 
-	.site-header__logo-text {
-		white-space: nowrap;
+	@media (min-width: 768px) {
+		.site-header__inner {
+			grid-template-columns: 1fr auto 1fr;
+			height: 96px;
+		}
+
+		.site-header__logo-link {
+			height: 96px;
+		}
+
+		.site-header__nav {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.4rem;
+		}
+
+		.site-header__meta {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			gap: 0.55rem;
+		}
+
+		.site-header__meta-sep {
+			display: inline;
+		}
+
+		.site-header__meta [data-nav-time] {
+			text-align: left;
+		}
 	}
 
-	.site-header__logo-mark .logo-mark img {
-		transition: filter 0.35s ease;
+	@media (min-width: 1100px) {
+		.site-header__nav {
+			gap: 0.55rem;
+		}
+
+		.site-header__link {
+			min-height: 46px;
+			padding: 7px 18px;
+			font-size: 0.84rem;
+		}
+
+		.site-header__talk {
+			font-size: 0.88rem;
+			padding: 8px 10px 8px 8px;
+		}
+
+		.site-header__meta {
+			gap: 0.65rem;
+			font-size: 0.78rem;
+		}
 	}
 
-	.site-header--light-bg:not(.header-solid) .site-header__logo-text,
-	.site-header--light-bg.header-solid .site-header__logo-text {
-		color: #000000;
+	body.mobile-nav-open #site-header {
+		position: fixed;
+		background-color: transparent;
 	}
 
-	.site-header--light-bg:not(.header-solid) .site-header__logo-mark .logo-mark__name,
-	.site-header--light-bg.header-solid .site-header__logo-mark .logo-mark__name {
-		filter: brightness(0);
-	}
-
-	.site-header--light-bg:not(.header-solid) .rolling-link,
-	.site-header--light-bg:not(.header-solid) .rolling-link span,
-	.site-header--light-bg.header-solid .rolling-link,
-	.site-header--light-bg.header-solid .rolling-link span {
-		color: #000000 !important;
-	}
-
-	.site-header--light-bg:not(.header-solid) .work-with-us-button:not(.work-with-us-button--solid),
-	.site-header--light-bg:not(.header-solid) .work-with-us-button:not(.work-with-us-button--solid) span,
-	.site-header--light-bg.header-solid .work-with-us-button:not(.work-with-us-button--solid),
-	.site-header--light-bg.header-solid .work-with-us-button:not(.work-with-us-button--solid) span {
-		color: #000000 !important;
-	}
-
-	.site-header--light-bg:not(.header-solid) .work-with-us-button:not(.work-with-us-button--solid) .work-with-us-button__underline,
-	.site-header--light-bg.header-solid .work-with-us-button:not(.work-with-us-button--solid) .work-with-us-button__underline {
-		background-color: #000000 !important;
-	}
-
-	.site-header--light-bg:not(.header-solid) .mobile-nav-toggle,
-	.site-header--light-bg.header-solid .mobile-nav-toggle {
-		color: #000000;
-	}
-
-	.site-header--light-bg.header-solid .site-header__inner::after {
-		background-color: rgba(0, 0, 0, 0.12);
-	}
-
-	/* Project heroes: white chrome over dark media, then light solid on scroll */
-	.site-header--over-dark.header-solid,
-	.site-header--over-dark.is-scrolled {
-		background-color: #ffffff;
-	}
-
-	.site-header--over-dark.header-solid .site-header__logo-text,
-	.site-header--over-dark.is-scrolled .site-header__logo-text {
-		color: #000000;
-	}
-
-	.site-header--over-dark.header-solid .site-header__logo-mark .logo-mark__name,
-	.site-header--over-dark.is-scrolled .site-header__logo-mark .logo-mark__name {
-		filter: brightness(0);
-	}
-
-	.site-header--over-dark.header-solid .rolling-link,
-	.site-header--over-dark.header-solid .rolling-link span,
-	.site-header--over-dark.is-scrolled .rolling-link,
-	.site-header--over-dark.is-scrolled .rolling-link span {
-		color: #000000 !important;
-	}
-
-	.site-header--over-dark.header-solid .work-with-us-button:not(.work-with-us-button--solid),
-	.site-header--over-dark.header-solid .work-with-us-button:not(.work-with-us-button--solid) span,
-	.site-header--over-dark.is-scrolled .work-with-us-button:not(.work-with-us-button--solid),
-	.site-header--over-dark.is-scrolled .work-with-us-button:not(.work-with-us-button--solid) span {
-		color: #000000 !important;
-	}
-
-	.site-header--over-dark.header-solid .work-with-us-button:not(.work-with-us-button--solid) .work-with-us-button__underline,
-	.site-header--over-dark.is-scrolled .work-with-us-button:not(.work-with-us-button--solid) .work-with-us-button__underline {
-		background-color: #000000 !important;
-	}
-
-	.site-header--over-dark.header-solid .mobile-nav-toggle,
-	.site-header--over-dark.is-scrolled .mobile-nav-toggle {
-		color: #000000;
-	}
-
-	.site-header--over-dark.header-solid .site-header__inner::after,
-	.site-header--over-dark.is-scrolled .site-header__inner::after {
-		background-color: rgba(0, 0, 0, 0.12);
-	}
-
-	body.mobile-nav-open .site-header--light-bg .site-header__logo-text {
-		color: #f5f5f5;
-	}
-
-	body.mobile-nav-open .site-header--light-bg .site-header__logo-mark .logo-mark__name {
-		filter: none;
-	}
-
-	body.mobile-nav-open .site-header--light-bg .header-mobile-tools .work-with-us-button:not(.work-with-us-button--solid),
-	body.mobile-nav-open .site-header--light-bg .header-mobile-tools .work-with-us-button:not(.work-with-us-button--solid) span {
-		color: #f5f5f5 !important;
-	}
-
-	body.mobile-nav-open .site-header--light-bg .header-mobile-tools .work-with-us-button:not(.work-with-us-button--solid) .work-with-us-button__underline {
-		background-color: #f5f5f5 !important;
+	body.mobile-nav-open .site-header--light-bg {
+		--header-fg: #f5f5f5;
+		--header-muted: rgba(245, 245, 245, 0.42);
+		--header-arrow-filter: brightness(0) invert(1);
 	}
 
 	body.mobile-nav-open .site-header--light-bg .mobile-nav-toggle {
 		color: #f5f5f5;
 	}
 
-	body.mobile-nav-open #site-header {
-		background-color: transparent;
-		transition-property: transform, opacity;
-	}
-
-	body.mobile-nav-open #site-header .site-header__logo-link,
-	body.mobile-nav-open #site-header .site-header__logo-mark .logo-mark img {
-		transition: none;
-	}
-
-	.header-mobile-tools {
-		pointer-events: auto;
-	}
-
 	.mobile-nav-toggle {
 		position: relative;
 		z-index: 60;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
 		pointer-events: auto;
-		color: #f5f5f5;
+		color: var(--header-fg);
 		touch-action: manipulation;
 		-webkit-tap-highlight-color: transparent;
 		appearance: none;
@@ -453,16 +834,6 @@ const headerClass = waitForIntro
 		right: 1px;
 	}
 
-	.site-header:not(.site-header--light-bg) .mobile-nav-toggle {
-		color: #f5f5f5;
-	}
-
-	.site-header--over-dark.is-scrolled .mobile-nav-toggle,
-	.site-header--over-dark.header-solid .mobile-nav-toggle {
-		color: #000000;
-	}
-
-	/* Morphing 4 squares into one solid square (12x12px) centered */
 	.mobile-nav-toggle.is-open .mobile-nav-toggle__dot:nth-child(1) {
 		transform: translate3d(2.25px, 2.25px, 0) scale(1.35);
 	}
@@ -521,7 +892,7 @@ const headerClass = waitForIntro
 	.mobile-nav-bar {
 		flex: 1 1 20%;
 		height: 100%;
-		background-color: #1f1f1f;
+		background-color: #151515;
 		transform: translateY(-100%);
 		will-change: transform;
 	}
@@ -618,29 +989,25 @@ const headerClass = waitForIntro
 		transition-delay: 165ms;
 	}
 
-	.mobile-nav-panel.is-open.is-content-ready .mobile-nav-link:nth-child(5) {
-		transition-delay: 220ms;
-	}
-
 	.mobile-nav-panel.is-content-exiting .mobile-nav-link {
 		opacity: 0;
 		transform: translateX(-1.75rem);
 	}
 
 	.mobile-nav-panel.is-content-exiting .mobile-nav-link:nth-child(4) {
-		transition-delay: 55ms;
+		transition-delay: 0ms;
 	}
 
 	.mobile-nav-panel.is-content-exiting .mobile-nav-link:nth-child(3) {
-		transition-delay: 110ms;
+		transition-delay: 55ms;
 	}
 
 	.mobile-nav-panel.is-content-exiting .mobile-nav-link:nth-child(2) {
-		transition-delay: 165ms;
+		transition-delay: 110ms;
 	}
 
 	.mobile-nav-panel.is-content-exiting .mobile-nav-link:nth-child(1) {
-		transition-delay: 220ms;
+		transition-delay: 165ms;
 	}
 
 	body.mobile-nav-open {
@@ -649,102 +1016,246 @@ const headerClass = waitForIntro
 		touch-action: none;
 	}
 
+	.site-nav-dock {
+		--header-fg: #151515;
+		--header-muted: rgba(21, 21, 21, 0.42);
+		--header-arrow-filter: none;
+		position: fixed;
+		left: 50%;
+		bottom: 16px;
+		z-index: 74;
+		display: block;
+		width: max-content;
+		max-width: calc(100vw - 32px);
+		pointer-events: none;
+		visibility: hidden;
+		transform: translate(-50%, calc(100% + 16px));
+		transition:
+			transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+			visibility 0s linear 0.45s;
+	}
+
+	.site-nav-dock.is-visible {
+		pointer-events: auto;
+		visibility: visible;
+		transform: translate(-50%, 0);
+		transition:
+			transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+			visibility 0s linear 0s;
+	}
+
+	.site-nav-dock__inner {
+		display: flex;
+		align-items: center;
+		gap: 0.2rem;
+		padding: 6px;
+		border-radius: 16px;
+		background: #ffffff;
+		box-shadow:
+			0 10px 30px rgba(21, 21, 21, 0.12),
+			0 1px 0 rgba(21, 21, 21, 0.04);
+	}
+
+	.site-nav-dock .site-header__link {
+		display: none;
+		color: #151515;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+	}
+
+	.site-nav-dock .site-header__bracket {
+		color: #151515;
+		font-weight: 600;
+	}
+
+	.site-nav-dock .site-header__talk {
+		margin-left: 0;
+		background: #151515;
+		color: #ffffff;
+		gap: 0.75rem;
+		padding: 8px 12px 8px 8px;
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+	}
+
+	.site-nav-dock .site-header__talk-photo-wrap {
+		width: 28px;
+		height: 28px;
+		overflow: hidden;
+		border-radius: 999px;
+		background: transparent;
+	}
+
+	.site-nav-dock .site-header__talk-photo {
+		width: 100%;
+		height: 100%;
+	}
+
+	.site-nav-dock .site-header__talk:hover .site-header__talk-photo,
+	.site-nav-dock .site-header__talk:focus-visible .site-header__talk-photo {
+		width: 100%;
+		height: 100%;
+	}
+
+	.site-nav-dock .site-header__arrow--talk {
+		display: block;
+		margin-left: calc(0.45em - 0.75rem);
+		filter: brightness(0) invert(1);
+	}
+
+	.site-nav-dock__divider {
+		display: block;
+		width: 1px;
+		height: 22px;
+		margin: 0 2px 0 4px;
+		background: #e6e6e6;
+	}
+
+	.site-nav-dock__menu {
+		width: 40px;
+		height: 40px;
+		color: #f54100;
+	}
+
+	.site-nav-dock__menu .mobile-nav-toggle__dots {
+		width: 18px;
+		height: 18px;
+	}
+
+	.site-nav-dock__menu .mobile-nav-toggle__dot {
+		width: 6px;
+		height: 6px;
+		background-color: #f54100;
+	}
+
+	.site-nav-dock__menu .mobile-nav-toggle__dot:nth-child(1) {
+		top: 0;
+		left: 0;
+	}
+
+	.site-nav-dock__menu .mobile-nav-toggle__dot:nth-child(2) {
+		top: 0;
+		right: 0;
+	}
+
+	.site-nav-dock__menu .mobile-nav-toggle__dot:nth-child(3) {
+		bottom: 0;
+		left: 0;
+	}
+
+	.site-nav-dock__menu .mobile-nav-toggle__dot:nth-child(4) {
+		right: 0;
+		bottom: 0;
+	}
+
+	.site-nav-dock__menu.is-open .mobile-nav-toggle__dot:nth-child(1) {
+		transform: translate3d(3px, 3px, 0) scale(1.2);
+	}
+
+	.site-nav-dock__menu.is-open .mobile-nav-toggle__dot:nth-child(2) {
+		transform: translate3d(-3px, 3px, 0) scale(1.2);
+	}
+
+	.site-nav-dock__menu.is-open .mobile-nav-toggle__dot:nth-child(3) {
+		transform: translate3d(3px, -3px, 0) scale(1.2);
+	}
+
+	.site-nav-dock__menu.is-open .mobile-nav-toggle__dot:nth-child(4) {
+		transform: translate3d(-3px, -3px, 0) scale(1.2);
+	}
+
+	body.contact-modal-open .site-nav-dock {
+		visibility: hidden;
+		pointer-events: none;
+		transform: translate(-50%, calc(100% + 16px));
+	}
+
+	@media (min-width: 768px) {
+		.site-nav-dock .site-header__link {
+			display: inline-flex;
+		}
+
+		.site-nav-dock .site-header__talk {
+			margin-left: 0.15rem;
+			background: #151515;
+			color: #ffffff;
+			gap: 0.75rem;
+			padding: 8px 10px 8px 8px;
+			font-size: 0.82rem;
+			font-weight: 600;
+			letter-spacing: 0.04em;
+		}
+
+		.site-nav-dock .site-header__link {
+			font-size: 0.78rem;
+		}
+
+		.site-nav-dock .site-header__talk-photo-wrap {
+			width: 28px;
+			height: 28px;
+			border-radius: 999px;
+		}
+
+		.site-nav-dock .site-header__arrow--talk {
+			display: block;
+		}
+
+		.site-nav-dock__divider,
+		.site-nav-dock__menu {
+			display: none;
+		}
+	}
+
+	@media (min-width: 1100px) {
+		.site-nav-dock__inner {
+			gap: 0.35rem;
+			padding: 6px;
+		}
+
+		.site-nav-dock .site-header__link {
+			font-size: 0.84rem;
+		}
+
+		.site-nav-dock .site-header__talk {
+			font-size: 0.88rem;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.mobile-nav-toggle,
-		.mobile-nav-toggle__dot,
-		.mobile-nav-toggle__ring,
-		.mobile-nav-panel.is-covering .mobile-nav-bar,
-		.mobile-nav-panel.is-revealing .mobile-nav-bar,
-		.mobile-nav-panel .mobile-nav-link {
-			transition: none !important;
-			animation: none !important;
-			transition-delay: 0ms !important;
-		}
-
-		.mobile-nav-panel.is-covered .mobile-nav-bar {
-			transform: translateY(0);
-		}
-
-		.mobile-nav-panel:not(.is-covered):not(.is-open) .mobile-nav-bar {
-			transform: translateY(-100%);
-		}
-
-		.mobile-nav-panel .mobile-nav-link {
-			opacity: 1 !important;
-			transform: none !important;
+		.site-nav-dock {
+			transition: none;
 		}
 	}
 </style>
 
 <script>
 	import { hasCompletedIntro } from '../scripts/introState.ts';
-	import { initLogoWave } from '../scripts/preloaderWave.ts';
 	import {
 		forceCloseMobileNav,
 		getMobileNavHashLink,
 		isMobileNavNavigationActive,
+		isMobileNavOpen,
 		navigateMobileNavToHash,
-		registerMobileNavStateListener,
 		setMobileNavOpen,
 	} from '../scripts/mobileNavPanel.ts';
+	import { formatPanamaClock } from '../scripts/initHeroTime.ts';
+	import { initLogoScroll } from '../scripts/initLogoScroll.ts';
 	import { onScrollFrame } from '../scripts/scrollFrame.ts';
 	import { t } from '../utils/i18n.ts';
-
-	let headerScrollCleanup: (() => void) | null = null;
-	let syncHeaderAppearance: (() => void) | null = null;
 
 	type MobileNavWindow = Window &
 		typeof globalThis & {
 			__mobileNavBound?: boolean;
+			__navTimeInterval?: number;
+			__navDockCleanup?: () => void;
 		};
 
 	const navLabels = () => ({
 		open: t('nav.openMenu'),
 		close: t('nav.closeMenu'),
 	});
-
-	function initHeaderSolidBackground() {
-		headerScrollCleanup?.();
-		headerScrollCleanup = null;
-
-		const header = document.getElementById('site-header');
-		if (!header) return;
-		const siteHeader = header;
-
-		const theme = siteHeader.dataset.theme;
-		const isLightBg = theme === 'light-bg';
-		const isOverDark = theme === 'over-dark';
-
-		function updateHeaderSolid() {
-			const menuOpen = document.body.classList.contains('mobile-nav-open');
-
-			if (menuOpen) {
-				siteHeader.classList.remove('header-solid', 'is-scrolled');
-				return;
-			}
-
-			const isScrolled = window.scrollY > 20;
-			siteHeader.classList.toggle('is-scrolled', isScrolled);
-
-			if (isLightBg || isOverDark) {
-				siteHeader.classList.toggle('header-solid', isScrolled);
-				return;
-			}
-
-			siteHeader.classList.toggle('header-solid', isScrolled);
-		}
-
-		updateHeaderSolid();
-		const unsubscribeScroll = onScrollFrame(updateHeaderSolid);
-		window.addEventListener('resize', updateHeaderSolid, { passive: true });
-
-		headerScrollCleanup = () => {
-			unsubscribeScroll();
-			window.removeEventListener('resize', updateHeaderSolid);
-		};
-
-		syncHeaderAppearance = updateHeaderSolid;
-	}
 
 	function initMobileNav() {
 		const navWindow = window as MobileNavWindow;
@@ -755,6 +1266,8 @@ const headerClass = waitForIntro
 			const target = event.target as HTMLElement | null;
 			if (!target) return;
 
+			if (target.closest('[data-open-contact]')) return;
+
 			const hashLink = getMobileNavHashLink(event.target);
 			if (hashLink) {
 				event.preventDefault();
@@ -763,10 +1276,8 @@ const headerClass = waitForIntro
 				return;
 			}
 
-			if (target.closest('#mobile-nav-toggle')) {
-				const toggle = document.getElementById('mobile-nav-toggle');
-				const isOpen = toggle?.classList.contains('is-open') === true;
-				setMobileNavOpen(!isOpen, navLabels());
+			if (target.closest('.mobile-nav-toggle')) {
+				setMobileNavOpen(!isMobileNavOpen(), navLabels());
 				return;
 			}
 		}, true);
@@ -776,10 +1287,28 @@ const headerClass = waitForIntro
 		});
 	}
 
+	function initNavTime() {
+		const navWindow = window as MobileNavWindow;
+		const nodes = document.querySelectorAll<HTMLElement>('[data-nav-time]');
+		if (!nodes.length) return;
+
+		const tick = () => {
+			const label = formatPanamaClock();
+			nodes.forEach((node) => {
+				node.textContent = label;
+			});
+		};
+
+		tick();
+		window.clearInterval(navWindow.__navTimeInterval);
+		navWindow.__navTimeInterval = window.setInterval(tick, 1000);
+	}
+
 	function revealHeader() {
 		const header = document.getElementById('site-header');
-		if (!header) return;
-		header.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+		const logo = document.getElementById('site-logo');
+		header?.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+		logo?.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
 	}
 
 	function initHeaderIntroReveal() {
@@ -795,12 +1324,145 @@ const headerClass = waitForIntro
 		window.setTimeout(revealHeader, 3500);
 	}
 
+	function initNavDock() {
+		const navWindow = window as MobileNavWindow;
+		navWindow.__navDockCleanup?.();
+
+		const header = document.getElementById('site-header');
+		const dock = document.getElementById('site-nav-dock');
+		if (!header || !dock) return;
+
+		const desktopQuery = window.matchMedia('(min-width: 768px)');
+
+		const setVisible = (visible: boolean) => {
+			dock.classList.toggle('is-visible', visible);
+			dock.setAttribute('aria-hidden', visible ? 'false' : 'true');
+			if (visible) dock.removeAttribute('inert');
+			else dock.setAttribute('inert', '');
+		};
+
+		const update = () => {
+			if (document.documentElement.classList.contains('intro-pending')) {
+				setVisible(false);
+				return;
+			}
+			if (document.body.classList.contains('contact-modal-open')) {
+				setVisible(false);
+				return;
+			}
+			if (document.body.classList.contains('mobile-nav-open')) {
+				return;
+			}
+
+			const heroTalk = document.querySelector<HTMLElement>('.hero-mobile-talk');
+			const mobileHero = window.matchMedia('(max-width: 767px)').matches && heroTalk;
+			if (mobileHero) {
+				setVisible(heroTalk.getBoundingClientRect().bottom <= 0);
+				return;
+			}
+
+			setVisible(header.getBoundingClientRect().bottom <= 0);
+		};
+
+		update();
+		const stopScroll = onScrollFrame(update);
+		desktopQuery.addEventListener('change', update);
+		window.addEventListener('intro-complete', update);
+
+		const classObserver = new MutationObserver(update);
+		classObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+		classObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+		navWindow.__navDockCleanup = () => {
+			stopScroll();
+			classObserver.disconnect();
+			desktopQuery.removeEventListener('change', update);
+			window.removeEventListener('intro-complete', update);
+		};
+	}
+
+	const NAV_INTRO_STAGGER_MS = 180;
+	let navIntroRunId = 0;
+
+	function waitMs(ms: number) {
+		return new Promise<void>((resolve) => {
+			window.setTimeout(resolve, ms);
+		});
+	}
+
+	function getNavRevealItems() {
+		const logo = document.getElementById('site-logo');
+		const header = document.getElementById('site-header');
+		const items: HTMLElement[] = [];
+		if (logo) items.push(logo);
+		header
+			?.querySelectorAll<HTMLElement>('.site-header__nav [data-nav-reveal], .site-header__meta [data-nav-reveal]')
+			.forEach((item) => {
+				items.push(item);
+			});
+		return items.filter((item) => item.id === 'site-logo' || item.getClientRects().length > 0);
+	}
+
+	function showNavRevealItems() {
+		getNavRevealItems().forEach((item) => item.classList.add('is-visible'));
+	}
+
+	async function playNavIntro() {
+		const header = document.getElementById('site-header');
+		const logo = document.getElementById('site-logo');
+		if (!header?.classList.contains('site-header--nav-intro')) {
+			showNavRevealItems();
+			return;
+		}
+
+		const runId = ++navIntroRunId;
+		const items = getNavRevealItems();
+		header.classList.add('is-nav-intro-resetting');
+		logo?.classList.add('is-nav-intro-resetting');
+		items.forEach((item) => item.classList.remove('is-visible'));
+		void header.offsetWidth;
+
+		await waitMs(32);
+		if (runId !== navIntroRunId) return;
+
+		header.classList.remove('is-nav-intro-resetting');
+		logo?.classList.remove('is-nav-intro-resetting');
+
+		for (let i = 0; i < items.length; i++) {
+			if (runId !== navIntroRunId) return;
+			items[i].classList.add('is-visible');
+			if (i < items.length - 1) await waitMs(NAV_INTRO_STAGGER_MS);
+		}
+	}
+
+	function initNavIntro() {
+		if (!document.getElementById('hero-section')) {
+			showNavRevealItems();
+			return;
+		}
+
+		const start = () => {
+			void playNavIntro();
+		};
+
+		if (hasCompletedIntro()) {
+			start();
+			return;
+		}
+
+		window.addEventListener('intro-complete', start, { once: true });
+		window.setTimeout(() => {
+			if (!document.querySelector('[data-nav-reveal].is-visible')) start();
+		}, 3500);
+	}
+
 	function initHeader() {
-		registerMobileNavStateListener(() => syncHeaderAppearance?.());
-		initHeaderSolidBackground();
 		initMobileNav();
 		initHeaderIntroReveal();
-		initLogoWave();
+		initNavIntro();
+		initNavTime();
+		initNavDock();
+		initLogoScroll();
 	}
 
 	initHeader();

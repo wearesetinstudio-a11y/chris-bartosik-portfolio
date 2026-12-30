@@ -5,9 +5,9 @@ const MEASURING_CLASS = 'is-hero-headline-measuring';
 
 /** Mobile fit anchor per locale — line that should fill 100% width */
 const MOBILE_FIT_LINE = {
-	en: 'role-a',
-	pa: 'role-a',
-	pl: 'name',
+	en: 'greeting',
+	pa: 'greeting',
+	pl: 'greeting',
 } as const;
 
 let cleanupHeroHeadlineFit: (() => void) | null = null;
@@ -56,11 +56,13 @@ export function fitHeroHeadline(force = false) {
 	const hero = document.getElementById('hero-section');
 	if (!slot || !hero) return;
 
+	slot.style.fontSize = '';
+	cachedFit = null;
 	if (!isMobileHeadline()) {
-		slot.style.fontSize = '';
-		cachedFit = null;
 		return;
 	}
+
+	return;
 
 	const availableWidth = slot.clientWidth;
 	if (availableWidth < 8) return;

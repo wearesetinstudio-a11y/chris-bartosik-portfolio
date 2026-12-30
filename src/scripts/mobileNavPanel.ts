@@ -7,7 +7,7 @@ export const MOBILE_NAV_TOGGLE_ID = 'mobile-nav-toggle';
 export const MOBILE_NAV_BAR_MS = PANEL_SLIDE_MS + (BAR_COUNT - 1) * BAR_STAGGER_MS;
 const MOBILE_NAV_LINK_TRANSITION_MS = 400;
 const MOBILE_NAV_LINK_STAGGER_MS = 55;
-const MOBILE_NAV_LINK_COUNT = 5;
+const MOBILE_NAV_LINK_COUNT = 4;
 export const MOBILE_NAV_CONTENT_EXIT_MS =
 	MOBILE_NAV_LINK_TRANSITION_MS + (MOBILE_NAV_LINK_COUNT - 1) * MOBILE_NAV_LINK_STAGGER_MS;
 
@@ -27,6 +27,20 @@ function getPanel() {
 
 function getToggle() {
 	return document.getElementById(MOBILE_NAV_TOGGLE_ID);
+}
+
+function getToggles() {
+	return document.querySelectorAll<HTMLElement>('.mobile-nav-toggle');
+}
+
+function setTogglesOpen(isOpen: boolean, labels?: { open: string; close: string }) {
+	getToggles().forEach((toggle) => {
+		toggle.classList.toggle('is-open', isOpen);
+		toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+		if (!labels) return;
+		toggle.setAttribute('aria-label', isOpen ? labels.close : labels.open);
+		toggle.dataset.i18nAria = isOpen ? 'nav.closeMenu' : 'nav.openMenu';
+	});
 }
 
 function notifyStateChange() {
@@ -147,8 +161,7 @@ function finishClose(panel: HTMLElement, toggle: HTMLElement | null) {
 		'is-content-hidden',
 	);
 	panel.setAttribute('aria-hidden', 'true');
-	toggle?.classList.remove('is-open');
-	toggle?.setAttribute('aria-expanded', 'false');
+	setTogglesOpen(false);
 	resetMobileNavBarAnimations(panel);
 	unlockBodyScroll();
 	notifyStateChange();
@@ -269,7 +282,7 @@ export function getMobileNavHashLink(target: EventTarget | null): HTMLAnchorElem
 	if (!isMobileNavLink(target)) return null;
 
 	const anchor = target.closest('a');
-	if (!anchor?.hash) return null;
+	if (!anchor?.hash || anchor.hasAttribute('data-open-contact')) return null;
 
 	try {
 		const url = new URL(anchor.href, window.location.origin);
@@ -285,14 +298,12 @@ export function getMobileNavHashLink(target: EventTarget | null): HTMLAnchorElem
 
 export async function prepareMobileNavNavigation(): Promise<void> {
 	const panel = getPanel();
-	const toggle = getToggle();
 	if (!panel?.classList.contains('is-covered')) return;
 
 	clearMobileNavTimer();
 	setMobileNavNavigationActive(true);
 
-	toggle?.classList.remove('is-open');
-	toggle?.setAttribute('aria-expanded', 'false');
+	setTogglesOpen(false);
 
 	await animateLinksOut(panel);
 }
@@ -324,14 +335,12 @@ export async function animateMobileNavClose(): Promise<void> {
 	clearMobileNavTimer();
 
 	if (prefersReducedMotion() || !panel.classList.contains('is-covered')) {
-		toggle?.classList.remove('is-open');
-		toggle?.setAttribute('aria-expanded', 'false');
+		setTogglesOpen(false);
 		finishClose(panel, toggle);
 		return;
 	}
 
-	toggle?.classList.remove('is-open');
-	toggle?.setAttribute('aria-expanded', 'false');
+	setTogglesOpen(false);
 
 	await animateLinksOut(panel);
 	await animateBarsOut(panel);
@@ -344,22 +353,16 @@ export function setMobileNavOpen(
 ): void {
 	const toggle = getToggle();
 	const panel = getPanel();
-	if (!toggle || !panel) return;
+	if (!panel) return;
 
 	clearMobileNavTimer();
+	setTogglesOpen(isOpen, labels);
 
-	if (labels) {
-		toggle.setAttribute('aria-label', isOpen ? labels.close : labels.open);
-		toggle.dataset.i18nAria = isOpen ? 'nav.closeMenu' : 'nav.openMenu';
-	}
-
-	toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 	if (isOpen) {
 		panel.setAttribute('aria-hidden', 'false');
 	}
 
 	if (isOpen) {
-		toggle.classList.add('is-open');
 		panel.classList.add('is-open');
 		panel.classList.remove('is-covered', 'is-revealing', 'is-covering', 'is-content-ready', 'is-content-exiting', 'is-content-hidden');
 		lockBodyScroll();

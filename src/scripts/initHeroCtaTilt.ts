@@ -10,7 +10,6 @@ export function initHeroCtaTilt() {
 	cleanupHeroCtaTilt?.();
 	cleanupHeroCtaTilt = null;
 
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 	if (!window.matchMedia('(pointer: fine)').matches) return;
 
 	const cleanups: Array<() => void> = [];

@@ -11,9 +11,6 @@ function bindTextStreak(root: HTMLElement) {
 	const streak = root.querySelector<HTMLElement>('[data-text-streak-glow]');
 	if (!streak) return () => {};
 
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	if (reduceMotion) return () => {};
-
 	const trail: TrailPoint[] = [];
 	let rafId = 0;
 	let lastSampleX = Number.NaN;

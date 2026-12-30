@@ -3,7 +3,7 @@ import WorkWithUsButton from './WorkWithUsButton.astro';
 import { t } from '../utils/i18n.ts';
 ---
 
-<section id="about" class="about-section relative z-20 bg-[#131415]">
+<section id="about" class="about-section relative z-20 bg-[#151515]">
 	<div class="about-layout">
 		<div class="about-sticky">
 			<p id="about-kicker" class="about-kicker">
@@ -146,7 +146,7 @@ import { t } from '../utils/i18n.ts';
 
 		.about-sticky {
 			position: sticky;
-			top: calc(100px + 1.5rem);
+			top: 1.5rem;
 		}
 
 		.about-content__heading {
@@ -185,15 +185,6 @@ import { t } from '../utils/i18n.ts';
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.about-kicker {
-			--about-photo: 1;
-		}
-
-		.about-kicker__photo {
-			transition: none;
-		}
-	}
 </style>
 
 <script>
@@ -213,15 +204,11 @@ import { t } from '../utils/i18n.ts';
 		const before = kicker.querySelector<HTMLElement>('[data-i18n="about.kickerBefore"]');
 		const after = kicker.querySelector<HTMLElement>('[data-i18n="about.kickerAfter"]');
 
-		let progress = 1;
-
-		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			const rect = section.getBoundingClientRect();
-			const start = window.innerHeight * 0.78;
-			const end = window.innerHeight * 0.32;
-			const raw = (start - rect.top) / Math.max(start - end, 1);
-			progress = easePhoto(Math.min(1, Math.max(0, raw)));
-		}
+		const rect = section.getBoundingClientRect();
+		const start = window.innerHeight * 0.78;
+		const end = window.innerHeight * 0.32;
+		const raw = (start - rect.top) / Math.max(start - end, 1);
+		let progress = easePhoto(Math.min(1, Math.max(0, raw)));
 
 		if (photo && before && after) {
 			const photoMax = photo.getBoundingClientRect().height || parseFloat(getComputedStyle(photo).height);

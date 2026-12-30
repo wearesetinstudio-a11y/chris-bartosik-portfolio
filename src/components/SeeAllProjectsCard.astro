@@ -10,7 +10,7 @@ const { count, href = '/projects' } = Astro.props;
 
 const label = `${t('work.seeAll', 'en')} [${count}]`;
 const lineClass =
-	'see-all-projects__label flex h-[1.5em] items-center leading-[1.15] text-[1.2rem] font-semibold uppercase text-black md:text-[1.35rem]';
+	'see-all-projects__label flex h-[1.5em] items-center leading-[1.15] text-[1.2rem] font-semibold uppercase text-[#151515] md:text-[1.35rem]';
 ---
 
 <a href={href} class="see-all-projects group block">
@@ -28,7 +28,7 @@ const lineClass =
 			</span>
 
 			<span
-				class="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-100 bg-black transition-transform duration-300 ease-out group-hover:origin-right group-hover:scale-x-0"
+				class="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-100 bg-[#151515] transition-transform duration-300 ease-out group-hover:origin-right group-hover:scale-x-0"
 				aria-hidden="true"
 			></span>
 		</span>

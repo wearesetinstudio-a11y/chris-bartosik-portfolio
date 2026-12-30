@@ -1,5 +1,5 @@
 const WHITE = '#ffffff';
-const VOID = '#131415';
+const VOID = '#151515';
 const PATTERN_MS = 260;
 
 let cleanupHeroGlitch: (() => void) | null = null;
@@ -38,8 +38,6 @@ export function initHeroGlitch() {
 
 	cleanupHeroGlitch?.();
 	cleanupHeroGlitch = null;
-
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 	let textEl = root.querySelector<HTMLElement>('.hero-glitch__text');
 	if (!textEl) {

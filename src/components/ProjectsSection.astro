@@ -96,7 +96,7 @@ const projectFilters = [
 	.projects-heading {
 		font-size: 1.4rem;
 		line-height: 1.15;
-		color: #000000;
+		color: #151515;
 	}
 
 	.projects-heading [data-reveal-line] {
@@ -140,7 +140,7 @@ const projectFilters = [
 		letter-spacing: 0.04em;
 		line-height: 1.2;
 		text-transform: uppercase;
-		color: #000000;
+		color: #151515;
 		transition: color 0.2s ease, border-color 0.2s ease;
 		white-space: nowrap;
 	}
@@ -194,13 +194,13 @@ const projectFilters = [
 	}
 
 	#projects-heading .reveal-char.active {
-		color: rgba(0, 0, 0, 1);
+		color: #151515;
 	}
 
 	.project-cursor {
 		left: 0;
 		top: 0;
-		display: block;
+		display: none;
 		width: max-content;
 		height: auto;
 		opacity: 0;
@@ -221,16 +221,17 @@ const projectFilters = [
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		padding: 0.35rem;
-		border-radius: 1px;
+		padding: 2px 4px;
+		border: 1px solid #2d2d2d;
+		border-radius: 2px;
 		background-color: #ffffff;
 		font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
-		font-size: 0.85rem;
+		font-size: 0.72rem;
 		font-weight: 600;
 		line-height: 1;
-		letter-spacing: 0.04em;
+		letter-spacing: 0.02em;
 		text-transform: uppercase;
-		color: #18191b;
+		color: #2d2d2d;
 		white-space: nowrap;
 		box-shadow: none;
 	}
@@ -371,8 +372,8 @@ const projectFilters = [
 		let currentX = targetX;
 		let currentY = targetY;
 		const lag = 0.42;
-		// Sit just right of the 21px site-cursor tip.
-		const offsetX = 26;
+		// Sit just right of the 18px site-cursor tip.
+		const offsetX = 22;
 		const offsetY = 2;
 
 		function animateCursor() {

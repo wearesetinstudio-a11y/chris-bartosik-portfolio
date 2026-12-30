@@ -89,9 +89,7 @@ export function initProjectSidebar() {
 			e.preventDefault();
 			closeMobileDropdown();
 
-			const header = document.querySelector<HTMLElement>('.site-header');
-			const headerHeight = header ? header.offsetHeight : 80;
-			const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 32;
+			const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - 32;
 
 			const top = Math.max(0, targetTop);
 			if (!smoothScrollTo(top)) {
@@ -129,11 +127,10 @@ export function initProjectSidebar() {
 	// Fallback scroll check for edge cases (top and bottom of page)
 	const onScroll = () => {
 		const scrollPos = window.scrollY;
-		const header = document.querySelector<HTMLElement>('.site-header');
-		const headerHeight = header ? header.offsetHeight : 80;
+		const headerOffset = 32;
 
 		// If near top, activate first
-		if (sections[0] && scrollPos < sections[0].offsetTop - headerHeight) {
+		if (sections[0] && scrollPos < sections[0].offsetTop - headerOffset) {
 			if (currentActiveId !== sections[0].id) {
 				currentActiveId = sections[0].id;
 				setActiveLink(currentActiveId);
@@ -144,7 +141,7 @@ export function initProjectSidebar() {
 		// Find current section by top position
 		for (let i = sections.length - 1; i >= 0; i--) {
 			const sec = sections[i];
-			if (scrollPos >= sec.offsetTop - headerHeight - 120) {
+			if (scrollPos >= sec.offsetTop - headerOffset - 120) {
 				if (currentActiveId !== sec.id) {
 					currentActiveId = sec.id;
 					setActiveLink(currentActiveId);

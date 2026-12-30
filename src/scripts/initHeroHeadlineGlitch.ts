@@ -172,40 +172,6 @@ export function initHeroHeadlineGlitch() {
 	cleanupHeroHeadlineBlur?.();
 	cleanupHeroHeadlineBlur = null;
 
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-		fitHeroHeadline(headline, true);
-		const onResizeOnly = () => {
-			if (isMobileHeadline()) {
-				const width = headline.clientWidth;
-				const locale = getHeadlineLocale();
-				if (
-					cachedMobileHeadlineFit &&
-					cachedMobileHeadlineFit.locale === locale &&
-					width >= cachedMobileHeadlineFit.width - MOBILE_FIT_WIDTH_TOLERANCE_PX
-				) {
-					headline.style.fontSize = `${cachedMobileHeadlineFit.fontSize}px`;
-					headline.style.letterSpacing = cachedMobileHeadlineFit.letterSpacing;
-					return;
-				}
-			}
-			fitHeroHeadline(headline, true);
-		};
-		const onI18nOnly = () => {
-			cachedMobileHeadlineFit = null;
-			requestAnimationFrame(() => fitHeroHeadline(headline, true));
-		};
-		window.addEventListener('resize', onResizeOnly, { passive: true });
-		document.addEventListener('i18n-applied', onI18nOnly);
-		cleanupHeroHeadlineBlur = () => {
-			window.removeEventListener('resize', onResizeOnly);
-			document.removeEventListener('i18n-applied', onI18nOnly);
-			headline.style.fontSize = '';
-			headline.style.letterSpacing = '';
-			cachedMobileHeadlineFit = null;
-		};
-		return;
-	}
-
 	let canvas = headline.querySelector<HTMLCanvasElement>('.hero-headline__hover-glitch');
 	if (!canvas) {
 		canvas = document.createElement('canvas');

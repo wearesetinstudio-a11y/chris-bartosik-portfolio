@@ -76,7 +76,7 @@ export function initSmoothScroll() {
 		allowNestedScroll: true,
 		stopInertiaOnNavigate: true,
 		anchors: false,
-		respectReducedMotion: true,
+		respectReducedMotion: false,
 	});
 
 	navWindow.__cbLenis = lenis;

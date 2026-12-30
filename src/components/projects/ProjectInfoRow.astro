@@ -30,17 +30,17 @@ const resolvedHref = linkHref.startsWith('http') ? linkHref : `https://${linkHre
 const labelClass =
 	theme === 'dark'
 		? 'project-info-row__label font-semibold text-white/40'
-		: 'project-info-row__label font-semibold text-black/40';
+		: 'project-info-row__label font-semibold text-[#151515]/40';
 
 const valueClass =
 	theme === 'dark'
 		? 'project-info-row__value text-right text-white'
-		: 'project-info-row__value text-right text-[#131415]';
+		: 'project-info-row__value text-right text-[#151515]';
 
 const linkClass =
 	theme === 'dark'
 		? 'underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white'
-		: 'underline decoration-[#131415] underline-offset-4 transition-colors hover:opacity-70';
+		: 'underline decoration-[#151515] underline-offset-4 transition-colors hover:opacity-70';
 ---
 
 <div

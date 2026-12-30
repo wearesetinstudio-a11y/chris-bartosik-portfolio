@@ -25,13 +25,31 @@ export function initSiteCursor() {
 		dot.className = 'site-cursor__dot';
 		dot.src = '/icons/Cursor.svg';
 		dot.alt = '';
-		dot.width = 21;
-		dot.height = 21;
+		dot.width = 18;
+		dot.height = 18;
 		dot.draggable = false;
 		cursor.append(dot);
 	}
 
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let label = document.getElementById('site-cursor-label');
+	if (!label) {
+		label = document.createElement('div');
+		label.id = 'site-cursor-label';
+		label.className = 'site-cursor-label';
+		label.setAttribute('aria-hidden', 'true');
+		const text = document.createElement('span');
+		text.className = 'site-cursor-label__text';
+		label.append(text);
+		document.body.append(label);
+	}
+
+	let labelText = label.querySelector<HTMLElement>('.site-cursor-label__text');
+	if (!labelText) {
+		labelText = document.createElement('span');
+		labelText.className = 'site-cursor-label__text';
+		label.append(labelText);
+	}
+
 	let x = -100;
 	let y = -100;
 	let lastX = x;
@@ -46,6 +64,15 @@ export function initSiteCursor() {
 	let visible = false;
 	let hoveringInteractive = false;
 	let rafId = 0;
+	let labelX = -100;
+	let labelY = -100;
+	let labelVisible = false;
+	let currentLabel = '';
+
+	const LABEL_OFFSET_X = 24;
+	const LABEL_OFFSET_Y = 8;
+	const LABEL_LAG = 0.14;
+	const LABEL_MARGIN = 12;
 
 	const INTERACTIVE_SELECTOR = [
 		'a[href]',
@@ -79,60 +106,83 @@ export function initSiteCursor() {
 		return a + diff * t;
 	}
 
-	function isOverHero(px: number, py: number) {
-		const hero = document.getElementById('hero-section');
-		if (!hero) return false;
-		const rect = hero.getBoundingClientRect();
-		return px >= rect.left && px <= rect.right && py >= rect.top && py <= rect.bottom;
-	}
-
-	function isOverHeader(px: number, py: number) {
-		const header = document.getElementById('site-header');
-		if (!header) return null;
-
-		const rect = header.getBoundingClientRect();
-		if (px < rect.left || px > rect.right || py < rect.top || py > rect.bottom) return null;
-
-		if (header.classList.contains('site-header--light-bg')) return true;
-		if (header.classList.contains('header-solid')) return false;
-
-		return null;
-	}
-
-	function parseRgb(color: string) {
-		const match = color.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
-		if (!match) return null;
-		return {
-			r: Number(match[1]),
-			g: Number(match[2]),
-			b: Number(match[3]),
-			a: match[4] === undefined ? 1 : Number(match[4]),
-		};
-	}
-
-	function isLightSurface(px: number, py: number) {
-		let element = document.elementFromPoint(px, py) as HTMLElement | null;
-
-		while (element && element !== document.documentElement) {
-			const rgb = parseRgb(getComputedStyle(element).backgroundColor);
-			if (rgb && rgb.a >= 0.85) {
-				const luminance = (0.2126 * rgb.r + 0.7152 * rgb.g + 0.0722 * rgb.b) / 255;
-				return luminance > 0.45;
-			}
-
-			element = element.parentElement;
-		}
-
-		return false;
-	}
-
-	function useOrangeCursor(px: number, py: number) {
-		const headerSurface = isOverHeader(px, py);
-		return headerSurface ?? (isOverHero(px, py) || isLightSurface(px, py));
-	}
-
 	function easeOutCubic(t: number) {
 		return 1 - (1 - t) ** 3;
+	}
+
+	function getCursorLabel(px: number, py: number) {
+		const grabbing = document.querySelector<HTMLElement>('.hero-sticker.is-grabbing[data-cursor-label]');
+		const grabbingLabel = grabbing?.dataset.cursorLabel?.trim();
+		if (grabbingLabel) return grabbingLabel;
+
+		const hit = document.elementFromPoint(px, py);
+		const sticker = hit instanceof Element ? hit.closest<HTMLElement>('.hero-sticker[data-cursor-label]') : null;
+		const stickerLabel = sticker?.dataset.cursorLabel?.trim();
+		if (stickerLabel) return stickerLabel;
+
+		const zones = document.querySelectorAll<HTMLElement>('[data-cursor-label]');
+		let bestLabel = '';
+		let bestArea = Infinity;
+		for (const zone of zones) {
+			if (zone.classList.contains('hero-sticker')) continue;
+			const text = zone.dataset.cursorLabel?.trim();
+			if (!text) continue;
+			if (Number(getComputedStyle(zone).opacity) === 0) continue;
+			const rect = zone.getBoundingClientRect();
+			if (px < rect.left || px > rect.right || py < rect.top || py > rect.bottom) continue;
+			const area = rect.width * rect.height;
+			if (area < bestArea) {
+				bestArea = area;
+				bestLabel = text;
+			}
+		}
+		return bestLabel;
+	}
+
+	function clamp(value: number, min: number, max: number) {
+		return Math.min(max, Math.max(min, value));
+	}
+
+	function getLabelTarget() {
+		const width = label.offsetWidth || 0;
+		const height = label.offsetHeight || 0;
+		const targetX = clamp(
+			x + LABEL_OFFSET_X,
+			LABEL_MARGIN,
+			Math.max(LABEL_MARGIN, window.innerWidth - width - LABEL_MARGIN),
+		);
+		const targetY = clamp(
+			y + LABEL_OFFSET_Y,
+			LABEL_MARGIN + height / 2,
+			Math.max(LABEL_MARGIN + height / 2, window.innerHeight - height / 2 - LABEL_MARGIN),
+		);
+		return { x: targetX, y: targetY };
+	}
+
+	function renderLabel() {
+		const nextLabel = visible ? getCursorLabel(x, y) : '';
+		const shouldShow = Boolean(nextLabel);
+
+		if (nextLabel && nextLabel !== currentLabel) {
+			currentLabel = nextLabel;
+			labelText.textContent = nextLabel;
+		}
+
+		const target = getLabelTarget();
+
+		if (shouldShow && !labelVisible) {
+			labelX = target.x;
+			labelY = target.y;
+		}
+
+		labelVisible = shouldShow;
+		label.classList.toggle('is-visible', labelVisible);
+
+		if (labelVisible) {
+			labelX = lerp(labelX, target.x, LABEL_LAG);
+			labelY = lerp(labelY, target.y, LABEL_LAG);
+			label.style.transform = `translate3d(${labelX.toFixed(2)}px, ${labelY.toFixed(2)}px, 0) translateY(-50%)`;
+		}
 	}
 
 	function render() {
@@ -146,13 +196,11 @@ export function initSiteCursor() {
 		vy *= 0.9;
 
 		const speed = Math.hypot(vx, vy);
-		const targetMotion = reduceMotion ? 0 : Math.min(1, Math.max(0, (speed - 0.22) / 3.2));
+		const targetMotion = Math.min(1, Math.max(0, (speed - 0.22) / 3.2));
 		const motionEase = targetMotion > motion ? 0.12 : 0.055;
 		motion = lerp(motion, targetMotion, motionEase);
 
-		const targetStretch = reduceMotion
-			? 0
-			: Math.min(1, Math.max(0, (speed - 0.18) / 4.2));
+		const targetStretch = Math.min(1, Math.max(0, (speed - 0.18) / 4.2));
 		const stretchEase = targetStretch > stretch ? 0.14 : 0.06;
 		stretch = lerp(stretch, targetStretch, stretchEase);
 
@@ -177,7 +225,6 @@ export function initSiteCursor() {
 		const glowAlpha = lerp(0.55, 0.82, s);
 
 		cursor.classList.toggle('is-visible', visible);
-		cursor.classList.toggle('is-orange', useOrangeCursor(x, y));
 		cursor.classList.toggle('is-hover', hoveringInteractive && visible);
 		cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 		glow.style.width = `${width.toFixed(1)}px`;
@@ -186,11 +233,17 @@ export function initSiteCursor() {
 		glow.style.transformOrigin = `${originX.toFixed(1)}% 50%`;
 		glow.style.setProperty('--gx', `${gx.toFixed(1)}%`);
 		glow.style.transform = `translate(${tx.toFixed(1)}%, -50%) rotate(${glowAngle}rad) scale(${length.toFixed(3)}, 1)`;
+
+		renderLabel();
 	}
 
 	function tick() {
 		render();
-		if (visible && (Math.hypot(vx, vy) > 0.02 || motion > 0.008 || stretch > 0.008)) {
+		const labelTarget = getLabelTarget();
+		const labelLagging =
+			labelVisible &&
+			(Math.abs(labelTarget.x - labelX) > 0.35 || Math.abs(labelTarget.y - labelY) > 0.35);
+		if (visible && (Math.hypot(vx, vy) > 0.02 || motion > 0.008 || stretch > 0.008 || labelLagging)) {
 			rafId = window.requestAnimationFrame(tick);
 			return;
 		}
@@ -201,18 +254,18 @@ export function initSiteCursor() {
 		if (!rafId) rafId = window.requestAnimationFrame(tick);
 	}
 
-	window.addEventListener(
-		'pointermove',
-		(event) => {
-			if (event.pointerType === 'touch') return;
-			x = event.clientX;
-			y = event.clientY;
-			visible = true;
-			hoveringInteractive = isInteractiveTarget(event.target);
-			schedule();
-		},
-		{ passive: true },
-	);
+	function syncPointer(event: PointerEvent) {
+		if (event.pointerType === 'touch') return;
+		x = event.clientX;
+		y = event.clientY;
+		visible = true;
+		hoveringInteractive = isInteractiveTarget(event.target);
+		schedule();
+	}
+
+	window.addEventListener('pointermove', syncPointer, { passive: true });
+	window.addEventListener('pointerdown', syncPointer, { passive: true });
+	window.addEventListener('pointerup', syncPointer, { passive: true });
 
 	window.addEventListener('scroll', schedule, { passive: true });
 	window.addEventListener('resize', schedule, { passive: true });

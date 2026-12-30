@@ -2,7 +2,7 @@
 		box-sizing: border-box;
 		width: 100%;
 		background-color: #ffffff;
-		color: #131415;
+		color: #151515;
 		/* Match project content: pt-12 / pb-20 below header */
 		padding: calc(72px + 3rem) var(--page-gutter) 5rem;
 	}
@@ -51,7 +51,7 @@
 		line-height: 1.15;
 		letter-spacing: var(--letter-spacing-ui);
 		text-transform: none;
-		color: #131415;
+		color: #151515;
 	}
 
 	.case-study__chips {
@@ -70,7 +70,7 @@
 		border: 0;
 		border-radius: 0;
 		background-color: #f2f2f2;
-		color: #131415;
+		color: #151515;
 		font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
 		font-size: 0.75rem;
 		font-weight: 600;
@@ -145,7 +145,7 @@
 	}
 
 	.case-study__chip:focus-visible {
-		outline: 2px solid #131415;
+		outline: 2px solid #151515;
 		outline-offset: 3px;
 	}
 
@@ -196,7 +196,7 @@
 		padding: 5rem var(--page-gutter);
 		border-top: 1px solid rgba(255, 255, 255, 0.12);
 		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-		background-color: #131415;
+		background-color: #151515;
 		color: #ffffff;
 	}
 
@@ -233,7 +233,7 @@
 		line-height: var(--heading-h2-lh);
 		letter-spacing: var(--letter-spacing-ui);
 		text-transform: none;
-		color: #131415;
+		color: #151515;
 	}
 
 	.case-study__challenge-title {
@@ -473,21 +473,7 @@
 		.case-study__hero--multi .case-study__hero-copy,
 		.case-study__step--multi .case-study__step-copy {
 			position: sticky;
-			top: calc(100px + 1.5rem);
+			top: 1.5rem;
 			align-self: start;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.case-study__chip-dot {
-			animation: none;
-			opacity: 1;
-		}
-
-		.case-study__chip-arrow,
-		.case-study__chip:hover .case-study__chip-arrow,
-		.case-study__chip:focus-visible .case-study__chip-arrow {
-			transition: none;
-			transform: rotate(-45deg) translateZ(0);
 		}
 	}

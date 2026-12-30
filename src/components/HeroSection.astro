@@ -1,873 +1,675 @@
 ---
 import { t } from '../utils/i18n.ts';
-import { formatPanamaTimeLabel } from '../scripts/initHeroTime.ts';
+import { withPublicAssetVersion } from '../utils/withPublicAssetVersion';
+import HeroStickers from './HeroStickers.astro';
 
-const pillars = [
-	{ key: 'hero.pillar1', label: t('hero.pillar1', 'en'), href: '/skills#product-design' },
-	{ key: 'hero.pillar2', label: t('hero.pillar2', 'en'), href: '/skills#brand-design' },
-	{ key: 'hero.pillar3', label: t('hero.pillar3', 'en'), href: '/skills#design-engineering' },
+const mobileNav = [
+	{ href: '/about', label: t('nav.about', 'en'), i18nKey: 'nav.about' },
+	{ href: '/projects', label: t('nav.projects', 'en'), i18nKey: 'nav.projects' },
+	{ href: '/cases', label: t('nav.articles', 'en'), i18nKey: 'nav.articles' },
 ];
-
-const panamaTime = formatPanamaTimeLabel();
+const arrowSrc = withPublicAssetVersion('/icons/arrow.svg');
+const portraitSrc = withPublicAssetVersion('/chris-portrait.png');
 ---
 
 <section
 	id="hero-section"
 	class="hero-section"
+	data-cursor-label="HI THERE"
 >
-	<div class="hero-bg" aria-hidden="true">
-		<canvas
-			id="hero-particles"
-			class="pointer-events-none absolute top-0 left-0 z-0"
-			aria-hidden="true"
-		></canvas>
-		<canvas
-			id="hero-sparks"
-			class="pointer-events-none absolute top-0 left-0 z-[1]"
-			aria-hidden="true"
-		></canvas>
-	</div>
-
 	<div class="hero-layout relative z-10">
 		<div class="hero-stage" data-hero-stage>
-			<div class="hero-main">
-				<div class="hero-badge text-[0.78rem] font-medium uppercase tracking-[0.16em] text-black/45 md:text-[0.88rem]" data-hero-follow-item>
-					<span class="inline-flex items-center gap-x-3">
-						<span class="inline-flex items-center gap-x-1">
-							<span data-i18n="hero.badgeLocation">{t('hero.badgeLocation', 'en')}</span>
-							<span data-hero-time>{panamaTime}</span>
+			<div class="hero-grid">
+				<div class="hero-copy" data-hero-headline-slot>
+					<h1 id="hero-headline" class="hero-headline uppercase text-[#151515]">
+						<span class="hero-line hero-line--name">
+							<span class="hero-intro-line" data-hero-intro-group="greeting">
+								<span data-i18n="hero.greeting">{t('hero.greeting', 'en')}</span>
+							</span>
 						</span>
-						<span aria-hidden="true">/</span>
-						<span data-i18n="hero.badgeAvailability">{t('hero.badgeAvailability', 'en')}</span>
-					</span>
-				</div>
-
-				<div class="hero-headline-wrap" data-hero-headline-wrap>
-					<div class="hero-headline-slot" data-hero-headline-slot>
-						<h1 id="hero-headline" class="hero-headline uppercase text-black">
-							<span class="hero-line hero-line--intro" data-hero-line-intro>
-								<span class="hero-intro-line hero-intro-line--greeting" data-hero-intro-group="greeting">
-									<span class="hero-greeting-group" data-hero-greeting-group>
-										<span class="hero-greeting" data-i18n="hero.greeting">{t('hero.greeting', 'en')}</span>
-										<span class="hero-hand" data-hero-hand aria-hidden="true">
-											<img src="/chris-hand-logo.svg" alt="" width="52" height="55" />
-										</span>
-										<span class="hero-comma">,</span>
-									</span>
-								</span>
-								<span class="hero-intro-line hero-intro-line--name" data-hero-intro-group="name">
-									<span class="hero-name-group" data-hero-name-group>
-										<span class="hero-role-word hero-intro-before" data-i18n="hero.introBefore">{t('hero.introBefore', 'en')}</span>
-										<span class="hero-photo" data-hero-photo>
-											<span class="hero-photo__tilt" data-hero-photo-tilt>
-												<img src="/hedline_photo.webp" alt="" width="72" height="72" loading="eager" decoding="async" />
+						<span class="hero-line hero-line--product">
+							<span class="hero-intro-line" data-hero-intro-group="role-a">
+								<span class="hero-role-word" data-hero-role-word="a">{t('hero.roleWord2', 'en')}</span>
+							</span>
+						</span>
+						<span class="hero-line hero-line--designer">
+							<span class="hero-intro-line" data-hero-intro-group="role-b">
+								<span class="hero-role-word" data-hero-role-word="b">{t('hero.roleWord3', 'en')}</span>
+							</span>
+						</span>
+					</h1>
+					<div class="hero-mobile-actions">
+						<nav class="hero-mobile-nav" aria-label={t('nav.mobile', 'en')} data-i18n-aria="nav.mobile">
+							{
+								mobileNav.map((item) => (
+									<a href={item.href} class="hero-mobile-nav__link">
+										<span class="hero-mobile-follow-clip">
+											<span class="hero-mobile-follow-inner" data-hero-follow-item>
+												<span aria-hidden="true">[</span>
+												<span data-i18n={item.i18nKey}>{item.label}</span>
+												<img src={arrowSrc} alt="" width="14" height="14" aria-hidden="true" />
+												<span aria-hidden="true">]</span>
 											</span>
 										</span>
-										<span class="hero-role-word hero-intro-after" data-i18n="hero.introAfter">{t('hero.introAfter', 'en')}</span>
-									</span>
+									</a>
+								))
+							}
+						</nav>
+						<a href="#contact" class="hero-mobile-talk" data-open-contact>
+							<span class="hero-mobile-follow-clip hero-mobile-talk__clip">
+								<span class="hero-mobile-follow-inner hero-mobile-talk__inner" data-hero-follow-item>
+									<img src={portraitSrc} alt="" width="32" height="32" />
+									<span data-i18n="cta.letsTalk">{t('cta.letsTalk', 'en')}</span>
+									<img src={arrowSrc} alt="" width="16" height="16" class="hero-mobile-talk__arrow" aria-hidden="true" />
 								</span>
 							</span>
-
-							<span class="hero-line hero-line--role" data-hero-line-role>
-								<span class="hero-intro-line hero-intro-line--role-a" data-hero-intro-group="role-a">
-									<span class="hero-role-word hero-glitch">
-										<span class="hero-glitch__text" data-i18n="hero.roleWord1">{t('hero.roleWord1', 'en')}</span>
-									</span>
-									<span class="hero-role-word" data-i18n="hero.roleWord2">{t('hero.roleWord2', 'en')}</span>
-								</span>
-								<span class="hero-intro-line hero-intro-line--role-b" data-hero-intro-group="role-b">
-									<span class="hero-role-word" data-i18n="hero.roleWord3">{t('hero.roleWord3', 'en')}</span>
-								</span>
-							</span>
-						</h1>
+						</a>
 					</div>
 				</div>
-			</div>
 
-			<div class="hero-bottom">
-				<div class="hero-actions-wrap">
-					<p class="hero-specialization" data-hero-follow-item>
-						<span data-i18n="hero.specializationLine1">{t('hero.specializationLine1', 'en')}</span>
-						<br />
-						<span data-i18n="hero.specializationLine2">{t('hero.specializationLine2', 'en')}</span>
-					</p>
-					<div class="hero-actions">
-					<a href="/about" class="hero-cta hero-cta--primary" data-hero-follow-item data-pixel-hover="orange">
-						<span class="hero-cta__label-wrap">
-							<span class="hero-cta__roll-inner">
-								<span class="hero-cta__label-line">
-									<span data-i18n="hero.aboutMe">{t('hero.aboutMe', 'en')}</span>
-								</span>
-								<span class="hero-cta__label-line" aria-hidden="true">
-									<span data-i18n="hero.aboutMe">{t('hero.aboutMe', 'en')}</span>
-								</span>
-							</span>
-						</span>
-						<img src="/icons/arrow.svg" alt="" width="18" height="15" class="hero-cta__arrow" aria-hidden="true" />
-					</a>
-					<a href="/projects" class="hero-cta hero-cta--secondary" data-hero-follow-item data-pixel-hover="dark">
-						<span class="hero-cta__label-wrap">
-							<span class="hero-cta__roll-inner">
-								<span class="hero-cta__label-line">
-									<span data-i18n="hero.viewWork">{t('hero.viewWork', 'en')}</span>
-								</span>
-								<span class="hero-cta__label-line" aria-hidden="true">
-									<span data-i18n="hero.viewWork">{t('hero.viewWork', 'en')}</span>
-								</span>
-							</span>
-						</span>
-						<img src="/icons/arrow.svg" alt="" width="18" height="15" class="hero-cta__arrow" aria-hidden="true" />
-					</a>
-				</div>
+				<div class="hero-portrait" data-hero-photo data-hero-intro-group="name" data-cursor-label="IT'S ME!">
+					<img
+						src="/chris.webp"
+						alt="Chris Bartosik"
+						width="720"
+						height="900"
+						loading="eager"
+						decoding="async"
+						draggable="false"
+					/>
 				</div>
 
-				<ul class="hero-pillars flex flex-col" role="list">
-					{
-						pillars.map((pillar) => (
-							<li>
-								<a href={pillar.href} class="hero-pillar group w-full text-left" data-hero-follow-item>
-									<span class="hero-pillar__label-wrap">
-										<span class="hero-pillar__roll-inner">
-											<span class="hero-pillar__label-line">
-												<span data-i18n={pillar.key}>{pillar.label}</span>
-											</span>
-											<span class="hero-pillar__label-line" aria-hidden="true">
-												<span data-i18n={pillar.key}>{pillar.label}</span>
-											</span>
-										</span>
-									</span>
-									<img
-										src="/icons/arrow.svg"
-										alt=""
-										width="18"
-										height="15"
-										class="hero-pillar__arrow"
-										aria-hidden="true"
-									/>
-								</a>
-							</li>
-						))
-					}
-				</ul>
+				<p class="hero-tagline">
+					<span class="hero-tagline__clip">
+						<span class="hero-tagline__line" data-hero-follow-item data-hero-tagline-line>
+							<span data-i18n="hero.taglineLine1">{t('hero.taglineLine1', 'en')}</span>
+						</span>
+					</span>
+					<span class="hero-tagline__clip">
+						<span class="hero-tagline__line" data-hero-follow-item data-hero-tagline-line>
+							<span data-i18n="hero.taglineLine2">{t('hero.taglineLine2', 'en')}</span>
+						</span>
+					</span>
+				</p>
 			</div>
 		</div>
+
+		<p class="hero-scroll" data-hero-follow-item>
+			<span aria-hidden="true">///</span>
+			<span data-i18n="hero.scroll">{t('hero.scroll', 'en')}</span>
+		</p>
+		<p class="hero-grab" data-hero-follow-item>
+			<span data-i18n="hero.grabSticker">{t('hero.grabSticker', 'en')}</span>
+			<span aria-hidden="true">///</span>
+		</p>
 	</div>
+
+	<HeroStickers />
 </section>
 
 <style is:global>
 	.hero-section {
 		position: relative;
-		background-color: #ffffff;
-		color: #000000;
-		/* Same height as the layout — no extra scroll range / parallax pin. */
-		--hero-height: 110svh;
-		--hero-pin-height: 110svh;
+		background-color: #F6F4F4;
+		color: #151515;
+		/* Tall enough that the pixel seam starts below the first viewport. */
+		--hero-height: calc(100svh + var(--pixel-seam-height) + 12px);
+		--hero-pin-height: var(--hero-height);
 		height: var(--hero-height);
 		min-height: var(--hero-height);
 		--hero-duration: 600ms;
-		--hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
-		--hero-stagger: 180ms;
-		--hero-photo-duration: 600ms;
-		--hero-hand-size: 0.85em;
-		--hero-photo-size: 1.15em;
-		--hero-photo-height: 1.15em;
-		--hero-headline-gap: 0.15em;
-		--hero-stage-gap: 4.25rem;
-		--hero-badge-headline-gap: 2.5rem;
-		--hero-headline-bottom-gap: 1.5rem;
-		--hero-layout-padding-top: 120px;
-		--hero-layout-padding-bottom: 4.5rem;
-		--hero-inline-icon-offset: -0.1em;
-	}
-
-	.hero-bg {
-		position: absolute;
-		inset: 0;
-		z-index: 0;
-		width: 100%;
-		height: 100%;
-		pointer-events: none;
-		overflow: hidden;
-	}
-
-	.hero-bg canvas {
-		display: block;
-		max-width: none;
-		/* Width/height set in JS to match hero-bg exactly (avoids stretch gaps). */
+		--hero-ease: ease-in-out;
+		--hero-text-duration: 450ms;
+		--hero-text-ease: cubic-bezier(0.22, 1, 0.36, 1);
+		--hero-grid-margin: 20px;
+		--hero-line: rgba(21, 21, 21, 0.12);
+		--hero-header-offset: 72px;
+		--hero-block-height: 450px;
 	}
 
 	.hero-layout {
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		height: var(--hero-pin-height);
-		min-height: var(--hero-pin-height);
+		height: 100svh;
+		min-height: 100svh;
 		box-sizing: border-box;
-		padding: var(--hero-layout-padding-top) var(--page-gutter) var(--hero-layout-padding-bottom);
-		align-items: center;
-		justify-content: flex-start;
+		padding: 0 var(--hero-grid-margin);
+		justify-content: center;
 		overflow: hidden;
-	}
-
-	[data-hero-follow-item] {
-		opacity: 0;
-		transform: translateY(110%);
-		visibility: hidden;
-		pointer-events: none;
-		transition:
-			transform var(--hero-duration) var(--hero-ease),
-			opacity var(--hero-duration) var(--hero-ease),
-			visibility 0s linear var(--hero-duration);
-	}
-
-	[data-hero-follow-item].is-visible,
-	.hero-section.is-hero-follow-complete [data-hero-follow-item] {
-		opacity: 1;
-		transform: translateY(0);
-		visibility: visible;
-		pointer-events: auto;
-		transition:
-			transform var(--hero-duration) var(--hero-ease),
-			opacity var(--hero-duration) var(--hero-ease),
-			visibility 0s;
 	}
 
 	.hero-stage {
 		position: relative;
 		display: flex;
-		width: 100%;
-		max-width: 72rem;
-		margin-inline: auto;
+		flex: 0 0 auto;
 		flex-direction: column;
-		align-items: center;
-		gap: var(--hero-stage-gap);
-	}
-
-	.hero-headline-slot {
 		width: 100%;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: flex-start;
-		flex-shrink: 0;
-		font-size: clamp(2.25rem, 6.5vw, 5.25rem);
-		line-height: 1.05;
+		min-height: 0;
 	}
 
-	.hero-headline-slot .hero-headline {
-		line-height: 1.05;
-	}
-
-	.hero-main {
-		display: flex;
-		width: 100%;
-		flex-direction: column;
-		align-items: center;
-		gap: var(--hero-badge-headline-gap);
-	}
-
-	.hero-badge {
-		width: 100%;
-		text-align: center;
-	}
-
-	.hero-headline-wrap {
-		width: 100%;
-		display: flex;
-		justify-content: center;
-	}
-
-	.hero-bottom {
-		--hero-col-width: 22rem;
-		--hero-bottom-gap: 3rem;
-		--hero-row-padding-y: 1.2rem;
-		--hero-row-font-size: 0.95rem;
-		--hero-row-letter-spacing: 0.08em;
-		--hero-row-font-weight: 600;
-		--hero-row-arrow-size: 16px;
+	.hero-grid {
+		position: relative;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: stretch;
+		column-gap: 0;
+		flex: 0 0 auto;
+		height: var(--hero-block-height);
+		min-height: 0;
 		width: 100%;
-		max-width: var(--hero-col-width);
-		margin-inline: auto;
-		margin-top: calc(var(--hero-headline-bottom-gap) - var(--hero-stage-gap));
-		grid-template-columns: 1fr;
-		gap: 1.25rem;
+	}
+
+	.hero-grid::before,
+	.hero-grid::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		z-index: 1;
+		height: 1px;
+		background-color: var(--hero-line);
+		pointer-events: none;
+		display: none;
+	}
+
+	.hero-grid::before {
+		top: 33.333%;
+	}
+
+	.hero-grid::after {
+		top: 66.666%;
+	}
+
+	.hero-copy {
+		position: relative;
+		z-index: 2;
+		min-width: 0;
+		min-height: 0;
+		height: var(--hero-block-height);
+		font-size: 120px;
+	}
+
+	.hero-mobile-actions {
+		display: none;
 	}
 
 	.hero-headline {
-		position: relative;
-		margin: 0;
+		display: grid;
+		grid-template-rows: repeat(3, minmax(0, 1fr));
 		width: 100%;
-		max-width: 100%;
+		height: var(--hero-block-height);
+		margin: 0;
 		font-size: inherit;
-		font-weight: 700;
-		line-height: inherit;
-		letter-spacing: -0.03em;
-		text-align: center;
+		font-weight: 500;
+		letter-spacing: -0.045em;
+		line-height: 1;
 		user-select: none;
 		-webkit-user-select: none;
 		-webkit-touch-callout: none;
 	}
 
-	.hero-section.is-hero-intro-resetting [data-hero-intro-group],
-	.hero-section.is-hero-intro-resetting [data-hero-follow-item],
-	.hero-section.is-hero-intro-resetting .hero-photo,
-	.hero-section.is-hero-intro-resetting .hero-photo__tilt {
-		transition: none !important;
-	}
-
 	.hero-line {
-		display: block;
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-width: 0;
+		padding-right: clamp(1.5rem, 4vw, 4.25rem);
+		overflow: hidden;
 	}
 
-	.hero-line--intro {
-		display: flex;
-		width: 100%;
-		flex-wrap: nowrap;
-		align-items: center;
+	.hero-line::after,
+	.hero-line--name::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background-color: var(--hero-line);
+		transform: scaleX(0);
+		transform-origin: left center;
+		pointer-events: none;
+		transition: transform var(--hero-duration) var(--hero-ease);
+	}
+
+	.hero-line::after {
+		bottom: 0;
+	}
+
+	.hero-line--name::before {
+		top: 0;
+	}
+
+	.hero-section.is-hero-lines-visible .hero-line::after,
+	.hero-section.is-hero-lines-visible .hero-line--name::before,
+	.hero-section.is-hero-intro-complete .hero-line::after,
+	.hero-section.is-hero-intro-complete .hero-line--name::before {
+		transform: scaleX(1);
+	}
+
+	.hero-section.is-hero-intro-resetting .hero-line::after,
+	.hero-section.is-hero-intro-resetting .hero-line--name::before {
+		transition: none;
+		transform: scaleX(0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-line::after,
+		.hero-line--name::before {
+			transform: scaleX(1);
+			transition: none;
+		}
+	}
+
+	.hero-line--name {
+		justify-content: flex-start;
+		gap: clamp(1.1rem, 3.4vw, 3.25rem);
+		padding-right: calc(16.5rem + clamp(1.5rem, 4vw, 4.25rem));
+	}
+
+	.hero-line--product {
 		justify-content: center;
-		gap: var(--hero-headline-gap);
+	}
+
+	.hero-line--designer {
+		justify-content: flex-end;
 	}
 
 	.hero-intro-line {
 		display: inline-flex;
 		align-items: center;
-		justify-content: center;
-		gap: var(--hero-headline-gap);
-	}
-
-	.hero-greeting-group {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--hero-headline-gap);
-	}
-
-	.hero-hand {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		position: relative;
-		top: var(--hero-inline-icon-offset);
-		width: var(--hero-hand-size);
-		height: var(--hero-hand-size);
-		transform-origin: 50% 100%;
-	}
-
-	.hero-hand img {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-
-	.hero-name-group {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--hero-headline-gap);
+		flex: 0 0 auto;
 		white-space: nowrap;
 	}
 
-	.hero-photo {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		position: relative;
-		top: var(--hero-inline-icon-offset);
-		width: var(--hero-photo-size);
-		max-width: 0;
-		height: var(--hero-photo-height);
-		overflow: hidden;
-		flex: 0 0 auto;
-		opacity: 0;
-		transition:
-			max-width var(--hero-photo-duration) var(--hero-ease),
-			opacity calc(var(--hero-photo-duration) * 0.6) var(--hero-ease);
-	}
-
-	.hero-photo.is-photo-visible,
-	.hero-section.is-hero-intro-complete .hero-photo {
-		max-width: var(--hero-photo-size);
-		opacity: 1;
-		overflow: visible;
-		padding-block: 0.2em;
-		margin-block: -0.2em;
-	}
-
-	.hero-photo__tilt {
-		display: inline-flex;
-		transform: scaleX(0);
-		transform-origin: center center;
-		transform-style: preserve-3d;
-		perspective: 700px;
-		transition: transform var(--hero-photo-duration) var(--hero-ease);
-	}
-
-	.hero-photo.is-photo-visible .hero-photo__tilt,
-	.hero-section.is-hero-intro-complete .hero-photo .hero-photo__tilt {
-		transform: scaleX(1);
-	}
-
-	.hero-photo img {
+	.hero-role-word {
 		display: block;
-		width: var(--hero-photo-size);
-		min-width: var(--hero-photo-size);
-		height: var(--hero-photo-height);
-		object-fit: cover;
-		object-position: center center;
-		filter: grayscale(1);
-		will-change: transform;
-		transform-style: preserve-3d;
-		/* Avoid subpixel gaps showing page white during 3D tilt. */
-		background-color: #111111;
-		box-shadow:
-			0 0.1em 0.28em rgba(0, 0, 0, 0.16),
-			0 0.02em 0.08em rgba(0, 0, 0, 0.1);
+		transition: transform var(--hero-text-duration) var(--hero-text-ease);
 	}
 
-	.hero-glitch {
-		position: relative;
-		display: inline-block;
+	.hero-role-word.is-role-out {
+		transform: translate3d(0, -110%, 0);
 	}
 
-	.hero-glitch__text {
-		position: relative;
-		z-index: 0;
+	.hero-role-word.is-role-in {
+		transition: none;
+		transform: translate3d(0, 110%, 0);
 	}
 
-	.hero-glitch__canvas {
+	.hero-section.is-hero-intro-resetting .hero-role-word {
+		transition: none;
+		transform: none;
+	}
+
+	.hero-tagline {
 		position: absolute;
 		top: 0;
-		left: 0;
-		z-index: 1;
-		pointer-events: none;
+		right: calc(clamp(166.5px, 23.625vw, 382.5px) + clamp(1.5rem, 4vw, 4.25rem));
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		height: calc(var(--hero-block-height) / 3);
+		margin: 0;
+		max-width: 16.5rem;
+		color: #6F6F6F;
+		font-size: 1.05rem;
+		font-weight: 500;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+		text-transform: none;
 	}
 
-	.hero-line--role {
-		margin-top: 0.2em;
-		display: flex;
+	.hero-tagline__clip {
+		display: block;
+		overflow: hidden;
+	}
+
+	.hero-tagline__line {
+		display: block;
+	}
+
+	.hero-portrait {
+		position: relative;
+		z-index: 2;
+		align-self: stretch;
+		width: clamp(166.5px, 23.625vw, 382.5px);
+		height: var(--hero-block-height);
+		overflow: hidden;
+		background-color: #e7e4e0;
+	}
+
+	.hero-portrait img {
+		display: block;
 		width: 100%;
-		flex-wrap: nowrap;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 18%;
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-user-drag: none;
+		-webkit-touch-callout: none;
+	}
+
+	.hero-scroll,
+	.hero-grab {
+		position: absolute;
+		bottom: 0;
+		z-index: 3;
+		display: flex;
 		align-items: center;
-		justify-content: center;
-		gap: var(--hero-headline-gap);
-		min-height: 1.05em;
+		gap: 0.85em;
+		height: 72px;
+		margin: 0;
+		color: #6F6F6F;
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		line-height: 1;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.hero-scroll {
+		left: var(--page-gutter);
+		justify-content: flex-start;
+	}
+
+	.hero-grab {
+		right: var(--page-gutter);
+		justify-content: flex-end;
+	}
+
+	[data-hero-follow-item] {
+		opacity: 0;
+		transform: translate3d(0, 110%, 0);
+		visibility: hidden;
+		pointer-events: none;
+		transition:
+			transform var(--hero-text-duration) var(--hero-text-ease),
+			opacity var(--hero-text-duration) var(--hero-text-ease),
+			visibility 0s linear var(--hero-text-duration);
+	}
+
+	[data-hero-follow-item].is-visible,
+	.hero-section.is-hero-follow-complete [data-hero-follow-item] {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+		visibility: visible;
+		pointer-events: auto;
+		transition:
+			transform var(--hero-text-duration) var(--hero-text-ease),
+			opacity var(--hero-text-duration) var(--hero-text-ease),
+			visibility 0s;
+	}
+
+	.hero-section.is-hero-intro-resetting [data-hero-intro-group],
+	.hero-section.is-hero-intro-resetting [data-hero-follow-item] {
+		transition: none !important;
 	}
 
 	[data-hero-intro-group] {
 		opacity: 0;
-		transform: translateY(110%);
+		transform: translate3d(0, 110%, 0);
 		transition:
-			transform var(--hero-duration) var(--hero-ease),
-			opacity var(--hero-duration) var(--hero-ease);
+			transform var(--hero-text-duration) var(--hero-text-ease),
+			opacity var(--hero-text-duration) var(--hero-text-ease);
+	}
+
+	.hero-portrait[data-hero-intro-group] {
+		transition: opacity var(--hero-duration) var(--hero-ease);
 	}
 
 	[data-hero-intro-group].is-visible,
 	.hero-section.is-hero-intro-complete [data-hero-intro-group] {
 		opacity: 1;
-		transform: translateY(0);
+		transform: translate3d(0, 0, 0);
 	}
 
-	.hero-hand.is-waving {
-		animation: hero-hand-wave 0.95s cubic-bezier(0.45, 0, 0.2, 1) 0.12s 1;
+	.hero-portrait[data-hero-intro-group],
+	.hero-portrait[data-hero-intro-group].is-visible,
+	.hero-section.is-hero-intro-complete .hero-portrait[data-hero-intro-group] {
+		transform: none;
 	}
 
-	@keyframes hero-hand-wave {
-		0%,
-		100% {
-			transform: translateY(0) rotate(0deg);
-		}
-		18% {
-			transform: translateY(0) rotate(18deg);
-		}
-		38% {
-			transform: translateY(0) rotate(-10deg);
-		}
-		58% {
-			transform: translateY(0) rotate(14deg);
-		}
-		78% {
-			transform: translateY(0) rotate(-6deg);
-		}
-	}
-
-	.hero-actions-wrap {
-		display: flex;
-		flex-direction: column;
-		gap: 1.25rem;
-		width: 100%;
-		min-width: 0;
-	}
-
-	.hero-specialization {
-		margin: 0;
-		font-size: var(--body-text-size);
-		font-weight: var(--body-text-weight);
-		line-height: var(--body-text-lh);
-		color: rgba(0, 0, 0, 0.5);
-	}
-
-	.hero-actions {
-		display: flex;
-		flex-direction: column;
-		align-items: stretch;
-		gap: 0.8rem;
-		width: 100%;
-		min-width: 0;
-	}
-
-	.hero-cta {
-		position: relative;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		box-sizing: border-box;
-		width: 100%;
-		padding: var(--hero-row-padding-y) 1.35rem;
-		font-size: var(--hero-row-font-size);
-		font-weight: var(--hero-row-font-weight);
-		letter-spacing: var(--hero-row-letter-spacing);
-		line-height: 1.3;
-		text-transform: uppercase;
-		text-decoration: none;
-		white-space: nowrap;
-		overflow: hidden;
-		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.hero-cta__label-wrap,
-	.hero-cta__arrow {
-		position: relative;
-		z-index: 1;
-	}
-
-	.hero-cta--primary {
-		background-color: #f54100;
-		color: #ffffff;
-	}
-
-	.hero-cta--secondary {
-		background-color: #000000;
-		color: #ffffff;
-	}
-
-	.hero-cta__label-wrap {
-		display: block;
-		min-width: 0;
-		height: 1.3em;
-		overflow: hidden;
-		font-size: inherit;
-		line-height: 1.3;
-	}
-
-	.hero-cta__roll-inner {
-		display: flex;
-		flex-direction: column;
-		transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-	}
-
-	.hero-cta__label-line {
-		display: flex;
-		align-items: center;
-		height: 1.3em;
-		line-height: 1.3;
-		white-space: nowrap;
-	}
-
-	.hero-cta__arrow {
-		display: block;
-		width: var(--hero-row-arrow-size);
-		height: auto;
-		flex-shrink: 0;
-		margin-left: 1.5rem;
-		transform: rotate(-45deg);
-		filter: brightness(0) invert(1);
-		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.hero-cta:hover,
-		.hero-cta:focus-visible,
-		.hero-cta.is-pixel-hover {
-			transform: scale(1.03);
+	@media (max-width: 767px) {
+		.hero-section.is-hero-intro-complete .hero-portrait[data-hero-intro-group]:not(.is-visible) {
+			opacity: 0;
 		}
 
-		.hero-cta:hover .hero-cta__roll-inner,
-		.hero-cta:focus-visible .hero-cta__roll-inner,
-		.hero-cta.is-pixel-hover .hero-cta__roll-inner {
-			transform: translateY(-50%);
-		}
-
-		.hero-cta:hover .hero-cta__arrow,
-		.hero-cta:focus-visible .hero-cta__arrow,
-		.hero-cta.is-pixel-hover .hero-cta__arrow {
-			transform: translateX(-10px) rotate(0deg);
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			.hero-cta--primary:hover,
-			.hero-cta--primary:focus-visible {
-				background-color: #c73400;
-			}
-
-			.hero-cta--secondary:hover,
-			.hero-cta--secondary:focus-visible {
-				background-color: #222222;
-			}
-		}
-
-		.hero-pillar:hover .hero-pillar__roll-inner,
-		.hero-pillar:focus-visible .hero-pillar__roll-inner {
-			transform: translateY(-50%);
-		}
-
-		.hero-pillar:hover,
-		.hero-pillar:focus-visible {
-			color: #000000;
-			background-color: rgba(0, 0, 0, 0.04);
-		}
-
-		.hero-pillar:hover .hero-pillar__arrow,
-		.hero-pillar:focus-visible .hero-pillar__arrow {
+		.hero-section.is-hero-follow-complete .hero-portrait[data-hero-intro-group] {
 			opacity: 1;
-			transform: translateX(-10px);
 		}
 	}
 
-	@media (hover: none), (pointer: coarse) {
-		.hero-cta.is-pressed,
-		.hero-cta.is-pixel-hover,
-		.hero-cta:active {
-			transform: scale(1.03);
+	@media (min-width: 768px) {
+		.hero-section {
+			--hero-grid-margin: 48px;
+			--hero-header-offset: 96px;
 		}
 
-		.hero-cta.is-pressed .hero-cta__arrow,
-		.hero-cta.is-pixel-hover .hero-cta__arrow,
-		.hero-cta:active .hero-cta__arrow {
-			transform: translateX(-10px) rotate(0deg);
-		}
-
-		.hero-pillar.is-pressed,
-		.hero-pillar:active {
-			color: #000000;
-			background-color: rgba(0, 0, 0, 0.04);
-		}
-
-		.hero-pillar.is-pressed .hero-pillar__arrow,
-		.hero-pillar:active .hero-pillar__arrow {
-			opacity: 1;
-			transform: translateX(-10px);
+		.hero-scroll,
+		.hero-grab {
+			height: 96px;
 		}
 	}
 
-	.hero-pillars {
-		width: 100%;
-		min-width: 0;
-	}
-
-	.hero-pillars li .hero-pillar {
-		border-bottom: 1px solid rgba(0, 0, 0, 0.18);
-	}
-
-	.hero-pillars li:first-child .hero-pillar {
-		border-top: 1px solid rgba(0, 0, 0, 0.18);
-	}
-
-	.hero-pillar {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		width: 100%;
-		padding: var(--hero-row-padding-y) 0;
-		color: rgba(0, 0, 0, 0.68);
-		font-size: var(--hero-row-font-size);
-		line-height: 1.3;
-		text-decoration: none;
-		transition:
-			color 0.16s ease,
-			background-color 0.16s ease;
-	}
-
-	.hero-pillar__arrow {
-		display: block;
-		width: var(--hero-row-arrow-size);
-		height: auto;
-		flex-shrink: 0;
-		opacity: 0.68;
-		filter: brightness(0);
-		transition:
-			opacity 0.3s ease,
-			transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	.hero-pillar__label-wrap {
-		display: block;
-		min-width: 0;
-		flex: 1 1 auto;
-		height: 1.3em;
-		overflow: hidden;
-		font-size: inherit;
-		line-height: 1.3;
-	}
-
-	.hero-pillar__roll-inner {
-		display: flex;
-		flex-direction: column;
-		transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-	}
-
-	.hero-pillar__label-line {
-		display: flex;
-		align-items: center;
-		height: 1.3em;
-		font-size: var(--hero-row-font-size);
-		font-weight: var(--hero-row-font-weight);
-		letter-spacing: var(--hero-row-letter-spacing);
-		line-height: 1.3;
-		text-transform: uppercase;
-		white-space: nowrap;
+	@media (min-width: 1100px) {
+		.hero-scroll,
+		.hero-grab {
+			font-size: 0.78rem;
+		}
 	}
 
 	@media (min-width: 1024px) {
-		.hero-bottom {
-			--hero-col-width: calc(22rem + 60px);
-			--hero-bottom-gap: 3rem;
-			grid-template-columns: var(--hero-col-width) var(--hero-col-width);
-			width: calc(var(--hero-col-width) * 2 + var(--hero-bottom-gap));
-			max-width: min(100%, calc(var(--hero-col-width) * 2 + var(--hero-bottom-gap)));
-			margin-inline: auto;
-			justify-content: center;
-			column-gap: var(--hero-bottom-gap);
-			row-gap: 1.25rem;
-		}
-
-		.hero-actions-wrap,
-		.hero-actions,
-		.hero-pillars {
-			width: 100%;
-			max-width: none;
+		.hero-section {
+			--hero-grid-margin: 140px;
 		}
 	}
 
 	@media (max-width: 767px) {
 		.hero-section {
-			/* Grow with content so the 4th pillar clears the particle crest. */
 			--hero-height: auto;
 			--hero-pin-height: auto;
-			--hero-headline-bottom-gap: 1.25rem;
-			--hero-layout-padding-top: 90px;
-			--hero-headline-line-height: 1.08;
-			--hero-headline-line-gap: 0.03em;
-			--hero-photo-size: 1.22em;
-			--hero-photo-height: 1.22em;
-			/* Bottom pad ≈ mobile particle mound (~13svh) + ~10px gap under last link. */
-			--hero-layout-padding-bottom: calc(14svh + 10px);
+			--hero-grid-margin: var(--page-gutter);
 			height: auto;
-			min-height: 110svh;
-			overflow: hidden;
-		}
-
-		.hero-headline-slot,
-		.hero-headline-slot .hero-headline {
-			line-height: var(--hero-headline-line-height);
-		}
-
-		.hero-headline-slot {
-			font-size: clamp(1.5rem, 8vw, 2.75rem);
-		}
-
-		.hero-headline {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: var(--hero-headline-line-gap);
-			line-height: var(--hero-headline-line-height);
-			overflow-wrap: normal;
-			word-break: normal;
-		}
-
-		.hero-line--intro,
-		.hero-line--role {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			width: 100%;
-			gap: var(--hero-headline-line-gap);
-		}
-
-		.hero-intro-line,
-		.hero-greeting-group,
-		.hero-name-group,
-		.hero-role-word {
-			flex-wrap: nowrap;
-			white-space: nowrap;
-			overflow-wrap: normal;
-			word-break: normal;
-		}
-
-		.hero-intro-line {
-			line-height: var(--hero-headline-line-height);
-			min-height: calc(1em * var(--hero-headline-line-height));
-		}
-
-		.hero-line--role {
-			margin-top: 0;
-			min-height: 0;
-		}
-
-		.hero-photo.is-photo-visible,
-		.hero-section.is-hero-intro-complete .hero-photo {
-			padding-block: 0;
-			margin-block: 0;
-		}
-
-		.hero-stage {
-			gap: 0;
-		}
-
-		.hero-line--intro .hero-intro-line,
-		.hero-line--role .hero-intro-line {
-			flex: 0 0 auto;
-			width: 100%;
-			max-width: 100%;
-		}
-
-		.hero-bottom {
-			--hero-row-font-size: 0.78rem;
-			--hero-row-padding-y: 1.2rem;
-			--hero-row-arrow-size: 14px;
-			margin-top: var(--hero-headline-bottom-gap);
-		}
-
-		.hero-specialization {
-			text-align: center;
+			min-height: calc(100svh + var(--pixel-seam-height) + 12px);
+			padding-bottom: var(--pixel-seam-height);
+			overflow: visible;
 		}
 
 		.hero-layout {
-			position: relative;
-			top: auto;
 			height: auto;
-			min-height: 110svh;
+			min-height: 100svh;
 			justify-content: flex-start;
-			padding-bottom: var(--hero-layout-padding-bottom);
-			overflow: hidden;
+			padding: calc(var(--hero-header-offset) + 12px) var(--hero-grid-margin) 2rem;
+			overflow: visible;
 		}
 
-		.hero-actions {
+		.hero-grid {
+			grid-template-columns: 1fr;
+			row-gap: 1.5rem;
+			flex: 0 0 auto;
+		}
+
+		.hero-line,
+		.hero-line--name {
+			padding-right: 0;
+			padding-block: 4px;
+			min-height: 3.2rem;
+		}
+
+		.hero-grid,
+		.hero-copy,
+		.hero-headline,
+		.hero-portrait {
+			height: auto;
+		}
+
+		.hero-headline {
+			grid-template-rows: repeat(3, auto);
+			font-weight: 600;
+		}
+
+		.hero-grid::before,
+		.hero-grid::after {
+			display: none;
+		}
+
+		.hero-copy {
+			display: flex;
+			flex-direction: column;
+			font-size: 3.2rem;
+		}
+
+		.hero-line--name,
+		.hero-line--product,
+		.hero-line--designer {
+			justify-content: flex-start;
+		}
+
+		.hero-line--product {
+			justify-content: center;
+		}
+
+		.hero-line--designer {
+			justify-content: flex-end;
+		}
+
+		.hero-copy {
+			order: 1;
+		}
+
+		.hero-portrait {
+			order: 2;
+		}
+
+		.hero-tagline {
+			position: static;
+			order: 3;
+			align-items: center;
+			height: auto;
+			margin: 0 auto;
+			max-width: 16rem;
+			text-align: center;
+		}
+
+		.hero-mobile-actions {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+			margin-top: 1.35rem;
+		}
+
+		.hero-mobile-nav {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: space-between;
+			align-items: center;
 			width: 100%;
+			gap: 0;
+			padding-block: 10px;
+		}
+
+		.hero-mobile-follow-clip {
+			display: inline-flex;
+			overflow: hidden;
+			vertical-align: middle;
+		}
+
+		.hero-mobile-follow-inner {
+			display: inline-flex;
+			align-items: center;
+			gap: inherit;
+		}
+
+		.hero-mobile-nav__link {
+			display: inline-flex;
+			align-items: center;
+			color: #151515;
+			font-size: clamp(0.68rem, 3.55vw, 0.875rem);
+			font-weight: 600;
+			letter-spacing: 0.03em;
+			line-height: 1;
+			text-decoration: none;
+			text-transform: uppercase;
+			white-space: nowrap;
+		}
+
+		.hero-mobile-nav__link .hero-mobile-follow-inner {
+			gap: 0.3em;
+		}
+
+		.hero-mobile-nav__link img {
+			display: block;
+			width: 1.12em;
+			height: 1.12em;
+		}
+
+		.hero-mobile-talk {
+			display: block;
+			width: 100%;
+			color: #151515;
+			text-decoration: none;
+		}
+
+		.hero-mobile-talk__clip {
+			display: block;
+			width: 100%;
+			border-radius: 12px;
+		}
+
+		.hero-mobile-talk__inner {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			box-sizing: border-box;
+			width: 100%;
+			min-height: 52px;
+			padding: 8px 14px 8px 8px;
+			border-radius: 12px;
+			background: #ffffff;
+			font-size: 0.88rem;
+			font-weight: 600;
+			letter-spacing: 0.04em;
+			line-height: 1;
+			text-transform: uppercase;
+		}
+
+		.hero-mobile-talk__inner img:first-child {
+			width: 36px;
+			height: 36px;
+			border-radius: 999px;
+			object-fit: cover;
+			object-position: center 18%;
+		}
+
+		.hero-mobile-talk__arrow {
+			width: 16px;
+			height: 16px;
+			margin-left: auto;
+		}
+
+		.hero-portrait {
+			width: 100%;
+			height: auto;
+			aspect-ratio: 382.5 / 450;
+			margin: 0;
+		}
+
+		.hero-scroll,
+		.hero-grab {
+			display: none;
 		}
 	}
 
 	.hero-section.is-hero-headline-measuring .hero-intro-line,
-	.hero-section.is-hero-headline-measuring .hero-greeting-group,
-	.hero-section.is-hero-headline-measuring .hero-name-group,
-	.hero-section.is-hero-headline-measuring .hero-role-word {
+	.hero-section.is-hero-headline-measuring .hero-line {
 		width: auto !important;
 		max-width: none !important;
-		flex: 0 0 auto !important;
 		flex-wrap: nowrap !important;
 		white-space: nowrap !important;
-		overflow-wrap: normal !important;
-		word-break: normal !important;
 	}
 
 	.hero-section.is-hero-headline-measuring [data-hero-intro-group] {
@@ -875,80 +677,19 @@ const panamaTime = formatPanamaTimeLabel();
 		transform: none !important;
 		transition: none !important;
 	}
-
-	.hero-section.is-hero-headline-measuring .hero-photo {
-		max-width: var(--hero-photo-size) !important;
-		opacity: 1 !important;
-		transition: none !important;
-	}
-
-	.hero-section.is-hero-headline-measuring .hero-photo__tilt {
-		transform: scaleX(1) !important;
-		transition: none !important;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.hero-hand.is-waving {
-			animation: none;
-		}
-
-		[data-hero-intro-group] {
-			transition: none;
-		}
-
-		.hero-photo,
-		.hero-photo__tilt {
-			transition: none;
-		}
-
-		[data-hero-follow-item] {
-			transition: none;
-		}
-
-		.hero-section.is-hero-follow-complete [data-hero-follow-item],
-		[data-hero-follow-item].is-visible {
-			opacity: 1;
-			transform: none;
-			visibility: visible;
-		}
-
-		.hero-section.is-hero-intro-complete [data-hero-intro-group],
-		[data-hero-intro-group].is-visible {
-			opacity: 1;
-			transform: none;
-		}
-
-		.hero-photo.is-photo-visible,
-		.hero-section.is-hero-intro-complete .hero-photo {
-			max-width: var(--hero-photo-size);
-			opacity: 1;
-		}
-
-		.hero-photo.is-photo-visible .hero-photo__tilt,
-		.hero-section.is-hero-intro-complete .hero-photo .hero-photo__tilt {
-			transform: scaleX(1);
-		}
-
-		.hero-cta:hover .hero-cta__roll-inner,
-		.hero-cta:focus-visible .hero-cta__roll-inner,
-		.hero-pillar:hover .hero-pillar__roll-inner,
-		.hero-pillar:focus-visible .hero-pillar__roll-inner {
-			transform: none;
-		}
-	}
 </style>
 
 <script>
 	import { initHeroIntro } from '../scripts/initHeroIntro.ts';
 	import { initHeroHeadlineFit } from '../scripts/initHeroHeadlineFit.ts';
-	import { initHeroGlitch } from '../scripts/initHeroGlitch.ts';
-	import { initHeroPhotoTilt } from '../scripts/initHeroPhotoTilt.ts';
+	import { initHeroRoleCycle } from '../scripts/initHeroRoleCycle.ts';
+	import { initHeroStickers } from '../scripts/initHeroStickers.ts';
 
 	function bootHeroIntro() {
 		initHeroHeadlineFit();
+		initHeroStickers();
 		initHeroIntro();
-		initHeroPhotoTilt();
-		initHeroGlitch();
+		initHeroRoleCycle();
 	}
 
 	if (document.readyState === 'loading') {

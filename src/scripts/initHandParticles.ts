@@ -140,10 +140,9 @@ export function initHandParticles() {
 
 	canvas.dataset.particlesInit = 'true';
 
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const isTouch = window.matchMedia('(pointer: coarse)').matches;
 	const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-	const animate = !reduceMotion;
+	const animate = true;
 
 	let width = 0;
 	let height = 0;
@@ -161,7 +160,7 @@ export function initHandParticles() {
 	let mobileStage = isMobileStage();
 
 	function spawnParticles() {
-		const count = reduceMotion ? 2200 : isTouch ? 5200 : 14000;
+		const count = isTouch ? 5200 : 14000;
 		particles = [];
 		buckets = Array.from({ length: BUCKETS }, () => []);
 		sparks = [];
@@ -420,15 +419,13 @@ export function initHandParticles() {
 		drawStatic();
 	}
 
-	if (!reduceMotion) {
-		if (!mobileStage) {
-			window.addEventListener('mousemove', onMove, { passive: true });
-		}
-		stage.addEventListener('pointerdown', onPointerDown, { passive: true });
-		window.addEventListener('pointermove', onPointerMove, { passive: true });
-		window.addEventListener('pointerup', onPointerEnd, { passive: true });
-		window.addEventListener('pointercancel', onPointerEnd, { passive: true });
+	if (!mobileStage) {
+		window.addEventListener('mousemove', onMove, { passive: true });
 	}
+	stage.addEventListener('pointerdown', onPointerDown, { passive: true });
+	window.addEventListener('pointermove', onPointerMove, { passive: true });
+	window.addEventListener('pointerup', onPointerEnd, { passive: true });
+	window.addEventListener('pointercancel', onPointerEnd, { passive: true });
 
 	window.addEventListener('resize', onResize, { passive: true });
 	document.addEventListener('visibilitychange', onVisibilityChange);

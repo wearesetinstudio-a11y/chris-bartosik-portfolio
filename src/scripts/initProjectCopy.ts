@@ -136,7 +136,7 @@ export function applyProjectCopy(locale: Locale) {
 			container.innerHTML = items
 				.map(
 					(item) =>
-						`<span class="project-card__tag inline-flex items-center bg-[#FFFFFF] px-2.5 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.04em] text-black">${escapeHtml(item)}</span>`,
+						`<span class="project-card__tag inline-flex items-center bg-[#FFFFFF] px-2.5 py-1 text-[0.72rem] font-semibold uppercase tracking-[0.04em] text-[#151515]">${escapeHtml(item)}</span>`,
 				)
 				.join('');
 		} catch {

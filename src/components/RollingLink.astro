@@ -37,7 +37,7 @@ const isFooter = variant === 'footer';
 const lineClass = isFooter
 	? 'site-footer__roll-line flex h-[1.35em] min-w-0 items-center overflow-hidden text-ellipsis whitespace-nowrap leading-none uppercase'
 	: inverted
-		? 'flex h-[1.5em] items-center leading-none text-[1.05rem] font-semibold uppercase text-black'
+		? 'flex h-[1.5em] items-center leading-none text-[1.05rem] font-semibold uppercase text-[#151515]'
 		: 'flex h-[1.5em] items-center leading-none text-[1.05rem] font-semibold uppercase text-setin-fg';
 ---
 
@@ -48,7 +48,7 @@ const lineClass = isFooter
 		'rolling-link group relative inline-flex',
 		isFooter
 			? 'rolling-link--footer'
-			: ['flex-col -mx-1 -my-2 px-1 py-2', inverted ? 'text-black' : 'text-setin-fg'],
+			: ['flex-col -mx-1 -my-2 px-1 py-2', inverted ? 'text-[#151515]' : 'text-setin-fg'],
 		current && 'rolling-link--current',
 		active && !current && 'rolling-link--active',
 		underlined && 'rolling-link--underlined',
@@ -189,19 +189,6 @@ const lineClass = isFooter
 
 	.rolling-link--footer:focus-visible .rolling-link__arrow {
 		transform: rotate(0deg) translateZ(0);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.rolling-link--footer,
-		.rolling-link--footer .rolling-link__arrow {
-			transition: none;
-		}
-
-		.rolling-link--footer .rolling-link__arrow,
-		.rolling-link--footer:hover .rolling-link__arrow,
-		.rolling-link--footer:focus-visible .rolling-link__arrow {
-			transform: rotate(-45deg) translateZ(0);
-		}
 	}
 
 	.rolling-link--underlined {

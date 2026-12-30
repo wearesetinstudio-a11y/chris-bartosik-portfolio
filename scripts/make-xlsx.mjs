@@ -7,7 +7,6 @@ const sectionNames = {
 	nav: 'Nawigacja / Nav',
 	cta: 'CTA',
 	project: 'Projekty UI / Project UI',
-	skills: 'Skills',
 	hero: 'Hero',
 	work: 'Work',
 	clients: 'Klienci / Clients',
@@ -39,9 +38,7 @@ const notes = {
 	'testimonials.quote3': 'Quote — PL and ES are still English, please translate',
 	'testimonials.quote4': 'Quote — PL and ES are still English, please translate',
 	'testimonials.quote5': 'Quote — PL and ES are still English, please translate',
-	'project.tools': 'Info-row label next to Service / Industry / Market — do not merge with skills.tools',
-	'skills.s2F1Title': 'Duplicate of s2F2Title — can be differentiated',
-	'skills.s2F2Title': 'Duplicate of s2F1Title — can be differentiated',
+	'project.tools': 'Info-row label next to Service / Industry / Market',
 };
 
 function flatten(obj, prefix = '') {
@@ -74,7 +71,7 @@ info.addRow([]);
 info.addRow(['PL']);
 info.getRow(3).font = { bold: true, size: 12 };
 info.addRow([
-	'To jest pełna kopia UI strony (nawigacja, hero, skills, about, kontakt, opinie). Proszę uzupełnić / poprawić kolumny PL i ES. Kolumny Sekcja, Klucz i EN zostaw bez zmian — EN jest tekstem źródłowym.',
+	'To jest pełna kopia UI strony (nawigacja, hero, about, kontakt, opinie). Proszę uzupełnić / poprawić kolumny PL i ES. Kolumny Sekcja, Klucz i EN zostaw bez zmian — EN jest tekstem źródłowym.',
 ]);
 info.addRow([
 	'Żółte wiersze = cytaty, które w PL i ES są jeszcze po angielsku. Szare kolumny = nie edytować. Hero: line1 / line2Lead / glitch trzymaj jako osobne linie. Nawiasy [ ] zostaw tam, gdzie są.',

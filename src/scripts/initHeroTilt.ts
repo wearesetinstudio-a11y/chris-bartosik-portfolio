@@ -15,7 +15,6 @@ export function initHeroTilt() {
 	const hero = document.getElementById('hero-section');
 	const portrait = document.getElementById('hero-portrait-tilt');
 	if (!hero || !portrait) return;
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 	if (hero.dataset.tiltInit === 'true' && hero.isConnected) return;
 
 	cleanupHeroTilt?.();

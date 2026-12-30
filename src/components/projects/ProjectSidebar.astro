@@ -81,11 +81,11 @@ const { items } = Astro.props;
 							data-section-target={item.id}
 							data-project-section={item.sectionIndex != null ? item.sectionIndex : undefined}
 						>
-							<span class="project-sidebar-mobile__link-num text-black/40 transition-colors duration-200 group-hover:text-black group-[.is-active]:text-black">
+							<span class="project-sidebar-mobile__link-num text-[#151515]/40 transition-colors duration-200 group-hover:text-[#151515] group-[.is-active]:text-[#151515]">
 								{item.num}
 							</span>
-							<span class="project-sidebar-mobile__link-sep text-black/40 group-[.is-active]:text-black">/</span>
-							<span class="project-sidebar-mobile__link-label lowercase text-black/40 transition-colors duration-200 group-hover:text-black group-[.is-active]:text-black">
+							<span class="project-sidebar-mobile__link-sep text-[#151515]/40 group-[.is-active]:text-[#151515]">/</span>
+							<span class="project-sidebar-mobile__link-label lowercase text-[#151515]/40 transition-colors duration-200 group-hover:text-[#151515] group-[.is-active]:text-[#151515]">
 								[
 								{item.isOverview ? (
 									<span
@@ -110,7 +110,7 @@ const { items } = Astro.props;
 
 	<button
 		type="button"
-		class="project-sidebar-mobile__trigger flex w-full items-center justify-between py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] text-left text-black transition-colors"
+		class="project-sidebar-mobile__trigger flex w-full items-center justify-between py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] text-left text-[#151515] transition-colors"
 		aria-expanded="false"
 		aria-controls="project-mobile-dropdown"
 		data-mobile-nav-trigger
@@ -247,7 +247,7 @@ const { items } = Astro.props;
 
 		.project-sidebar__link.is-active,
 		.project-sidebar__link:hover {
-			color: #131415;
+			color: #151515;
 		}
 	}
 
@@ -274,7 +274,7 @@ const { items } = Astro.props;
 	.project-sidebar-mobile__link.is-active .project-sidebar-mobile__link-num,
 	.project-sidebar-mobile__link.is-active .project-sidebar-mobile__link-sep,
 	.project-sidebar-mobile__link.is-active .project-sidebar-mobile__link-label {
-		color: #000000;
+		color: #151515;
 		font-weight: var(--body-text-weight);
 	}
 

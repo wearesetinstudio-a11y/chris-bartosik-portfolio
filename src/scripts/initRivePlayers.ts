@@ -147,7 +147,6 @@ export function initRivePlayers() {
 	const hosts = Array.from(document.querySelectorAll<RiveHost>('[data-rive-src]'));
 	if (!hosts.length) return;
 
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const warmMargin = '300% 0px';
 	const playMargin = '200% 0px';
 
@@ -165,32 +164,30 @@ export function initRivePlayers() {
 			{ root: null, rootMargin: warmMargin, threshold: 0 },
 		);
 
-		if (!reduceMotion) {
-			playObserver = new IntersectionObserver(
-				(entries) => {
-					entries.forEach((entry) => {
-						const host = entry.target as RiveHost;
-						if (entry.isIntersecting) playHost(host);
-						else {
-							// Keep project-grid covers playing; only pause gallery/overview Rives.
-							if (host.closest('.project-card__media')) return;
-							pauseHost(host);
-						}
-					});
-				},
-				{ root: null, rootMargin: playMargin, threshold: 0 },
-			);
-		}
+		playObserver = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					const host = entry.target as RiveHost;
+					if (entry.isIntersecting) playHost(host);
+					else {
+						// Keep project-grid covers playing; only pause gallery/overview Rives.
+						if (host.closest('.project-card__media')) return;
+						pauseHost(host);
+					}
+				});
+			},
+			{ root: null, rootMargin: playMargin, threshold: 0 },
+		);
 
 		for (const host of hosts) {
 			const inProjectCard = Boolean(host.closest('.project-card__media'));
 			warmObserver.observe(host);
-			playObserver?.observe(host);
+			playObserver.observe(host);
 			// Project grid covers must start loading + playing immediately.
 			if (inProjectCard || isRoughlyInView(host, 3)) warmHost(host);
-			if (!reduceMotion && (inProjectCard || isRoughlyInView(host, 2))) playHost(host);
+			if (inProjectCard || isRoughlyInView(host, 2)) playHost(host);
 		}
-	} else if (!reduceMotion) {
+	} else {
 		for (const host of hosts) {
 			playHost(host);
 		}

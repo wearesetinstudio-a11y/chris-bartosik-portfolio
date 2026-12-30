@@ -1,8 +1,9 @@
 export const SYGNET_FLIP_MS = 1400;
 export const PANEL_SLIDE_MS = 900;
 
+/** iOS Safari and in-app browsers often report reduce; this site still plays designed motion. */
 export function prefersReducedMotion(): boolean {
-	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	return false;
 }
 
 export function wait(ms: number): Promise<void> {

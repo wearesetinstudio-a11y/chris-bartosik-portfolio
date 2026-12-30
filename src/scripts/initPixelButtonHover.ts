@@ -38,7 +38,7 @@ const instances = new WeakMap<HTMLElement, PixelButton>();
 let pageBound = false;
 
 function prefersReducedMotion() {
-	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	return false;
 }
 
 function finePointer() {

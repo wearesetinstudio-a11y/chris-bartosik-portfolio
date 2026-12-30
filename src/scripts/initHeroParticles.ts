@@ -66,7 +66,7 @@ const CELL_STRIDE = PIXEL_SIZE + PIXEL_GAP;
 /** Exact ABOUT ME / primary CTA orange. */
 const FIELD_COLOR = '#F54100';
 /** Tools / site bg — field squares flip into this while scrolling. */
-const FIELD_SCROLL_COLOR = '#131415';
+const FIELD_SCROLL_COLOR = '#151515';
 /** Circular field reveal after hero content intro (seconds). */
 const FIELD_REVEAL_SEC = 1.35;
 
@@ -103,7 +103,6 @@ export function initHeroParticles() {
 	cleanupHeroParticles?.();
 	cleanupHeroParticles = null;
 
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const isTouch = window.matchMedia('(pointer: coarse)').matches;
 	// desynchronized contexts often corrupt after mobile tab resume / app switch
 	const ctx = canvas.getContext('2d', { alpha: true, desynchronized: false });
@@ -115,7 +114,7 @@ export function initHeroParticles() {
 	canvas.dataset.particlesInit = 'true';
 	if (sparkCanvas) sparkCanvas.dataset.sparksInit = 'true';
 
-	const animate = !reduceMotion;
+	const animate = true;
 
 	let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 	let width = 0;
@@ -280,7 +279,7 @@ export function initHeroParticles() {
 	function assignRevealTimes() {
 		if (!particles.length) return;
 
-		if (reduceMotion || (fieldUnlocked && revealT >= 1)) {
+		if (fieldUnlocked && revealT >= 1) {
 			for (const particle of particles) particle.revealAt = 0;
 			return;
 		}
@@ -316,7 +315,7 @@ export function initHeroParticles() {
 		if (fieldUnlocked && !revealActive && revealT >= 1) return;
 
 		fieldUnlocked = true;
-		if (reduceMotion || !animate) {
+		if (!animate) {
 			revealT = 1;
 			revealActive = false;
 			assignRevealTimes();
@@ -374,53 +373,9 @@ export function initHeroParticles() {
 		glowHeartX = glowOriginX;
 		glowHeartY = height - 6;
 
-		// Desktop: shorter side stacks. Mobile: flatter wide mound (less circular).
-		fieldMinY = Math.ceil(height * (mobileHero ? 0.9 : 0.78));
-		if (mobileHero) fieldMinY += CELL_STRIDE * 2;
-		glowHeight = Math.max(CELL_STRIDE * 4, height - fieldMinY);
-
-		const densityBoost = reduceMotion ? 0.65 : 1;
-		const minKeep = reduceMotion ? 0.16 : mobileHero ? 0.08 : 0.08;
-		const edgeBand = CELL_STRIDE * 2;
-		const floorY = height - PIXEL_SIZE;
-		const centerHalf = width * (mobileHero ? 0.42 : 0.22);
-		// ~1 square of soft crest — density collapses so the top ends as sparse singles.
-		const topFeather = CELL_STRIDE;
-
-		forEachGridY((y) => {
-			forEachGridX((x) => {
-				const weight = bottomCornerWeight(x, y);
-				if (weight <= minKeep) return;
-				let keep = Math.min(1, Math.pow(weight, mobileHero ? 0.42 : 0.62) * densityBoost);
-				const onSide = x <= edgeBand || x >= width - PIXEL_SIZE - edgeBand;
-				const rowsFromFloor = Math.round((floorY - y) / CELL_STRIDE);
-				const onBottom = rowsFromFloor <= (mobileHero ? 3 : 1);
-				const inCenter = Math.abs(x + PIXEL_SIZE * 0.5 - width * 0.5) <= centerHalf;
-				// Desktop: only pin the lowest side rows so stacks stay short.
-				const sidePin = !mobileHero && onSide && rowsFromFloor <= 5;
-				if (mobileHero && onBottom) {
-					const edgeFade = Math.pow(
-						Math.max(0, 1 - Math.abs(x / Math.max(1, width - PIXEL_SIZE) - 0.5) * 2),
-						0.85,
-					);
-					keep = Math.max(keep, (inCenter ? 0.98 : 0.55) * (0.35 + 0.65 * edgeFade));
-				} else if (onBottom) keep = Math.max(keep, 0.94);
-				else if (sidePin) keep = Math.max(keep, 0.88);
-
-				// Feather the top ~1 cell so the silhouette dissolves instead of cutting sharp.
-				const fromTop = y - fieldMinY;
-				if (fromTop < topFeather * 2) {
-					const t = Math.max(0, fromTop / (topFeather * 2));
-					keep *= 0.1 + 0.5 * t * t;
-				}
-
-				if (Math.random() > keep) return;
-				addFieldParticle(homeFromWeight(x, y, weight));
-			});
-		});
-
-		assignRevealTimes();
-		assignColorFlipTimes();
+		// The hero-to-logos seam owns the pixel divider now.
+		fieldMinY = height;
+		glowHeight = 0;
 	}
 
 	/**
@@ -451,8 +406,8 @@ export function initHeroParticles() {
 		scrollColorProgress = Math.pow(raw, 1.1);
 	}
 
-	function fieldFillColor(particle: Particle) {
-		return scrollColorProgress >= particle.colorFlipAt ? FIELD_SCROLL_COLOR : FIELD_COLOR;
+	function fieldFillColor(_particle: Particle) {
+		return FIELD_COLOR;
 	}
 
 	function emitSpark(x: number, y: number, mvx: number, mvy: number, pullScale = 1) {
@@ -608,7 +563,7 @@ export function initHeroParticles() {
 		const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
 		if (
 			!force &&
-			particles.length &&
+			width > 0 &&
 			nextDpr === dpr &&
 			Math.abs(nextWidth - width) < RESIZE_EPSILON_PX &&
 			Math.abs(nextHeight - height) < RESIZE_EPSILON_PX
@@ -754,7 +709,7 @@ export function initHeroParticles() {
 		const t = motionTime;
 
 		for (const particle of particles) {
-			if (!reduceMotion) tickGlitch(particle, dt);
+			tickGlitch(particle, dt);
 
 			const clearing = pointerActive || (mobileHero && tapClear > 0.02);
 			if (clearing) {
@@ -1140,16 +1095,14 @@ export function initHeroParticles() {
 
 	window.addEventListener('intro-revealing', refreshForReveal, { once: true });
 
-	if (!reduceMotion) {
-		if (!mobileHero) {
-			window.addEventListener('mousemove', onMove, { passive: true });
-		}
-
-		hero.addEventListener('pointerdown', onPointerDown, { passive: true });
-		window.addEventListener('pointermove', onPointerMove, { passive: true });
-		window.addEventListener('pointerup', onPointerEnd, { passive: true });
-		window.addEventListener('pointercancel', onPointerEnd, { passive: true });
+	if (!mobileHero) {
+		window.addEventListener('mousemove', onMove, { passive: true });
 	}
+
+	hero.addEventListener('pointerdown', onPointerDown, { passive: true });
+	window.addEventListener('pointermove', onPointerMove, { passive: true });
+	window.addEventListener('pointerup', onPointerEnd, { passive: true });
+	window.addEventListener('pointercancel', onPointerEnd, { passive: true });
 
 	window.addEventListener('resize', onResize, { passive: true });
 	window.addEventListener('scroll', onScroll, { passive: true });

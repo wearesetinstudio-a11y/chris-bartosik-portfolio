@@ -125,9 +125,25 @@
 	overflow: hidden;
 }
 
+:root {
+	--pixel-seam-height: 180px;
+}
+
+@media (min-width: 768px) {
+	:root {
+		--pixel-seam-height: 240px;
+	}
+}
+
+@media (min-width: 1024px) {
+	:root {
+		--pixel-seam-height: 280px;
+	}
+}
+
 @theme {
 	--font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-	--color-setin-bg: #131415;
+	--color-setin-bg: #151515;
 	--color-setin-fg: #f5f5f5;
 	--color-setin-muted: #a3a3a3;
 	--color-setin-border: #2a2b2c;
@@ -172,10 +188,56 @@
 
 html {
 	scroll-behavior: smooth;
-	background-color: #131415;
+	background-color: #151515;
 	overflow-x: clip;
+	overflow-y: scroll;
 	overflow-anchor: none;
+	scrollbar-gutter: stable;
 	--project-cover-aspect: 1500 / 1064;
+}
+
+/* Firefox ignores ::-webkit-scrollbar; thin is the closest native width. */
+@supports not selector(::-webkit-scrollbar) {
+	html {
+		scrollbar-width: thin;
+		scrollbar-color: rgba(245, 245, 245, 0.35) #151515;
+	}
+}
+
+html::-webkit-scrollbar {
+	width: 4px;
+	height: 4px;
+}
+
+html::-webkit-scrollbar-button,
+html::-webkit-scrollbar-button:start:decrement,
+html::-webkit-scrollbar-button:end:increment,
+html::-webkit-scrollbar-button:vertical:start:increment,
+html::-webkit-scrollbar-button:vertical:end:decrement,
+html::-webkit-scrollbar-button:horizontal:start:increment,
+html::-webkit-scrollbar-button:horizontal:end:decrement {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+html::-webkit-scrollbar-track {
+	background: #151515;
+}
+
+html::-webkit-scrollbar-thumb {
+	background: rgba(245, 245, 245, 0.35);
+}
+
+html::-webkit-scrollbar-corner {
+	background: #151515;
+}
+
+/* Lenis sets overflow: clip while stopped (intro, modal, nav). Keep the
+   page scrollbar so unlocking does not shift the layout. */
+html.lenis.lenis-stopped:not(.lenis-autoToggle) {
+	overflow-x: clip;
+	overflow-y: scroll;
 }
 
 /* Lenis interpolates wheel scrolling itself. Native smooth scroll would lag on top of it. */
@@ -190,7 +252,7 @@ html.lenis {
 }
 
 body {
-	background-color: #131415;
+	background-color: #151515;
 	font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
 	letter-spacing: var(--letter-spacing-body);
 	overflow-x: clip;
@@ -256,9 +318,9 @@ label,
 }
 
 .hero-headline {
-	font-weight: 700;
-	line-height: var(--heading-h1-lh);
-	letter-spacing: var(--heading-h1-tracking);
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: -0.045em;
 }
 
 .about-hero__title {
@@ -276,8 +338,6 @@ label,
 .about-page__heading,
 .about-studio-intro__heading,
 .about-visual__eyebrow,
-.skills-page__heading,
-.skills-block__title,
 .project-content-block__heading,
 .project-overview__heading,
 .section-headline,
@@ -300,8 +360,6 @@ label,
 	.about-content__heading,
 	.about-page__heading,
 	.about-studio-intro__heading,
-	.skills-page__heading,
-	.skills-block__title,
 	.project-content-block__heading,
 	.project-overview__heading,
 	.section-headline,
@@ -318,9 +376,7 @@ label,
 	.about-content__body,
 	.about-content__body p,
 	.about-page__body,
-	.about-page__list li,
-	.skills-block__intro,
-	.skills-block__body {
+	.about-page__list li {
 		font-size: var(--body-text-size);
 		font-weight: var(--body-text-weight);
 		line-height: var(--body-text-lh);
@@ -335,8 +391,6 @@ label,
 	.about-content__heading,
 	.about-page__heading,
 	.about-studio-intro__heading,
-	.skills-page__heading,
-	.skills-block__title,
 	.project-content-block__heading,
 	.project-overview__heading,
 	.section-headline,
@@ -353,9 +407,7 @@ label,
 	.about-content__body,
 	.about-content__body p,
 	.about-page__body,
-	.about-page__list li,
-	.skills-block__intro,
-	.skills-block__body {
+	.about-page__list li {
 		font-size: var(--body-text-size);
 		font-weight: var(--body-text-weight);
 		line-height: var(--body-text-lh);
@@ -383,6 +435,7 @@ label,
 
 body.intro-active {
 	overflow: hidden;
+	overscroll-behavior: none;
 }
 
 .prose-setin {
@@ -512,12 +565,6 @@ body.intro-active {
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.logo-mark__hand.is-waving {
-		animation: none !important;
-	}
-}
-
 .site-cursor {
 	position: fixed;
 	top: 0;
@@ -537,8 +584,8 @@ body.intro-active {
 	top: 0;
 	left: 0;
 	display: block;
-	width: 21px;
-	height: 21px;
+	width: 18px;
+	height: 18px;
 	max-width: none;
 	max-height: none;
 	border-radius: 0;
@@ -555,22 +602,56 @@ body.intro-active {
 	transform: translate(0, 0) scale(1.12);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.site-cursor__dot {
-		transition: none;
-	}
-
-	.site-cursor.is-hover .site-cursor__dot {
-		transform: translate(0, 0) scale(1.06);
-	}
-}
-
 .site-cursor__glow {
 	display: none;
 }
 
 .site-cursor.is-visible {
 	opacity: 1;
+}
+
+.site-cursor-label {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: max-content;
+	max-width: min(18rem, calc(100vw - 32px));
+	padding: 2px 4px;
+	border: 1px solid #2d2d2d;
+	border-radius: 2px;
+	background-color: #ffffff;
+	color: #2d2d2d;
+	font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	text-transform: uppercase;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	visibility: hidden;
+	transform: translate3d(-100px, -100px, 0);
+	transition:
+		opacity 0.18s ease,
+		visibility 0s linear 0.18s;
+	will-change: transform;
+}
+
+.site-cursor-label.is-visible {
+	opacity: 1;
+	visibility: visible;
+	transition:
+		opacity 0.18s ease,
+		visibility 0s linear 0s;
+}
+
+.site-cursor-label__text {
+	display: block;
 }
 
 @media (pointer: fine) {
@@ -581,7 +662,8 @@ body.intro-active {
 }
 
 @media (pointer: coarse), (max-width: 767px) {
-	.site-cursor {
+	.site-cursor,
+	.site-cursor-label {
 		display: none !important;
 	}
 
@@ -592,13 +674,7 @@ body.intro-active {
 }
 
 #contact {
-	scroll-margin-top: 72px;
-}
-
-@media (min-width: 768px) {
-	#contact {
-		scroll-margin-top: 100px;
-	}
+	scroll-margin-top: 24px;
 }
 
 /* Skip offscreen layout/paint work for below-fold homepage blocks */

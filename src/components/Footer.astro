@@ -23,16 +23,9 @@ const projectsRemaining = Math.max(0, allProjects.length - projectPreview.length
 
 const sitemap = [
 	{ href: '/', label: t('nav.home', 'en'), i18nKey: 'nav.home' },
-	{ href: '/skills', label: t('nav.skills', 'en'), i18nKey: 'nav.skills' },
 	{ href: '/projects', label: t('nav.projects', 'en'), i18nKey: 'nav.projects' },
 	{ href: '/cases', label: t('nav.cases', 'en'), i18nKey: 'nav.cases' },
 	{ href: '/about', label: t('nav.about', 'en'), i18nKey: 'nav.about' },
-];
-
-const skillLinks = [
-	{ href: '/skills#product-design', label: t('hero.pillar1', 'en'), i18nKey: 'hero.pillar1' },
-	{ href: '/skills#brand-design', label: t('hero.pillar2', 'en'), i18nKey: 'hero.pillar2' },
-	{ href: '/skills#design-engineering', label: t('hero.pillar3', 'en'), i18nKey: 'hero.pillar3' },
 ];
 
 function formatLocationTime(timeZone: string, date = new Date()) {
@@ -48,7 +41,7 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 }
 ---
 
-<footer class="site-footer relative z-20 border-t-0 border-white/15 bg-[#131415] md:border-t">
+<footer class="site-footer relative z-20 border-t-0 border-white/15 bg-[#151515] md:border-t">
 	<div class="site-footer__main px-[var(--page-gutter)] py-[80px] md:py-[120px]">
 		<div class="site-footer__grid">
 			<div class="site-footer__brand">
@@ -86,26 +79,6 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 				<ul class="site-footer__list">
 					{
 						sitemap.map((item) => (
-							<li>
-								<RollingLink
-									href={item.href}
-									label={item.label}
-									i18nKey={item.i18nKey}
-									variant="footer"
-								/>
-							</li>
-						))
-					}
-				</ul>
-			</nav>
-
-			<nav class="site-footer__col" aria-label={t('nav.skills', 'en')} data-i18n-aria="nav.skills">
-				<p class="site-footer__col-title uppercase" data-i18n="nav.skills">
-					{t('nav.skills', 'en')}
-				</p>
-				<ul class="site-footer__list">
-					{
-						skillLinks.map((item) => (
 							<li>
 								<RollingLink
 									href={item.href}
@@ -294,7 +267,7 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 		column-gap: 1rem;
 		row-gap: 0.35rem;
 		padding: 40px var(--page-gutter);
-		background-color: #1a1b1c;
+		background-color: #151515;
 	}
 
 	.site-footer__credit {
@@ -320,7 +293,7 @@ function formatLocationTime(timeZone: string, date = new Date()) {
 		.site-footer__grid {
 			--footer-col-gap: 3rem;
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.35fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.35fr);
 			align-items: start;
 			justify-content: stretch;
 			width: 100%;

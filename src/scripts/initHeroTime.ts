@@ -7,7 +7,21 @@ export function formatPanamaTime(date = new Date()): string {
 		minute: '2-digit',
 		second: '2-digit',
 		hour12: true,
-	}).format(date);
+	})
+		.format(date)
+		.replace(/\u202f/g, ' ');
+}
+
+export function formatPanamaClock(date = new Date()): string {
+	return new Intl.DateTimeFormat('en-US', {
+		timeZone: PANAMA_TZ,
+		hour: '2-digit',
+		minute: '2-digit',
+		second: '2-digit',
+		hour12: true,
+	})
+		.format(date)
+		.replace(/\u202f/g, ' ');
 }
 
 export function formatPanamaTimeLabel(date = new Date()): string {

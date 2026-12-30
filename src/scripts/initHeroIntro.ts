@@ -7,13 +7,8 @@ const HERO_STAGGER_MS = 180;
 /** Gap between consecutive skill / pillar links */
 const HERO_PILLAR_STAGGER_MS = 70;
 const HAND_WAVE_INTERVAL_MS = 3000;
-const MOBILE_INTRO_MQ = '(max-width: 767px)';
 
-const MOBILE_INTRO_STEPS = [['greeting'], ['name'], ['role-a'], ['role-b']] as const;
-const DESKTOP_INTRO_STEPS = [
-	['greeting', 'name'],
-	['role-a', 'role-b'],
-] as const;
+const INTRO_STEPS = [['greeting'], ['role-a'], ['role-b']] as const;
 
 let heroIntroRunId = 0;
 let heroIntroHasRun = false;
@@ -23,10 +18,6 @@ function wait(ms: number): Promise<void> {
 	return new Promise((resolve) => {
 		window.setTimeout(resolve, ms);
 	});
-}
-
-function isMobileIntro() {
-	return window.matchMedia(MOBILE_INTRO_MQ).matches;
 }
 
 function getIntroGroup(hero: HTMLElement, id: string) {
@@ -41,19 +32,36 @@ function getFollowItems(hero: HTMLElement) {
 	return [...hero.querySelectorAll<HTMLElement>('[data-hero-follow-item]')];
 }
 
+function isMobileHero() {
+	return window.matchMedia('(max-width: 767px)').matches;
+}
+
+function isFollowItemRendered(item: HTMLElement) {
+	return item.getClientRects().length > 0;
+}
+
+function notifyHeroPhotoRevealed() {
+	document.dispatchEvent(new CustomEvent('hero-photo-revealed'));
+}
+
+function notifyHeroPhotoHidden() {
+	document.dispatchEvent(new CustomEvent('hero-photo-hidden'));
+}
+
+function revealHeroPhoto(hero: HTMLElement) {
+	getPhoto(hero)?.classList.add('is-photo-visible');
+	getIntroGroup(hero, 'name')?.classList.add('is-visible');
+	notifyHeroPhotoRevealed();
+}
+
 function getIntroSteps(hero: HTMLElement) {
-	const stepIds = isMobileIntro() ? MOBILE_INTRO_STEPS : DESKTOP_INTRO_STEPS;
-	return stepIds.map((ids) =>
+	return INTRO_STEPS.map((ids) =>
 		ids.map((id) => getIntroGroup(hero, id)).filter((group): group is HTMLElement => group !== null),
 	);
 }
 
 function getPhoto(hero: HTMLElement) {
 	return hero.querySelector<HTMLElement>('[data-hero-photo]');
-}
-
-function stepIncludesName(step: HTMLElement[]) {
-	return step.some((group) => group.dataset.heroIntroGroup === 'name');
 }
 
 function stopHandWaveLoop() {
@@ -105,27 +113,17 @@ function notifyHeroContentIntroComplete() {
 	document.dispatchEvent(new CustomEvent('hero-content-intro-complete'));
 }
 
-function setFinalState(hero: HTMLElement) {
-	heroIntroHasRun = true;
-	getIntroGroups(hero).forEach((group) => {
-		group.classList.add('is-visible');
-	});
-	getPhoto(hero)?.classList.add('is-photo-visible');
-	hero.classList.add('is-hero-intro-complete');
-	showAllFollowItems(hero);
-	startHandWaveLoop(hero);
-	notifyHeroContentIntroComplete();
-}
-
 function resetHeroIntro(hero: HTMLElement) {
 	stopHandWaveLoop();
 	hero.classList.add('is-hero-intro-resetting');
 	hero.classList.remove('is-hero-intro-complete');
+	hero.classList.remove('is-hero-lines-visible');
 	hideAllFollowItems(hero);
 	getIntroGroups(hero).forEach((group) => {
 		group.classList.remove('is-visible');
 	});
 	getPhoto(hero)?.classList.remove('is-photo-visible');
+	notifyHeroPhotoHidden();
 
 	const hand = hero.querySelector<HTMLElement>('[data-hero-hand]');
 	hand?.classList.remove('is-waving');
@@ -171,18 +169,30 @@ function isPillarItem(item: HTMLElement) {
 }
 
 async function runFollowSequence(hero: HTMLElement, isActive: () => boolean) {
-	const followItems = getFollowItems(hero);
+	const followItems = getFollowItems(hero).filter(isFollowItemRendered);
+	const revealPhotoBeforeTagline = isMobileHero();
+	let photoRevealed = !revealPhotoBeforeTagline;
 
 	for (let i = 0; i < followItems.length; i++) {
 		if (!isActive()) return;
-		followItems[i].classList.add('is-visible');
+
+		const item = followItems[i];
+		if (!photoRevealed && item.hasAttribute('data-hero-tagline-line')) {
+			revealHeroPhoto(hero);
+			photoRevealed = true;
+			await wait(HERO_STAGGER_MS);
+			if (!isActive()) return;
+		}
+
+		item.classList.add('is-visible');
 		if (i < followItems.length - 1) {
-			const betweenPillars = isPillarItem(followItems[i]) && isPillarItem(followItems[i + 1]);
+			const betweenPillars = isPillarItem(item) && isPillarItem(followItems[i + 1]);
 			await wait(betweenPillars ? HERO_PILLAR_STAGGER_MS : HERO_STAGGER_MS);
 		}
 	}
 
 	if (!isActive()) return;
+	if (!photoRevealed) revealHeroPhoto(hero);
 	hero.classList.add('is-hero-follow-complete');
 }
 
@@ -194,10 +204,9 @@ async function runIntroSequence(hero: HTMLElement) {
 	resetHeroIntro(hero);
 	await waitFrames(2);
 	releaseHeroIntroReset(hero);
+	hero.classList.add('is-hero-lines-visible');
 
 	const steps = getIntroSteps(hero);
-	const photo = getPhoto(hero);
-	const followPromise = runFollowSequence(hero, isActive);
 
 	for (let i = 0; i < steps.length; i++) {
 		if (!isActive()) return;
@@ -209,8 +218,8 @@ async function runIntroSequence(hero: HTMLElement) {
 
 		document.dispatchEvent(new CustomEvent('hero-intro-progress'));
 
-		if (stepIncludesName(step)) {
-			photo?.classList.add('is-photo-visible');
+		if (i === 0 && !isMobileHero()) {
+			revealHeroPhoto(hero);
 		}
 
 		if (i < steps.length - 1) {
@@ -222,7 +231,10 @@ async function runIntroSequence(hero: HTMLElement) {
 
 	hero.classList.add('is-hero-intro-complete');
 	startHandWaveLoop(hero);
-	await followPromise;
+
+	await wait(HERO_STAGGER_MS);
+	if (!isActive()) return;
+	await runFollowSequence(hero, isActive);
 	if (!isActive()) return;
 	notifyHeroContentIntroComplete();
 }
@@ -230,13 +242,6 @@ async function runIntroSequence(hero: HTMLElement) {
 function startHeroIntro() {
 	const hero = document.getElementById('hero-section');
 	if (!hero) return;
-
-	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	if (reducedMotion) {
-		heroIntroRunId++;
-		setFinalState(hero);
-		return;
-	}
 
 	void runIntroSequence(hero);
 }

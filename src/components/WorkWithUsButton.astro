@@ -23,8 +23,8 @@ const {
 
 const isSolid = variant === 'solid';
 const isDark = variant === 'dark';
-const textColor = isSolid ? 'text-white' : isDark ? 'text-black' : 'text-setin-fg';
-const underlineColor = isDark ? 'bg-black' : 'bg-white';
+const textColor = isSolid ? 'text-white' : isDark ? 'text-[#151515]' : 'text-setin-fg';
+const underlineColor = isDark ? 'bg-[#151515]' : 'bg-white';
 const textSize = size === 'large' ? 'text-[2rem]' : isSolid ? '' : 'text-[1.05rem]';
 const lineClass = isSolid
 	? `work-with-us-button__solid-text uppercase ${textColor}`
@@ -113,7 +113,7 @@ const opensContact =
 		border: 1px solid rgba(245, 245, 245, 0.18);
 		border-radius: 0;
 		padding: 0.72rem 0.95rem;
-		background-color: #18191b;
+		background-color: #151515;
 		font-size: 0.78rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;

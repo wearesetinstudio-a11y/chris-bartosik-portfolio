@@ -31,10 +31,9 @@ export function initHeroSparks() {
 	cleanupHeroSparks?.();
 	cleanupHeroSparks = null;
 
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	const isTouch = window.matchMedia('(pointer: coarse)').matches;
 	const ctx = canvas.getContext('2d', { alpha: true });
-	if (!ctx || reduceMotion) return;
+	if (!ctx) return;
 
 	canvas.dataset.sparksInit = 'true';
 

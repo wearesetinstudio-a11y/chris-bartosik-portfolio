@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   integrations: [react()],
   redirects: {
+    '/skills': '/',
     '/projects/see-more-rebranding': '/projects/see-more',
     '/projects/detalles': '/projects',
     '/projects/mi-pronto': '/projects',
