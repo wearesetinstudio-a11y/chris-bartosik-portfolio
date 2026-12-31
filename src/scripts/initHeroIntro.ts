@@ -29,7 +29,15 @@ function getIntroGroups(hero: HTMLElement) {
 }
 
 function getFollowItems(hero: HTMLElement) {
-	return [...hero.querySelectorAll<HTMLElement>('[data-hero-follow-item]')];
+	const items = [...hero.querySelectorAll<HTMLElement>('[data-hero-follow-item]')];
+	if (!isMobileHero()) return items;
+
+	const signs = items.filter(
+		(item) => item.classList.contains('hero-scroll') || item.classList.contains('hero-grab'),
+	);
+	const taglines = items.filter((item) => item.hasAttribute('data-hero-tagline-line'));
+	const rest = items.filter((item) => !signs.includes(item) && !taglines.includes(item));
+	return [...rest, ...signs, ...taglines];
 }
 
 function isMobileHero() {
@@ -177,7 +185,10 @@ async function runFollowSequence(hero: HTMLElement, isActive: () => boolean) {
 		if (!isActive()) return;
 
 		const item = followItems[i];
-		if (!photoRevealed && item.hasAttribute('data-hero-tagline-line')) {
+		if (
+			!photoRevealed &&
+			(item.classList.contains('hero-scroll') || item.hasAttribute('data-hero-tagline-line'))
+		) {
 			revealHeroPhoto(hero);
 			photoRevealed = true;
 			await wait(HERO_STAGGER_MS);

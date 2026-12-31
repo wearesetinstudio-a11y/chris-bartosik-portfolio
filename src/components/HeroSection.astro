@@ -439,6 +439,21 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 		transition: none !important;
 	}
 
+	.hero-mobile-talk__inner[data-hero-follow-item],
+	.hero-mobile-talk__inner[data-hero-follow-item].is-visible,
+	.hero-section.is-hero-follow-complete .hero-mobile-talk__inner[data-hero-follow-item] {
+		transform: none;
+		transition:
+			opacity var(--hero-text-duration) var(--hero-text-ease),
+			visibility 0s;
+	}
+
+	.hero-mobile-talk__inner[data-hero-follow-item] {
+		transition:
+			opacity var(--hero-text-duration) var(--hero-text-ease),
+			visibility 0s linear var(--hero-text-duration);
+	}
+
 	[data-hero-intro-group] {
 		opacity: 0;
 		transform: translate3d(0, 110%, 0);
@@ -517,6 +532,11 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			overflow: visible;
 		}
 
+		.hero-stage,
+		.hero-grid {
+			display: contents;
+		}
+
 		.hero-grid {
 			grid-template-columns: 1fr;
 			row-gap: 1.5rem;
@@ -577,10 +597,10 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 
 		.hero-tagline {
 			position: static;
-			order: 3;
+			order: 4;
 			align-items: center;
 			height: auto;
-			margin: 0.75rem auto 0;
+			margin: calc(1.5rem + 20px) auto 0;
 			max-width: 16rem;
 			text-align: center;
 		}
@@ -807,17 +827,18 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			width: 100%;
 			height: auto;
 			aspect-ratio: 382.5 / 450;
-			margin: 0.75rem 0 0;
+			margin: 2.25rem 0 0;
 		}
 
 		.hero-signs {
 			position: static;
+			order: 3;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			gap: 1rem;
 			width: 100%;
-			margin-top: 2.25rem;
+			margin-top: calc(1.5rem - 10px);
 			pointer-events: auto;
 		}
 
