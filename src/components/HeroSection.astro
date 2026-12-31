@@ -375,16 +375,6 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 		-webkit-touch-callout: none;
 	}
 
-	.hero-portrait__pixel {
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-		display: block;
-		width: 100%;
-		height: 100%;
-		pointer-events: none;
-	}
-
 	.hero-signs {
 		position: absolute;
 		inset: 0;
@@ -590,7 +580,7 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			order: 3;
 			align-items: center;
 			height: auto;
-			margin: 0 auto;
+			margin: 0.75rem auto 0;
 			max-width: 16rem;
 			text-align: center;
 		}
@@ -599,8 +589,8 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			display: flex;
 			flex-direction: column;
 			align-items: center;
-			gap: 1rem;
-			margin-top: 1.35rem;
+			gap: 1.5rem;
+			margin-top: 2rem;
 		}
 
 		.hero-mobile-nav {
@@ -817,7 +807,7 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			width: 100%;
 			height: auto;
 			aspect-ratio: 382.5 / 450;
-			margin: 0;
+			margin: 0.75rem 0 0;
 		}
 
 		.hero-signs {
@@ -827,7 +817,7 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			justify-content: space-between;
 			gap: 1rem;
 			width: 100%;
-			margin-top: 1.5rem;
+			margin-top: 2.25rem;
 			pointer-events: auto;
 		}
 
@@ -860,7 +850,6 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 	import { initHeroRoleCycle } from '../scripts/initHeroRoleCycle.ts';
 	import { initHeroScrollScramble } from '../scripts/initHeroScrollScramble.ts';
 	import { initHeroStickers } from '../scripts/initHeroStickers.ts';
-	import { initHeroPortraitPixel } from '../scripts/initHeroPortraitPixel.ts';
 
 	function bootHeroIntro() {
 		initHeroHeadlineFit();
@@ -868,7 +857,6 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 		initHeroIntro();
 		initHeroRoleCycle();
 		initHeroScrollScramble();
-		initHeroPortraitPixel();
 	}
 
 	if (document.readyState === 'loading') {
