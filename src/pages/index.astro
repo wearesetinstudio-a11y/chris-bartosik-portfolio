@@ -6,7 +6,6 @@ import HeroSection from '../components/HeroSection.astro';
 import PixelSeam from '../components/PixelSeam.astro';
 import ToolsSection from '../components/ToolsSection.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
-import ClientsSection from '../components/ClientsSection.astro';
 import AboutSection from '../components/AboutSection.astro';
 import TestimonialsSection from '../components/TestimonialsSection.astro';
 import ContactSection from '../components/ContactSection.astro';
@@ -37,8 +36,7 @@ const { projectCount } = await getSiteCounts();
 		</script>
 
 		<ToolsSection />
-
-		<ClientsSection />
+		<PixelSeam flip light="#F5F5F5" />
 
 		<ProjectsSection projects={projects} />
 

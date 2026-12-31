@@ -31,9 +31,9 @@ function isNavActive(href: string) {
 }
 
 const nav = [
-	{ href: '/about', label: t('nav.about', 'en'), i18nKey: 'nav.about' },
-	{ href: '/projects', label: t('nav.portfolio', 'en'), i18nKey: 'nav.portfolio' },
-	{ href: '/cases', label: t('nav.articles', 'en'), i18nKey: 'nav.articles' },
+	{ href: '/about', label: t('nav.about', 'en'), i18nKey: 'nav.about', cursorLabel: 'Discover me' },
+	{ href: '/projects', label: t('nav.portfolio', 'en'), i18nKey: 'nav.portfolio', cursorLabel: 'Projects' },
+	{ href: '/cases', label: t('nav.articles', 'en'), i18nKey: 'nav.articles', cursorLabel: 'Problems I solved' },
 ];
 
 const logoLetters = ['c', 'h', 'r', 'i', 's'] as const;
@@ -53,6 +53,7 @@ const playNavIntro = currentPath === '/';
 	class:list={['site-header__logo-link', playNavIntro && 'site-header--nav-intro', headerClass]}
 	aria-label={t('nav.homeAria', 'en')}
 	data-i18n-aria="nav.homeAria"
+	data-cursor-label="Go to main"
 	data-nav-reveal
 >
 	<span class="site-header__reveal">
@@ -108,6 +109,7 @@ const playNavIntro = currentPath === '/';
 								active && !selected && 'site-header__link--active',
 							]}
 							aria-current={selected ? 'page' : active ? 'true' : undefined}
+							data-cursor-label={item.cursorLabel}
 							data-nav-reveal
 						>
 							<span class="site-header__reveal">
@@ -141,6 +143,7 @@ const playNavIntro = currentPath === '/';
 						href="#contact"
 						class="site-header__talk"
 						data-open-contact
+						data-cursor-label="Here we are!"
 					>
 						<span class="site-header__talk-photo-wrap">
 							<img
@@ -172,10 +175,10 @@ const playNavIntro = currentPath === '/';
 		</nav>
 
 		<p class="site-header__meta">
-			<span class="site-header__reveal" data-nav-reveal>
+			<span class="site-header__reveal" data-nav-reveal data-cursor-label="My paradise">
 				<span class="site-header__reveal-inner" data-i18n="nav.location">{t('nav.location', 'en')}</span>
 			</span>
-			<span class="site-header__reveal" data-nav-reveal>
+			<span class="site-header__reveal" data-nav-reveal data-cursor-label="(GMT-5)">
 				<span class="site-header__reveal-inner site-header__meta-time">
 					<span class="site-header__meta-sep" aria-hidden="true">/</span>
 					<time data-nav-time>{panamaTime}</time>
@@ -226,6 +229,7 @@ const playNavIntro = currentPath === '/';
 							active && !selected && 'site-header__link--active',
 						]}
 						aria-current={selected ? 'page' : active ? 'true' : undefined}
+						data-cursor-label={item.cursorLabel}
 					>
 						<span class="site-header__bracket site-header__bracket--open" aria-hidden="true">[</span>
 						<span class="site-header__link-label">
@@ -252,6 +256,7 @@ const playNavIntro = currentPath === '/';
 			href="#contact"
 			class="site-header__talk"
 			data-open-contact
+			data-cursor-label="Here we are!"
 		>
 			<span class="site-header__talk-photo-wrap">
 				<img
@@ -421,12 +426,21 @@ const playNavIntro = currentPath === '/';
 		display: block;
 		width: 20px;
 		height: 20px;
+		will-change: transform;
 	}
 
 	.site-header__reveal {
 		display: inline-flex;
 		overflow: hidden;
 		vertical-align: middle;
+	}
+
+	.site-header__logo-link .site-header__reveal {
+		overflow: visible;
+	}
+
+	.site-header__logo-link.site-header--nav-intro:not(.is-visible) .site-header__reveal {
+		overflow: hidden;
 	}
 
 	.site-header__reveal-inner {
@@ -1319,6 +1333,7 @@ const playNavIntro = currentPath === '/';
 		setMobileNavOpen,
 	} from '../scripts/mobileNavPanel.ts';
 	import { formatPanamaClock } from '../scripts/initHeroTime.ts';
+	import { initLogoShake } from '../scripts/initLogoShake.ts';
 	import { initPressFeedback } from '../scripts/initPressFeedback.ts';
 	import { onScrollFrame } from '../scripts/scrollFrame.ts';
 	import { t } from '../utils/i18n.ts';
@@ -1541,6 +1556,7 @@ const playNavIntro = currentPath === '/';
 		initNavTime();
 		initNavDock();
 		initPressFeedback();
+		initLogoShake();
 	}
 
 	initHeader();

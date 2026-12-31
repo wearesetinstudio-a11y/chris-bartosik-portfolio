@@ -67,7 +67,7 @@ export const dictionary = {
 			taglineLine1: 'I turn complex problems',
 			taglineLine2: 'into converting solutions.',
 			scroll: 'Scroll down',
-			grabSticker: 'Into the pixels',
+			grabSticker: 'Grab sticker',
 			roleTitle: '[ Digital product designer ]',
 			roleTitleStart: '[ Digital product designer ',
 			roleTitleEnd: ']',
@@ -124,8 +124,8 @@ export const dictionary = {
 				'Crafting digital products and brands worldwide, helping businesses of every scale, from ambitious startups to established enterprises.',
 		},
 		tools: {
-			heading: 'Tech stack',
-			line1: 'Tech stack',
+			heading: 'Worked with',
+			line1: 'Worked with',
 			line2: '',
 		},
 		testimonials: {

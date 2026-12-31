@@ -1,3 +1,5 @@
+import { playScramble } from './scrambleText.ts';
+
 export function initSiteCursor() {
 	const cursor = document.getElementById('site-cursor');
 	if (!cursor) return;
@@ -68,6 +70,7 @@ export function initSiteCursor() {
 	let labelY = -100;
 	let labelVisible = false;
 	let currentLabel = '';
+	let cancelLabelScramble: (() => void) | null = null;
 
 	const LABEL_OFFSET_X = 24;
 	const LABEL_OFFSET_Y = 8;
@@ -165,7 +168,14 @@ export function initSiteCursor() {
 
 		if (nextLabel && nextLabel !== currentLabel) {
 			currentLabel = nextLabel;
-			labelText.textContent = nextLabel;
+			cancelLabelScramble?.();
+			cancelLabelScramble = playScramble(labelText, nextLabel, schedule, 490);
+		}
+
+		if (!shouldShow && currentLabel) {
+			currentLabel = '';
+			cancelLabelScramble?.();
+			cancelLabelScramble = null;
 		}
 
 		const target = getLabelTarget();
@@ -269,6 +279,7 @@ export function initSiteCursor() {
 
 	window.addEventListener('scroll', schedule, { passive: true });
 	window.addEventListener('resize', schedule, { passive: true });
+	window.addEventListener('site-cursor-refresh', schedule);
 
 	document.documentElement.addEventListener('mouseleave', () => {
 		visible = false;

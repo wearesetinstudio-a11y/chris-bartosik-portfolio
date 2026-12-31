@@ -2,7 +2,9 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ContactModal from '../components/ContactModal.astro';
+import IntroCoverMark from '../components/IntroCoverMark.astro';
 import { t } from '../utils/i18n.ts';
+import { withPublicAssetVersion } from '../utils/withPublicAssetVersion';
 
 interface Props {
 	title?: string;
@@ -36,7 +38,7 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
-		<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={withPublicAssetVersion('/favicons/favicon.svg')} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -179,6 +181,7 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 				<div class="page-transition-bar" aria-hidden="true"></div>
 			</div>
 			<div class="page-transition-progress" aria-hidden="true">
+				<IntroCoverMark />
 				<span class="page-transition-progress__value" data-overlay-progress>0%</span>
 			</div>
 		</div>
@@ -414,9 +417,6 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 		position: absolute;
 		inset: 0;
 		z-index: 2;
-		display: flex;
-		align-items: center;
-		justify-content: center;
 		pointer-events: none;
 		opacity: 0;
 		visibility: hidden;
@@ -434,7 +434,31 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 		transition: opacity 220ms ease, visibility 0s linear 220ms;
 	}
 
+	.page-transition-logo {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.page-transition-logo__tile {
+		display: block;
+		width: 40px;
+		height: 40px;
+		will-change: transform;
+	}
+
+	.page-transition-logo__tile svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
 	.page-transition-progress__value {
+		position: absolute;
+		right: var(--page-gutter);
+		bottom: var(--page-gutter);
 		color: #ffffff;
 		font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
 		font-size: 120px;
@@ -443,11 +467,17 @@ const pageTitle = title === brandName ? title : `${title} — ${brandName}`;
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
 		font-feature-settings: "tnum" 1;
+		text-align: right;
 		user-select: none;
 		-webkit-user-select: none;
 	}
 
 	@media (max-width: 767px) {
+		.page-transition-logo__tile {
+			width: 28px;
+			height: 28px;
+		}
+
 		.page-transition-progress__value {
 			font-size: 3rem;
 			font-weight: 600;

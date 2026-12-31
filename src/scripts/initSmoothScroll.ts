@@ -11,8 +11,8 @@ function smoothWindow() {
 	return window as SmoothScrollWindow;
 }
 
-function prefersFinePointer() {
-	return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+function prefersReducedMotion() {
+	return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 function isScrollLocked() {
@@ -60,31 +60,42 @@ function syncToNativeScroll(lenis: Lenis) {
 	lenis.scrollTo(y, { immediate: true, force: true });
 }
 
-export function initSmoothScroll() {
-	const navWindow = smoothWindow();
-	if (navWindow.__cbSmoothScrollBound) return;
-	navWindow.__cbSmoothScrollBound = true;
+function destroyLenis() {
+	const lenis = getLenis();
+	if (!lenis) return;
+	lenis.destroy();
+	delete smoothWindow().__cbLenis;
+}
 
-	// Touch scrolling already has momentum. A second smoothing pass fights it.
-	if (!prefersFinePointer()) return;
-
+function createLenis() {
 	const lenis = new Lenis({
 		autoRaf: true,
-		lerp: 0.1,
+		lerp: 0.05,
 		smoothWheel: true,
 		syncTouch: false,
 		allowNestedScroll: true,
 		stopInertiaOnNavigate: true,
 		anchors: false,
-		respectReducedMotion: false,
+		respectReducedMotion: true,
 	});
 
-	navWindow.__cbLenis = lenis;
+	smoothWindow().__cbLenis = lenis;
+	return lenis;
+}
 
+export function initSmoothScroll() {
+	const navWindow = smoothWindow();
+	if (navWindow.__cbSmoothScrollBound) return;
+	navWindow.__cbSmoothScrollBound = true;
+
+	const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 	let observedBody: HTMLElement | null = null;
 	const observer = new MutationObserver(syncLock);
 
 	function syncLock() {
+		const lenis = getLenis();
+		if (!lenis) return;
+
 		if (isScrollLocked()) {
 			if (!lenis.isStopped) lenis.stop();
 			return;
@@ -108,15 +119,31 @@ export function initSmoothScroll() {
 		observedBody = document.body;
 	}
 
+	function syncMotionPreference() {
+		if (prefersReducedMotion()) {
+			destroyLenis();
+			return;
+		}
+
+		const lenis = getLenis() ?? createLenis();
+		observeLockTargets();
+		syncToNativeScroll(lenis);
+		syncLock();
+	}
+
 	observeLockTargets();
-	syncLock();
+	syncMotionPreference();
+
+	motionQuery.addEventListener('change', syncMotionPreference);
 
 	window.addEventListener('intro-complete', () => {
-		lenis.resize();
+		getLenis()?.resize();
 	});
 
 	document.addEventListener('astro:page-load', () => {
 		observeLockTargets();
+		const lenis = getLenis();
+		if (!lenis) return;
 		syncToNativeScroll(lenis);
 		syncLock();
 	});

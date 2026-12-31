@@ -26,7 +26,7 @@ type SeamState = {
 	step: number;
 };
 
-let cleanupPixelSeam: (() => void) | null = null;
+let cleanupPixelSeams: Array<() => void> = [];
 
 function hash3(x: number, y: number, seed: number) {
 	let n = Math.imul(x, 0x466f45d) ^ Math.imul(y, 0x127409f) ^ Math.imul(seed, 0x4f9ffb7);
@@ -77,24 +77,17 @@ function coverStep(progress: number, rows: number) {
 	return Math.round((0.5 - progress) * 0.26 * rows * 2);
 }
 
-export function initPixelSeam() {
-	const root = document.querySelector<HTMLElement>('[data-pixel-seam]');
-	const canvas = root?.querySelector<HTMLCanvasElement>('[data-pixel-seam-canvas]') ?? null;
+function cleanupAllPixelSeams() {
+	for (const cleanup of cleanupPixelSeams) cleanup();
+	cleanupPixelSeams = [];
+}
 
-	if (!root || !canvas) {
-		cleanupPixelSeam?.();
-		cleanupPixelSeam = null;
-		return;
-	}
-
-	if (canvas.dataset.pixelSeamInit === 'true' && canvas.isConnected) return;
-
-	cleanupPixelSeam?.();
-	cleanupPixelSeam = null;
-
+function initPixelSeamInstance(root: HTMLElement, canvas: HTMLCanvasElement) {
 	const ctx = canvas.getContext('2d', { alpha: true, desynchronized: false });
-	if (!ctx) return;
+	if (!ctx) return null;
 
+	const light = root.dataset.pixelSeamLight || LIGHT;
+	const invert = root.dataset.pixelSeamInvert === 'true';
 	canvas.dataset.pixelSeamInit = 'true';
 
 	let state: SeamState | null = null;
@@ -137,7 +130,8 @@ export function initPixelSeam() {
 		const dist = Math.abs(row + 0.5 - edge);
 		const inFlip = dist < (seam.flipWithin[i] ?? -1);
 		const above = row + 0.5 < edge;
-		const dark = inFlip ? above : !above;
+		const darkFromTop = inFlip ? above : !above;
+		const dark = invert ? !darkFromTop : darkFromTop;
 		const solidDust = !inFlip && dist < (seam.dustWithin[i] ?? -1) && dist < (seam.levelWithin[1] ?? -1);
 
 		if (!dark) {
@@ -156,19 +150,19 @@ export function initPixelSeam() {
 		const y = row * CELL;
 		const darkSide = kind === 1 || kind === 3;
 		ctx.globalAlpha = 1;
-		ctx.fillStyle = darkSide ? DARK : LIGHT;
+		ctx.fillStyle = darkSide ? DARK : light;
 		ctx.fillRect(x, y, CELL, CELL);
 
 		if (kind < 2) return;
 
-		ctx.fillStyle = darkSide ? LIGHT : DARK;
+		ctx.fillStyle = darkSide ? light : DARK;
 		ctx.fillRect(x, y, CELL, CELL);
 	}
 
 	function paintAll(seam: SeamState) {
 		ctx.setTransform(seam.dpr, 0, 0, seam.dpr, 0, 0);
 		ctx.imageSmoothingEnabled = false;
-		ctx.fillStyle = LIGHT;
+		ctx.fillStyle = invert ? DARK : light;
 		ctx.fillRect(0, 0, seam.width, seam.height);
 
 		for (let col = 0; col < seam.cols; col += 1) {
@@ -295,7 +289,7 @@ export function initPixelSeam() {
 	);
 	observer.observe(root);
 
-	cleanupPixelSeam = () => {
+	return () => {
 		stopFlicker();
 		unsubscribeScroll();
 		observer.disconnect();
@@ -308,4 +302,27 @@ export function initPixelSeam() {
 		delete canvas.dataset.pixelSeamInit;
 		state = null;
 	};
+}
+
+export function initPixelSeam() {
+	const roots = [...document.querySelectorAll<HTMLElement>('[data-pixel-seam]')];
+	const canvases = roots
+		.map((root) => root.querySelector<HTMLCanvasElement>('[data-pixel-seam-canvas]'))
+		.filter((canvas): canvas is HTMLCanvasElement => canvas !== null);
+
+	if (!roots.length || canvases.length !== roots.length) {
+		cleanupAllPixelSeams();
+		return;
+	}
+
+	if (canvases.every((canvas) => canvas.dataset.pixelSeamInit === 'true' && canvas.isConnected)) {
+		return;
+	}
+
+	cleanupAllPixelSeams();
+
+	for (let i = 0; i < roots.length; i += 1) {
+		const cleanup = initPixelSeamInstance(roots[i], canvases[i]);
+		if (cleanup) cleanupPixelSeams.push(cleanup);
+	}
 }

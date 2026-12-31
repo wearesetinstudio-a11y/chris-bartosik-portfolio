@@ -23,7 +23,7 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			<div class="hero-grid">
 				<div class="hero-copy" data-hero-headline-slot>
 					<h1 id="hero-headline" class="hero-headline uppercase text-[#151515]">
-						<span class="hero-line hero-line--name">
+						<span class="hero-line hero-line--name" data-cursor-label="In Polish Krzysztof">
 							<span class="hero-intro-line" data-hero-intro-group="greeting">
 								<span data-i18n="hero.greeting">{t('hero.greeting', 'en')}</span>
 							</span>
@@ -92,7 +92,7 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 					/>
 				</div>
 
-				<p class="hero-tagline">
+				<p class="hero-tagline" data-cursor-label="business-first">
 					<span class="hero-tagline__clip">
 						<span class="hero-tagline__line" data-hero-follow-item data-hero-tagline-line>
 							<span data-i18n="hero.taglineLine1">{t('hero.taglineLine1', 'en')}</span>
@@ -107,14 +107,16 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			</div>
 		</div>
 
-		<p class="hero-scroll" data-hero-follow-item>
-			<span aria-hidden="true">///</span>
-			<span data-i18n="hero.scroll">{t('hero.scroll', 'en')}</span>
-		</p>
-		<p class="hero-grab" data-hero-follow-item>
-			<span data-i18n="hero.grabSticker">{t('hero.grabSticker', 'en')}</span>
-			<span aria-hidden="true">///</span>
-		</p>
+		<div class="hero-signs">
+			<p class="hero-scroll" data-hero-follow-item>
+				<span aria-hidden="true">///</span>
+				<span data-hero-scroll-text>{t('hero.scroll', 'en')}</span>
+			</p>
+			<p class="hero-grab" data-hero-follow-item>
+				<span data-hero-grab-text>{t('hero.grabSticker', 'en')}</span>
+				<span aria-hidden="true">///</span>
+			</p>
+		</div>
 	</div>
 
 	{STICKERS_ENABLED ? <HeroStickers /> : null}
@@ -371,6 +373,23 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 		-webkit-user-select: none;
 		-webkit-user-drag: none;
 		-webkit-touch-callout: none;
+	}
+
+	.hero-portrait__pixel {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: block;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+
+	.hero-signs {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		pointer-events: none;
 	}
 
 	.hero-scroll,
@@ -801,9 +820,22 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			margin: 0;
 		}
 
+		.hero-signs {
+			position: static;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+			width: 100%;
+			margin-top: 1.5rem;
+			pointer-events: auto;
+		}
+
 		.hero-scroll,
 		.hero-grab {
-			display: none;
+			position: static;
+			height: auto;
+			font-size: 0.72rem;
 		}
 	}
 
@@ -826,13 +858,17 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 	import { initHeroIntro } from '../scripts/initHeroIntro.ts';
 	import { initHeroHeadlineFit } from '../scripts/initHeroHeadlineFit.ts';
 	import { initHeroRoleCycle } from '../scripts/initHeroRoleCycle.ts';
+	import { initHeroScrollScramble } from '../scripts/initHeroScrollScramble.ts';
 	import { initHeroStickers } from '../scripts/initHeroStickers.ts';
+	import { initHeroPortraitPixel } from '../scripts/initHeroPortraitPixel.ts';
 
 	function bootHeroIntro() {
 		initHeroHeadlineFit();
 		initHeroStickers();
 		initHeroIntro();
 		initHeroRoleCycle();
+		initHeroScrollScramble();
+		initHeroPortraitPixel();
 	}
 
 	if (document.readyState === 'loading') {

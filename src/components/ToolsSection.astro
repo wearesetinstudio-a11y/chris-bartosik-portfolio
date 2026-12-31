@@ -1,40 +1,47 @@
 ---
 import { t } from '../utils/i18n.ts';
 
-const tools = [
-	{ name: 'Figma', src: '/logos-tools/figma.svg' },
-	{ name: 'Rive', src: '/logos-tools/rive.svg' },
-	{ name: 'Affinity', src: '/logos-tools/affinity.svg' },
-	{ name: 'Cursor', src: '/logos-tools/cursor.svg' },
-	{ name: 'Webflow', src: '/logos-tools/webflow.svg' },
-	{ name: 'Adobe', src: '/logos-tools/adobe.svg' },
-	{ name: 'Claude', src: '/logos-tools/claude.svg' },
-	{ name: 'Google Analytics', src: '/logos-tools/google-analythics.svg' },
+const clients = [
+	{ name: 'Snacks Lovers', src: '/logos/snacks-lovers.svg', height: 48 },
+	{ name: 'Detalles', src: '/logos/detalles.svg', height: 34 },
+	{ name: 'Rios Gun Attorney', src: '/logos/trg.svg', height: 48 },
+	{ name: 'Vega Alvarado Attorney', src: '/logos/andrea-vega.svg', height: 48 },
+	{ name: 'Fiesta House', src: '/logos/fiesta-house.svg', height: 44 },
+	{ name: 'See More Logistics', src: '/logos/see-more.svg', height: 42 },
+	{ name: 'NRV Control Systems', src: '/logos/nrv.svg', height: 38 },
+	{ name: 'Mexi Munchies', src: '/logos/meximunchies.svg', height: 48 },
+	{ name: 'Epic Realty', src: '/logos/epic-realty.svg', height: 34 },
+	{ name: 'Avendin', src: '/logos/avendin.svg', height: 27 },
+	{ name: 'Agencia Panamá Pacífico', src: '/logos/agencia-panama-pacifico.svg', height: 32 },
+	{ name: 'Military Recruitment Center', src: '/logos/wcr-krakow.svg', height: 48 },
+	{ name: 'Embassy of Poland in Panama', src: '/logos/embajada-de-polonia.svg', height: 44 },
+	{ name: 'PhotoAiD', src: '/logos/photoaid.svg', height: 34 },
+	{ name: 'Arte de Baile', src: '/logos/arte.svg', height: 42 },
 ];
 ---
 
 <section class="tools-section" aria-label={t('tools.heading', 'en')} data-i18n-aria="tools.heading">
-	<div class="tools-section__label">
-		<p class="tools-section__heading">
-			<span data-i18n="tools.line1">{t('tools.line1', 'en')}</span>
-			<span data-i18n="tools.line2">{t('tools.line2', 'en')}</span>
-		</p>
-		<span class="tools-section__rule" aria-hidden="true"></span>
-	</div>
+	<p class="tools-section__heading">
+		<span data-i18n="tools.line1">{t('tools.line1', 'en')}</span>
+		<span data-i18n="tools.line2">{t('tools.line2', 'en')}</span>
+	</p>
 
-	<div class="tools-section__marquee" aria-hidden="true">
+	<div class="tools-section__marquee">
 		<div class="tools-section__track">
 			{
 				[0, 1].map((copy) => (
-					<div class="tools-section__group">
-						{tools.map((tool) => (
-							<img
-								src={tool.src}
-								alt=""
-								class="tools-section__logo"
-								loading="lazy"
-								decoding="async"
-							/>
+					<div class="tools-section__group" aria-hidden={copy === 1 ? 'true' : undefined}>
+						{clients.map((client) => (
+							<div class="tools-section__cell" data-cursor-label={client.name}>
+								<img
+									src={client.src}
+									alt={copy === 0 ? client.name : ''}
+									class="tools-section__logo"
+									style={`--logo-height: ${client.height}px`}
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
 						))}
 					</div>
 				))
@@ -46,83 +53,90 @@ const tools = [
 <style is:global>
 	.tools-section {
 		position: relative;
-		display: flex;
-		align-items: center;
-		background-color: #151515;
-		padding: 60px 0 60px var(--page-gutter);
+		z-index: 1;
 		overflow: hidden;
-	}
-
-	.tools-section__label {
-		position: relative;
-		z-index: 2;
-		display: flex;
-		flex-shrink: 0;
-		align-items: center;
-		gap: 1.35rem;
-		padding-right: 1.5rem;
 		background-color: #151515;
+		padding: 120px 0 calc(120px + var(--pixel-seam-height));
 	}
 
 	.tools-section__heading {
 		display: flex;
 		flex-direction: column;
-		margin: 0;
+		margin: 0 0 1.25rem;
+		padding: 0 var(--page-gutter);
 		font-size: 0.78rem;
 		font-weight: 600;
 		line-height: 1.28;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: rgba(255, 255, 255, 0.55);
-		white-space: nowrap;
 	}
 
 	.tools-section__heading span:empty {
 		display: none;
 	}
 
-	.tools-section__rule {
-		display: block;
-		width: 1px;
-		height: 2.15rem;
-		background-color: rgba(255, 255, 255, 0.22);
-		flex-shrink: 0;
-	}
-
 	.tools-section__marquee {
-		flex: 1;
-		min-width: 0;
 		overflow: hidden;
-		mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 100%);
+		width: 100%;
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+		touch-action: pan-y;
 	}
 
 	.tools-section__track {
 		display: flex;
 		width: max-content;
-		animation: tools-marquee 42s linear infinite;
+		animation: tools-marquee 48s linear infinite;
 	}
 
 	.tools-section__group {
 		display: flex;
+		flex-shrink: 0;
+	}
+
+	.tools-section__cell {
+		display: flex;
+		flex-shrink: 0;
 		align-items: center;
-		gap: 3.5rem;
-		padding-right: 3.5rem;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 220px;
+		height: 128px;
+		padding: 1.25rem 1.5rem;
+		border-right: 1px solid rgba(255, 255, 255, 0.12);
+		user-select: none;
+		-webkit-user-select: none;
 	}
 
 	.tools-section__logo {
 		display: block;
-		height: 1.7rem;
 		width: auto;
-		opacity: 0.7;
+		height: auto;
+		max-width: 78%;
+		max-height: var(--logo-height, 34px);
+		object-fit: contain;
+		opacity: 0.42;
+		filter: brightness(0) invert(1);
 		user-select: none;
 		-webkit-user-select: none;
 		-webkit-user-drag: none;
-		transition: opacity 0.3s ease;
+		transition: opacity 0.28s ease;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.tools-section__logo:hover {
+		.tools-section__cell:hover .tools-section__logo {
 			opacity: 1;
+		}
+	}
+
+	.tools-section__cell.is-active .tools-section__logo {
+		opacity: 1;
+	}
+
+	@media (pointer: coarse), (max-width: 767px) {
+		.site-cursor-label.is-logo-tap {
+			display: flex !important;
 		}
 	}
 
@@ -135,48 +149,265 @@ const tools = [
 		}
 	}
 
-	@media (max-width: 767px) {
-		.tools-section {
-			flex-direction: column;
-			align-items: stretch;
-			gap: 1.15rem;
-			padding: 60px 0 40px;
-		}
-
-		.tools-section__label {
-			padding: 0 var(--page-gutter);
-			background-color: transparent;
-		}
-
-		.tools-section__rule {
-			display: none;
-		}
-
-		.tools-section__heading {
-			flex-direction: row;
-			justify-content: center;
-			gap: 0.4em;
-			width: 100%;
-			font-size: 0.68rem;
-			font-weight: 500;
-			letter-spacing: 0.1em;
-			white-space: nowrap;
-			text-align: center;
-		}
-
-		.tools-section__marquee {
-			width: 100%;
-			mask-image: none;
-		}
-
-		.tools-section__group {
-			gap: 2.4rem;
-			padding-right: 2.4rem;
-		}
-
-		.tools-section__logo {
-			height: 1.4rem;
+	@media (prefers-reduced-motion: reduce) {
+		.tools-section__track {
+			animation: none;
 		}
 	}
 
+	@media (max-width: 767px) {
+		.tools-section {
+			padding: 60px 0 calc(60px + var(--pixel-seam-height));
+		}
+
+		.tools-section__heading {
+			margin-bottom: 1rem;
+			font-size: 0.68rem;
+			font-weight: 500;
+			letter-spacing: 0.1em;
+		}
+
+		.tools-section__cell {
+			width: 148px;
+			height: 96px;
+			padding: 0.9rem 1rem;
+		}
+
+		.tools-section__logo {
+			max-height: calc(var(--logo-height, 34px) * 0.72);
+		}
+	}
 </style>
+
+<script>
+	import { playScramble } from '../scripts/scrambleText.ts';
+
+	let logoMarqueeAbort: AbortController | null = null;
+
+	function initLogoMarquee() {
+		const marquee = document.querySelector<HTMLElement>('.tools-section__marquee');
+		const track = marquee?.querySelector<HTMLElement>('.tools-section__track');
+		if (!marquee || !track || marquee.dataset.marqueeReady === 'true') return;
+
+		marquee.dataset.marqueeReady = 'true';
+		logoMarqueeAbort?.abort();
+		logoMarqueeAbort = new AbortController();
+		const { signal } = logoMarqueeAbort;
+
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let hovering = false;
+		let rate = 1;
+		let targetRate = 1;
+		let rateRaf = 0;
+		let labelRaf = 0;
+		let activeCell: HTMLElement | null = null;
+		let tapLabelName = '';
+		let cancelTapScramble: (() => void) | null = null;
+		let followRaf = 0;
+		let touchId: number | null = null;
+		let touchStartX = 0;
+		let touchStartY = 0;
+		let touchMoved = false;
+
+		function trackAnimation() {
+			return track.getAnimations().find((animation) => animation instanceof CSSAnimation) ?? track.getAnimations()[0];
+		}
+
+		function applyRate() {
+			rateRaf = 0;
+			const animation = trackAnimation();
+			if (!animation) {
+				rateRaf = window.requestAnimationFrame(applyRate);
+				return;
+			}
+			rate += (targetRate - rate) * 0.16;
+			if (Math.abs(targetRate - rate) < 0.01) rate = targetRate;
+			animation.playbackRate = rate;
+			if (rate !== targetRate) rateRaf = window.requestAnimationFrame(applyRate);
+		}
+
+		function setTargetRate(next: number) {
+			targetRate = next;
+			if (!rateRaf) rateRaf = window.requestAnimationFrame(applyRate);
+		}
+
+		function refreshLabel() {
+			if (!hovering) {
+				labelRaf = 0;
+				return;
+			}
+			window.dispatchEvent(new Event('site-cursor-refresh'));
+			labelRaf = window.requestAnimationFrame(refreshLabel);
+		}
+
+		function clamp(value: number, min: number, max: number) {
+			return Math.min(max, Math.max(min, value));
+		}
+
+		function placeTapLabel() {
+			const label = document.getElementById('site-cursor-label');
+			const text = label?.querySelector<HTMLElement>('.site-cursor-label__text');
+			if (!label || !text || !activeCell) return;
+
+			const name = activeCell.dataset.cursorLabel?.trim() ?? '';
+			if (!name) return;
+
+			if (name !== tapLabelName) {
+				tapLabelName = name;
+				cancelTapScramble?.();
+				cancelTapScramble = playScramble(
+					text,
+					name,
+					() => {
+						placeTapLabel();
+					},
+					490,
+				);
+			}
+			label.classList.add('is-visible', 'is-logo-tap');
+
+			const cellRect = activeCell.getBoundingClientRect();
+			const width = label.offsetWidth || 0;
+			const height = label.offsetHeight || 0;
+			const x = clamp(
+				cellRect.left + cellRect.width / 2 - width / 2,
+				12,
+				Math.max(12, window.innerWidth - width - 12),
+			);
+			const above = cellRect.top - height / 2 - 10;
+			const y = above >= 12 + height / 2 ? above : cellRect.bottom + height / 2 + 10;
+
+			label.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translateY(-50%)`;
+		}
+
+		function cellStillVisible(cell: HTMLElement) {
+			const box = marquee.getBoundingClientRect();
+			const rect = cell.getBoundingClientRect();
+			return rect.right > box.left + 4 && rect.left < box.right - 4 && rect.bottom > 0 && rect.top < window.innerHeight;
+		}
+
+		function followActiveCell() {
+			if (!activeCell) {
+				followRaf = 0;
+				return;
+			}
+			if (!cellStillVisible(activeCell)) {
+				clearActiveCell();
+				return;
+			}
+			placeTapLabel();
+			followRaf = window.requestAnimationFrame(followActiveCell);
+		}
+
+		function clearActiveCell() {
+			activeCell?.classList.remove('is-active');
+			activeCell = null;
+			if (followRaf) {
+				window.cancelAnimationFrame(followRaf);
+				followRaf = 0;
+			}
+			const label = document.getElementById('site-cursor-label');
+			label?.classList.remove('is-visible', 'is-logo-tap');
+			tapLabelName = '';
+			cancelTapScramble?.();
+			cancelTapScramble = null;
+			if (!hovering && !reduceMotion) setTargetRate(1);
+		}
+
+		function activateCell(cell: HTMLElement) {
+			if (activeCell === cell) {
+				clearActiveCell();
+				return;
+			}
+			activeCell?.classList.remove('is-active');
+			activeCell = cell;
+			cell.classList.add('is-active');
+			if (!reduceMotion) setTargetRate(0.28);
+			placeTapLabel();
+			if (!followRaf) followRaf = window.requestAnimationFrame(followActiveCell);
+		}
+
+		marquee.addEventListener(
+			'pointerenter',
+			(event) => {
+				if (event.pointerType !== 'mouse') return;
+				hovering = true;
+				if (!reduceMotion) setTargetRate(0.28);
+				if (!labelRaf) labelRaf = window.requestAnimationFrame(refreshLabel);
+			},
+			{ signal },
+		);
+
+		marquee.addEventListener(
+			'pointerleave',
+			(event) => {
+				if (event.pointerType !== 'mouse') return;
+				hovering = false;
+				if (!activeCell && !reduceMotion) setTargetRate(1);
+			},
+			{ signal },
+		);
+
+		marquee.addEventListener(
+			'pointerdown',
+			(event) => {
+				if (event.pointerType === 'mouse') return;
+				touchId = event.pointerId;
+				touchStartX = event.clientX;
+				touchStartY = event.clientY;
+				touchMoved = false;
+			},
+			{ signal },
+		);
+
+		marquee.addEventListener(
+			'pointermove',
+			(event) => {
+				if (event.pointerId !== touchId) return;
+				if (Math.hypot(event.clientX - touchStartX, event.clientY - touchStartY) > 10) touchMoved = true;
+			},
+			{ signal },
+		);
+
+		marquee.addEventListener(
+			'pointerup',
+			(event) => {
+				if (event.pointerId !== touchId) return;
+				touchId = null;
+				if (touchMoved) return;
+				const hit = document.elementFromPoint(event.clientX, event.clientY);
+				const cell = hit instanceof Element ? hit.closest<HTMLElement>('.tools-section__cell') : null;
+				if (!cell || !marquee.contains(cell)) return;
+				activateCell(cell);
+			},
+			{ signal },
+		);
+
+		marquee.addEventListener(
+			'pointercancel',
+			(event) => {
+				if (event.pointerId !== touchId) return;
+				touchId = null;
+			},
+			{ signal },
+		);
+
+		document.addEventListener(
+			'pointerdown',
+			(event) => {
+				if (event.pointerType === 'mouse' || !activeCell) return;
+				if (event.target instanceof Node && marquee.contains(event.target)) return;
+				clearActiveCell();
+			},
+			{ signal },
+		);
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initLogoMarquee, { once: true });
+	} else {
+		initLogoMarquee();
+	}
+
+	document.addEventListener('astro:page-load', initLogoMarquee);
+</script>

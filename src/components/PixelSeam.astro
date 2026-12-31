@@ -1,8 +1,19 @@
 ---
+interface Props {
+	flip?: boolean;
+	light?: string;
+}
+
+const { flip = false, light = '#F6F4F4' } = Astro.props;
 ---
 
-<div class="pixel-seam" aria-hidden="true">
-	<div class="pixel-seam__band" data-pixel-seam>
+<div class:list={['pixel-seam', flip && 'pixel-seam--flip']} aria-hidden="true">
+	<div
+		class="pixel-seam__band"
+		data-pixel-seam
+		data-pixel-seam-light={light}
+		data-pixel-seam-invert={flip ? 'true' : undefined}
+	>
 		<canvas class="pixel-seam__canvas" data-pixel-seam-canvas></canvas>
 	</div>
 </div>
@@ -24,6 +35,10 @@
 		overflow: hidden;
 		pointer-events: none;
 		background-color: #F6F4F4;
+	}
+
+	.pixel-seam--flip .pixel-seam__band {
+		background-color: #151515;
 	}
 
 	.pixel-seam__canvas {
