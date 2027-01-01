@@ -176,12 +176,17 @@ const playNavIntro = currentPath === '/';
 
 		<p class="site-header__meta">
 			<span class="site-header__reveal" data-nav-reveal data-cursor-label="My paradise">
-				<span class="site-header__reveal-inner" data-i18n="nav.location">{t('nav.location', 'en')}</span>
-			</span>
-			<span class="site-header__reveal" data-nav-reveal data-cursor-label="(GMT-5)">
-				<span class="site-header__reveal-inner site-header__meta-time">
-					<span class="site-header__meta-sep" aria-hidden="true">/</span>
+				<span class="site-header__reveal-inner">
 					<time data-nav-time>{panamaTime}</time>
+				</span>
+			</span>
+			<span class="site-header__reveal" data-nav-reveal data-cursor-label="My paradise">
+				<span class="site-header__reveal-inner site-header__meta-place">
+					<span class="site-header__meta-sep" aria-hidden="true">/</span>
+					<span class="site-header__meta-location">
+						<span class="site-header__meta-location-sizer" aria-hidden="true">{t('nav.location', 'en')}</span>
+						<span data-nav-location>{t('nav.location', 'en')}</span>
+					</span>
 				</span>
 			</span>
 		</p>
@@ -482,7 +487,7 @@ const playNavIntro = currentPath === '/';
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.45em;
+		gap: max(0px, calc(0.45em - 3px));
 		box-sizing: border-box;
 		min-height: 44px;
 		padding: 6px 16px;
@@ -604,7 +609,7 @@ const playNavIntro = currentPath === '/';
 		white-space: nowrap;
 	}
 
-	.site-header__meta-time {
+	.site-header__meta-place {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.55rem;
@@ -620,6 +625,22 @@ const playNavIntro = currentPath === '/';
 		font-variant-numeric: tabular-nums;
 		font-feature-settings: "tnum" 1;
 		letter-spacing: 0.06em;
+		text-align: right;
+	}
+
+	.site-header__meta-location {
+		position: relative;
+		display: inline-block;
+		text-align: right;
+	}
+
+	.site-header__meta-location-sizer {
+		visibility: hidden;
+	}
+
+	.site-header__meta-location [data-nav-location] {
+		position: absolute;
+		inset: 0;
 		text-align: right;
 	}
 
@@ -807,6 +828,11 @@ const playNavIntro = currentPath === '/';
 			gap: 0.4rem;
 		}
 
+		.site-header__nav .site-header__link {
+			padding-left: 6px;
+			padding-right: 6px;
+		}
+
 		.site-header__meta {
 			display: flex;
 			flex-direction: row;
@@ -816,10 +842,6 @@ const playNavIntro = currentPath === '/';
 
 		.site-header__meta-sep {
 			display: inline;
-		}
-
-		.site-header__meta [data-nav-time] {
-			text-align: left;
 		}
 	}
 
@@ -832,6 +854,11 @@ const playNavIntro = currentPath === '/';
 			min-height: 46px;
 			padding: 7px 18px;
 			font-size: 0.84rem;
+		}
+
+		.site-header__nav .site-header__link {
+			padding-left: 8px;
+			padding-right: 8px;
 		}
 
 		.site-header__talk {
@@ -1138,7 +1165,7 @@ const playNavIntro = currentPath === '/';
 		display: flex;
 		align-items: center;
 		gap: 0.2rem;
-		padding: 4px;
+		padding: 4px 9px 4px 4px;
 		border-radius: 999px;
 		background: #ffffff;
 		box-shadow:
@@ -1265,8 +1292,15 @@ const playNavIntro = currentPath === '/';
 	}
 
 	@media (min-width: 768px) {
+		.site-nav-dock__inner {
+			gap: 0.4rem;
+			padding: 4px 4px 4px 14px;
+		}
+
 		.site-nav-dock .site-header__link {
 			display: inline-flex;
+			padding-left: 6px;
+			padding-right: 6px;
 		}
 
 		.site-nav-dock .site-header__talk {
@@ -1302,12 +1336,14 @@ const playNavIntro = currentPath === '/';
 
 	@media (min-width: 1100px) {
 		.site-nav-dock__inner {
-			gap: 0.35rem;
-			padding: 4px;
+			gap: 0.55rem;
+			padding: 4px 4px 4px 14px;
 		}
 
 		.site-nav-dock .site-header__link {
 			font-size: 0.84rem;
+			padding-left: 8px;
+			padding-right: 8px;
 		}
 
 		.site-nav-dock .site-header__talk {
@@ -1332,7 +1368,7 @@ const playNavIntro = currentPath === '/';
 		navigateMobileNavToHash,
 		setMobileNavOpen,
 	} from '../scripts/mobileNavPanel.ts';
-	import { formatPanamaClock } from '../scripts/initHeroTime.ts';
+	import { initNavTimeScramble } from '../scripts/initNavTimeScramble.ts';
 	import { initLogoShake } from '../scripts/initLogoShake.ts';
 	import { initPressFeedback } from '../scripts/initPressFeedback.ts';
 	import { onScrollFrame } from '../scripts/scrollFrame.ts';
@@ -1341,7 +1377,6 @@ const playNavIntro = currentPath === '/';
 	type MobileNavWindow = Window &
 		typeof globalThis & {
 			__mobileNavBound?: boolean;
-			__navTimeInterval?: number;
 			__navDockCleanup?: () => void;
 		};
 
@@ -1378,23 +1413,6 @@ const playNavIntro = currentPath === '/';
 		window.addEventListener('keydown', (event) => {
 			if (event.key === 'Escape') setMobileNavOpen(false, navLabels());
 		});
-	}
-
-	function initNavTime() {
-		const navWindow = window as MobileNavWindow;
-		const nodes = document.querySelectorAll<HTMLElement>('[data-nav-time]');
-		if (!nodes.length) return;
-
-		const tick = () => {
-			const label = formatPanamaClock();
-			nodes.forEach((node) => {
-				node.textContent = label;
-			});
-		};
-
-		tick();
-		window.clearInterval(navWindow.__navTimeInterval);
-		navWindow.__navTimeInterval = window.setInterval(tick, 1000);
 	}
 
 	function revealHeader() {
@@ -1474,7 +1492,7 @@ const playNavIntro = currentPath === '/';
 		};
 	}
 
-	const NAV_INTRO_STAGGER_MS = 180;
+	const NAV_INTRO_STAGGER_MS = 100;
 	let navIntroRunId = 0;
 
 	function waitMs(ms: number) {
@@ -1553,7 +1571,7 @@ const playNavIntro = currentPath === '/';
 		initMobileNav();
 		initHeaderIntroReveal();
 		initNavIntro();
-		initNavTime();
+		initNavTimeScramble();
 		initNavDock();
 		initPressFeedback();
 		initLogoShake();

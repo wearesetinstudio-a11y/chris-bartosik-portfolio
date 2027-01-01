@@ -91,7 +91,8 @@ function placeFromPortrait(state: StickerState, portrait: HTMLElement) {
 	const pose = getPoses()[state.id];
 	const rect = portrait.getBoundingClientRect();
 	const scroll = pageScroll();
-	const width = Math.max(26, pose.w * rect.width - STICKER_SIZE_SHRINK_PX);
+	const sizeAdjust = state.id === 'figma' && !isMobileHero() ? 10 : 0;
+	const width = Math.max(26, pose.w * rect.width - STICKER_SIZE_SHRINK_PX + sizeAdjust);
 
 	state.el.style.width = `${width.toFixed(2)}px`;
 	state.el.style.setProperty('--sticker-rotate', `${pose.rotate}deg`);

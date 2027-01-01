@@ -1,8 +1,82 @@
-<svg width="48" height="67" viewBox="0 0 48 67" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M4 4L43.97 4V23.6667H23.97L4 4ZM4 23.6667H24L44 43.3333H24V63L4 43.3333V23.6667Z" fill="black"/>
-<mask id="stroke0_2279_63530" maskUnits="userSpaceOnUse" x="-1" y="0" width="50" height="68" fill="black">
-<rect fill="white" x="-1" width="50" height="68"/>
-<path d="M4 4L43.97 4V23.6667H23.97L4 4ZM4 23.6667H24L44 43.3333H24V63L4 43.3333V23.6667Z"/>
+<svg width="50" height="69" viewBox="0 0 50 69" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_n_2309_61037)">
+<use xlink:href="#stroke0_2309_61037" fill="url(#paint0_linear_2309_61037)"/>
+<use xlink:href="#stroke0_2309_61037" fill="url(#paint1_linear_2309_61037)" style="mix-blend-mode:exclusion"/>
+<use xlink:href="#stroke0_2309_61037" fill="url(#paint2_linear_2309_61037)" style="mix-blend-mode:screen"/>
+<mask id="stroke1_2309_61037" maskUnits="userSpaceOnUse" x="0" y="1" width="50" height="68" fill="black">
+<rect fill="white" y="1" width="50" height="68"/>
+<path d="M5 5L44.97 5V24.6667H24.97L5 5ZM5 24.6667H25L45 44.3333H25V64L5 44.3333V24.6667Z"/>
 </mask>
-<path d="M4 4L43.97 4V23.6667H23.97L4 4ZM4 23.6667H24L44 43.3333H24V63L4 43.3333V23.6667Z" stroke-width="8" stroke-linejoin="round" stroke="white" mask="url(#stroke0_2279_63530)"/>
+<path d="M5 5L44.97 5V24.6667H24.97L5 5ZM5 24.6667H25L45 44.3333H25V64L5 44.3333V24.6667Z" stroke-width="8" stroke-linejoin="round" stroke="white" mask="url(#stroke1_2309_61037)"/>
+</g>
+<g filter="url(#filter1_n_2309_61037)">
+<path d="M5 5L44.97 5V24.6667H24.97L5 5ZM5 24.6667H25L45 44.3333H25V64L5 44.3333V24.6667Z" stroke-width="2" stroke-linejoin="round" stroke="#2F2F2F"/>
+</g>
+<defs>
+<filter id="filter0_n_2309_61037" x="1" y="1" width="48" height="67" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="5 5" stitchTiles="stitch" numOctaves="3" result="noise" seed="6139" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.08)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_2309_61037">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<filter id="filter1_n_2309_61037" x="4" y="4" width="42" height="61" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="5 5" stitchTiles="stitch" numOctaves="3" result="noise" seed="6139" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(0, 0, 0, 0.25)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect1_noise_2309_61037">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_2309_61037" x1="14.316" y1="-48.2345" x2="13.0749" y2="98.8544" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2AD0CA"/>
+<stop offset="0.229167" stop-color="#E1F664"/>
+<stop offset="0.46875" stop-color="#FEB0FE"/>
+<stop offset="0.682292" stop-color="#ABB3FC"/>
+<stop offset="0.875" stop-color="#5DF7A4"/>
+<stop offset="1" stop-color="#58C4F6"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2309_61037" x1="24.845" y1="-20.0897" x2="26.2156" y2="89.0975" gradientUnits="userSpaceOnUse">
+<stop offset="0.000690214" stop-color="white"/>
+<stop offset="0.140625"/>
+<stop offset="0.144348"/>
+<stop offset="0.244792" stop-color="white"/>
+<stop offset="0.395833"/>
+<stop offset="0.546875" stop-color="white"/>
+<stop offset="0.713542"/>
+<stop offset="0.833333" stop-color="white"/>
+<stop offset="0.931117"/>
+<stop offset="0.931504"/>
+</linearGradient>
+<linearGradient id="paint2_linear_2309_61037" x1="24.845" y1="-24.2713" x2="24.845" y2="89.5616" gradientUnits="userSpaceOnUse">
+<stop offset="0.000690214" stop-color="white"/>
+<stop offset="0.140625"/>
+<stop offset="0.144348"/>
+<stop offset="0.244792" stop-color="white"/>
+<stop offset="0.395833"/>
+<stop offset="0.546875" stop-color="white"/>
+<stop offset="0.713542"/>
+<stop offset="0.833333" stop-color="white"/>
+<stop offset="0.931117"/>
+<stop offset="0.931504"/>
+</linearGradient>
+<path id="stroke0_2309_61037" d="M5 5L44.97 5V24.6667H24.97L5 5ZM5 24.6667H25L45 44.3333H25V64L5 44.3333V24.6667Z"/>
+</defs>
 </svg>

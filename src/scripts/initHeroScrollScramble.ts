@@ -3,8 +3,8 @@ const SCRAMBLE_MS = 980;
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 const SCRAMBLE_LABELS = [
-	{ selector: '[data-hero-scroll-text]', phrases: ['SCROLL DOWN', 'INTO THE PIXELS'] },
-	{ selector: '[data-hero-grab-text]', phrases: ['GRAB STICKER', 'FROM MY TOOL KIT'] },
+	{ selector: '[data-hero-scroll-text]', phrases: ['SCROLL DOWN', 'GRAB STICKER'] },
+	{ selector: '[data-hero-grab-text]', phrases: ['INTO THE PIXELS', 'MY TECH STACK'] },
 ] as const;
 
 let cleanupHeroScrollScramble: (() => void) | null = null;

@@ -3,7 +3,7 @@ import { hasCompletedIntro } from './introState.ts';
 /** Keep in sync with --hero-duration in HeroSection.astro */
 const HERO_DURATION_MS = 600;
 /** Gap between intro sequence groups */
-const HERO_STAGGER_MS = 180;
+const HERO_STAGGER_MS = 100;
 /** Gap between consecutive skill / pillar links */
 const HERO_PILLAR_STAGGER_MS = 70;
 const HAND_WAVE_INTERVAL_MS = 3000;
@@ -37,7 +37,7 @@ function getFollowItems(hero: HTMLElement) {
 	);
 	const taglines = items.filter((item) => item.hasAttribute('data-hero-tagline-line'));
 	const rest = items.filter((item) => !signs.includes(item) && !taglines.includes(item));
-	return [...rest, ...signs, ...taglines];
+	return [...rest, ...taglines, ...signs];
 }
 
 function isMobileHero() {
@@ -187,7 +187,7 @@ async function runFollowSequence(hero: HTMLElement, isActive: () => boolean) {
 		const item = followItems[i];
 		if (
 			!photoRevealed &&
-			(item.classList.contains('hero-scroll') || item.hasAttribute('data-hero-tagline-line'))
+			item.classList.contains('hero-scroll')
 		) {
 			revealHeroPhoto(hero);
 			photoRevealed = true;

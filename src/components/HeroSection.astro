@@ -46,15 +46,19 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 									<a href={item.href} class="hero-mobile-nav__link">
 										<span class="hero-mobile-follow-clip">
 											<span class="hero-mobile-follow-inner" data-hero-follow-item>
-												<span class="hero-mobile-nav__bracket hero-mobile-nav__bracket--open" aria-hidden="true">[</span>
-												<span class="hero-mobile-nav__label">
-													<span class="hero-mobile-nav__roll">
-														<span data-i18n={item.i18nKey}>{item.label}</span>
-														<span data-i18n={item.i18nKey} aria-hidden="true">{item.label}</span>
+												<span class="hero-mobile-nav__copy">
+													<span class="hero-mobile-nav__bracket hero-mobile-nav__bracket--open" aria-hidden="true">[</span>
+													<span class="hero-mobile-nav__label">
+														<span class="hero-mobile-nav__roll">
+															<span data-i18n={item.i18nKey}>{item.label}</span>
+															<span data-i18n={item.i18nKey} aria-hidden="true">{item.label}</span>
+														</span>
 													</span>
 												</span>
-												<img src={arrowSrc} alt="" width="14" height="14" class="hero-mobile-nav__arrow" aria-hidden="true" />
-												<span class="hero-mobile-nav__bracket hero-mobile-nav__bracket--close" aria-hidden="true">]</span>
+												<span class="hero-mobile-nav__end">
+													<img src={arrowSrc} alt="" width="14" height="14" class="hero-mobile-nav__arrow" aria-hidden="true" />
+													<span class="hero-mobile-nav__bracket hero-mobile-nav__bracket--close" aria-hidden="true">]</span>
+												</span>
 											</span>
 										</span>
 									</a>
@@ -78,6 +82,18 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 							</span>
 						</a>
 					</div>
+				<p class="hero-tagline" data-cursor-label="business-first">
+					<span class="hero-tagline__clip">
+						<span class="hero-tagline__line" data-hero-follow-item data-hero-tagline-line>
+							<span data-i18n="hero.taglineLine1">{t('hero.taglineLine1', 'en')}</span>
+						</span>
+					</span>
+					<span class="hero-tagline__clip">
+						<span class="hero-tagline__line" data-hero-follow-item data-hero-tagline-line>
+							<span data-i18n="hero.taglineLine2">{t('hero.taglineLine2', 'en')}</span>
+						</span>
+					</span>
+				</p>
 				</div>
 
 				<div class="hero-portrait" data-hero-photo data-hero-intro-group="name" data-cursor-label="IT'S ME!">
@@ -91,19 +107,6 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 						draggable="false"
 					/>
 				</div>
-
-				<p class="hero-tagline" data-cursor-label="business-first">
-					<span class="hero-tagline__clip">
-						<span class="hero-tagline__line" data-hero-follow-item data-hero-tagline-line>
-							<span data-i18n="hero.taglineLine1">{t('hero.taglineLine1', 'en')}</span>
-						</span>
-					</span>
-					<span class="hero-tagline__clip">
-						<span class="hero-tagline__line" data-hero-follow-item data-hero-tagline-line>
-							<span data-i18n="hero.taglineLine2">{t('hero.taglineLine2', 'en')}</span>
-						</span>
-					</span>
-				</p>
 			</div>
 		</div>
 
@@ -328,7 +331,7 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 	.hero-tagline {
 		position: absolute;
 		top: 0;
-		right: calc(clamp(166.5px, 23.625vw, 382.5px) + clamp(1.5rem, 4vw, 4.25rem));
+		right: clamp(1.5rem, 4vw, 4.25rem);
 		z-index: 2;
 		display: flex;
 		flex-direction: column;
@@ -570,7 +573,7 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 		.hero-copy {
 			display: flex;
 			flex-direction: column;
-			font-size: 3rem;
+			font-size: 3.2rem;
 		}
 
 		.hero-line--name,
@@ -592,15 +595,14 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 		}
 
 		.hero-portrait {
-			order: 2;
+			order: 3;
 		}
 
 		.hero-tagline {
 			position: static;
-			order: 4;
 			align-items: center;
 			height: auto;
-			margin: calc(1.5rem + 20px) auto 0;
+			margin: 1.5rem auto 0;
 			max-width: 16rem;
 			text-align: center;
 		}
@@ -610,17 +612,15 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			flex-direction: column;
 			align-items: center;
 			gap: 1.5rem;
-			margin-top: 2rem;
+			margin-top: 1.5rem;
 		}
 
 		.hero-mobile-nav {
 			display: flex;
-			flex-wrap: nowrap;
-			justify-content: space-between;
-			align-items: center;
+			flex-direction: column;
 			width: 100%;
-			gap: 0;
-			padding-block: 10px;
+			gap: 6px;
+			padding-block: 0;
 		}
 
 		.hero-mobile-follow-clip {
@@ -636,10 +636,10 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 		}
 
 		.hero-mobile-nav__link {
-			display: inline-flex;
-			align-items: center;
+			display: block;
+			width: 100%;
 			color: #151515;
-			font-size: clamp(0.68rem, 3.55vw, 0.875rem);
+			font-size: 0.875rem;
 			font-weight: 600;
 			letter-spacing: 0.03em;
 			line-height: 1;
@@ -650,7 +650,27 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			-webkit-tap-highlight-color: transparent;
 		}
 
+		.hero-mobile-nav__link .hero-mobile-follow-clip {
+			display: block;
+			width: 100%;
+		}
+
 		.hero-mobile-nav__link .hero-mobile-follow-inner {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.75rem;
+			box-sizing: border-box;
+			width: 100%;
+			min-height: 44px;
+			padding: 10px 12px;
+			background: #EDEDED;
+		}
+
+		.hero-mobile-nav__copy,
+		.hero-mobile-nav__end {
+			display: inline-flex;
+			align-items: center;
 			gap: 0.3em;
 		}
 
@@ -824,21 +844,23 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 		}
 
 		.hero-portrait {
+			position: relative;
 			width: 100%;
 			height: auto;
 			aspect-ratio: 382.5 / 450;
-			margin: 2.25rem 0 0;
+			margin: 10px 0 0;
 		}
 
 		.hero-signs {
-			position: static;
-			order: 3;
+			position: relative;
+			order: 2;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			gap: 1rem;
+			box-sizing: border-box;
 			width: 100%;
-			margin-top: calc(1.5rem - 10px);
+			margin-top: 2.25rem;
 			pointer-events: auto;
 		}
 
