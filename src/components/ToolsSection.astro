@@ -157,13 +157,13 @@ const phrases = [t('tools.phrase1', 'en'), t('tools.phrase2', 'en'), t('tools.ph
 
 	.tools-section__label {
 		display: flex;
-		align-items: baseline;
-		gap: 0.45em;
+		align-items: center;
+		gap: 0.85em;
 		margin: 0;
-		font-size: 0.78rem;
-		font-weight: 600;
-		line-height: 1.28;
-		letter-spacing: 0.12em;
+		font-size: 0.72rem;
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: rgba(255, 255, 255, 0.55);
 		white-space: nowrap;
@@ -300,12 +300,6 @@ const phrases = [t('tools.phrase1', 'en'), t('tools.phrase2', 'en'), t('tools.ph
 			gap: 0.75rem;
 		}
 
-		.tools-section__label {
-			font-size: 0.68rem;
-			font-weight: 500;
-			letter-spacing: 0.1em;
-		}
-
 		.tools-section__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -316,8 +310,8 @@ const phrases = [t('tools.phrase1', 'en'), t('tools.phrase2', 'en'), t('tools.ph
 		}
 
 		.tools-section__logo {
-			max-width: 72%;
-			max-height: calc(var(--logo-height, 34px) * 0.86);
+			max-width: 79.2%;
+			max-height: calc(var(--logo-height, 34px) * 0.946);
 		}
 
 		.tools-section__description {
@@ -326,10 +320,9 @@ const phrases = [t('tools.phrase1', 'en'), t('tools.phrase2', 'en'), t('tools.ph
 		}
 	}
 
-	@media (max-width: 380px) {
+	@media (min-width: 1100px) {
 		.tools-section__label {
-			font-size: 0.58rem;
-			letter-spacing: 0.06em;
+			font-size: 0.78rem;
 		}
 	}
 </style>
