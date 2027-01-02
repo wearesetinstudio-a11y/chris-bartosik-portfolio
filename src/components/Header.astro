@@ -2,6 +2,7 @@
 import { t } from '../utils/i18n.ts';
 import { withPublicAssetVersion } from '../utils/withPublicAssetVersion';
 import { formatPanamaClock } from '../scripts/initHeroTime.ts';
+import HoloLogo from './HoloLogo.astro';
 
 interface Props {
 	projectCount?: number;
@@ -36,7 +37,6 @@ const nav = [
 	{ href: '/cases', label: t('nav.articles', 'en'), i18nKey: 'nav.articles', cursorLabel: 'Problems I solved' },
 ];
 
-const logoLetters = ['c', 'h', 'r', 'i', 's'] as const;
 const arrowSrc = withPublicAssetVersion('/icons/arrow.svg');
 const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 const panamaTime = formatPanamaClock();
@@ -59,18 +59,7 @@ const playNavIntro = currentPath === '/';
 	<span class="site-header__reveal">
 		<span class="site-header__reveal-inner">
 			<span class="site-header__logo" aria-hidden="true">
-				{
-					logoLetters.map((letter) => (
-						<img
-							src={withPublicAssetVersion(`/logos/${letter}.svg`)}
-							alt=""
-							width="24"
-							height="24"
-							class="site-header__logo-letter"
-							decoding="async"
-						/>
-					))
-				}
+				<HoloLogo size="header" class="site-header__logo-img" />
 			</span>
 		</span>
 	</span>
@@ -413,7 +402,7 @@ const playNavIntro = currentPath === '/';
 	.site-header__logo-spacer {
 		display: block;
 		width: 100px;
-		height: 20px;
+		height: 23px;
 		justify-self: start;
 	}
 
@@ -424,14 +413,21 @@ const playNavIntro = currentPath === '/';
 	.site-header__logo {
 		display: flex;
 		align-items: center;
-		gap: 0;
+		background: transparent;
 	}
 
-	.site-header__logo-letter {
+	.site-header__logo-img {
 		display: block;
-		width: 20px;
-		height: 20px;
-		will-change: transform;
+		width: auto;
+		height: 23px;
+		background: transparent;
+	}
+
+	.site-header__logo-img .holo-logo__stage,
+	.site-header__logo-img .holo-logo__svg {
+		display: block;
+		width: auto;
+		height: 23px;
 	}
 
 	.site-header__reveal {
@@ -819,6 +815,17 @@ const playNavIntro = currentPath === '/';
 
 		.site-header__logo-link {
 			height: 96px;
+		}
+
+		.site-header__logo-spacer {
+			width: 143px;
+			height: 33px;
+		}
+
+		.site-header__logo-img,
+		.site-header__logo-img .holo-logo__stage,
+		.site-header__logo-img .holo-logo__svg {
+			height: 33px;
 		}
 
 		.site-header__nav {
@@ -1369,7 +1376,6 @@ const playNavIntro = currentPath === '/';
 		setMobileNavOpen,
 	} from '../scripts/mobileNavPanel.ts';
 	import { initNavTimeScramble } from '../scripts/initNavTimeScramble.ts';
-	import { initLogoShake } from '../scripts/initLogoShake.ts';
 	import { initPressFeedback } from '../scripts/initPressFeedback.ts';
 	import { onScrollFrame } from '../scripts/scrollFrame.ts';
 	import { t } from '../utils/i18n.ts';
@@ -1574,7 +1580,6 @@ const playNavIntro = currentPath === '/';
 		initNavTimeScramble();
 		initNavDock();
 		initPressFeedback();
-		initLogoShake();
 	}
 
 	initHeader();

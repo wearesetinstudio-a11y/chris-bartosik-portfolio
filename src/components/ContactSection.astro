@@ -58,13 +58,6 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 								</span>
 							</span>
 						</span>
-						<span
-							class="contact-email-cta__hand"
-							data-contact-cta-hand
-							aria-hidden="true"
-						>
-							<img src="/chris-hand-logo.svg" alt="" width="28" height="30" />
-						</span>
 					</span>
 				</button>
 			</div>
@@ -176,7 +169,7 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 		z-index: 10;
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-start;
 		gap: 1rem;
 		width: 100%;
 		line-height: 1;
@@ -203,11 +196,8 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 		white-space: nowrap;
 	}
 
-	.contact-email-cta__label-line,
-	.contact-email-cta__hand img {
-		transition:
-			color 0.35s ease,
-			filter 0.35s ease;
+	.contact-email-cta__label-line {
+		transition: color 0.35s ease;
 	}
 
 	.contact-email-cta__label-line--default {
@@ -226,61 +216,9 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 			transform: translateY(-50%);
 		}
 
-		.contact-email-cta:hover .contact-email-cta__hand,
-		.contact-email-cta:focus-visible .contact-email-cta__hand,
-		.contact-email-cta.is-pixel-hover .contact-email-cta__hand {
-			animation: contact-cta-hand-wave 0.95s cubic-bezier(0.45, 0, 0.2, 1) 0.12s infinite;
-		}
-
 		.contact-social__link:hover .contact-social__arrow,
 		.contact-social__link:focus-visible .contact-social__arrow {
 			transform: translateX(-6px) rotate(45deg);
-		}
-	}
-
-	@media (hover: none), (pointer: coarse) {
-		.contact-email-cta.is-pressed .contact-email-cta__hand {
-			animation: contact-cta-hand-wave 0.95s cubic-bezier(0.45, 0, 0.2, 1) 0.12s infinite;
-		}
-	}
-
-	.contact-email-cta__hand {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 1.65rem;
-		height: 1.65rem;
-		flex-shrink: 0;
-		transform-origin: 50% 100%;
-	}
-
-	.contact-email-cta__hand img {
-		display: block;
-		width: 100%;
-		height: auto;
-		filter: brightness(0) invert(1);
-	}
-
-	.contact-email-cta__hand.is-waving {
-		animation: contact-cta-hand-wave 0.95s cubic-bezier(0.45, 0, 0.2, 1) 0.12s 1;
-	}
-
-	@keyframes contact-cta-hand-wave {
-		0%,
-		100% {
-			transform: translateY(0) rotate(0deg);
-		}
-		18% {
-			transform: translateY(0) rotate(18deg);
-		}
-		38% {
-			transform: translateY(0) rotate(-10deg);
-		}
-		58% {
-			transform: translateY(0) rotate(14deg);
-		}
-		78% {
-			transform: translateY(0) rotate(-6deg);
 		}
 	}
 
@@ -341,65 +279,13 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 	function initContactEmailButton() {
 		const section = document.getElementById('contact');
 		const button = document.getElementById('contact-email-cta');
-		const hand = button?.querySelector<HTMLElement>('[data-contact-cta-hand]');
 
 		if (!section || !button || button.dataset.emailInit === 'true') return;
 
 		button.dataset.emailInit = 'true';
 
 		const finePointer = window.matchMedia('(pointer: fine)').matches;
-
 		const MAX_MOVE = 10;
-		const HAND_WAVE_INTERVAL_MS = 3000;
-		let handWaveIntervalId: number | null = null;
-		let isButtonHovered = false;
-
-		function stopHandWaveLoop() {
-			if (handWaveIntervalId !== null) {
-				window.clearInterval(handWaveIntervalId);
-				handWaveIntervalId = null;
-			}
-		}
-
-		function playHandWave() {
-			if (!hand || isButtonHovered) return;
-
-			hand.classList.remove('is-waving');
-			void hand.offsetWidth;
-			hand.classList.add('is-waving');
-
-			const onWaveEnd = () => {
-				hand.classList.remove('is-waving');
-				hand.removeEventListener('animationend', onWaveEnd);
-			};
-
-			hand.addEventListener('animationend', onWaveEnd);
-		}
-
-		function startHandWaveLoop() {
-			if (!hand) return;
-			if (isButtonHovered || handWaveIntervalId !== null) return;
-
-			playHandWave();
-			handWaveIntervalId = window.setInterval(playHandWave, HAND_WAVE_INTERVAL_MS);
-		}
-
-		function pauseHandWaveLoop() {
-			stopHandWaveLoop();
-			hand?.classList.remove('is-waving');
-		}
-
-		function onButtonHoverStart() {
-			if (isButtonHovered) return;
-			isButtonHovered = true;
-			pauseHandWaveLoop();
-		}
-
-		function onButtonHoverEnd() {
-			if (!isButtonHovered) return;
-			isButtonHovered = false;
-			startHandWaveLoop();
-		}
 
 		function onSectionMove(event: MouseEvent) {
 			const rect = button.getBoundingClientRect();
@@ -427,17 +313,10 @@ const socialLinks: { label: string; href: string; meta?: string }[] = [
 			button.style.transform = 'translate3d(0, 0, 0) scale(1)';
 		}
 
-		button.addEventListener('focus', onButtonHoverStart);
-		button.addEventListener('blur', onButtonHoverEnd);
-
 		if (finePointer) {
-			button.addEventListener('mouseenter', onButtonHoverStart);
-			button.addEventListener('mouseleave', onButtonHoverEnd);
 			section.addEventListener('mousemove', onSectionMove, { passive: true });
 			section.addEventListener('mouseleave', onSectionLeave, { passive: true });
 		}
-
-		startHandWaveLoop();
 	}
 
 	function bootContactSection() {

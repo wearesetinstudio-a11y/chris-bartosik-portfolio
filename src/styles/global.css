@@ -84,10 +84,6 @@
 		color: #f5f5f5;
 	}
 
-	.contact-email-cta.is-pressed .contact-email-cta__hand img {
-		filter: brightness(0) invert(1);
-	}
-
 	.contact-social__link.is-pressed {
 		border-color: #ffffff;
 	}
@@ -102,10 +98,6 @@
 
 	.contact-email-cta.is-hovering:not(.is-pressed) .contact-email-cta__label-line--default {
 		color: #f5f5f5;
-	}
-
-	.contact-email-cta.is-hovering:not(.is-pressed) .contact-email-cta__hand img {
-		filter: brightness(0) invert(1);
 	}
 }
 
@@ -448,108 +440,43 @@ body.intro-active {
 }
 
 .logo-mark {
-	display: inline-flex;
-	align-items: flex-end;
-	line-height: 0;
-	user-select: none;
-	-webkit-user-select: none;
-}
-
-.logo-mark__name,
-.logo-mark__hand {
-	display: block;
+	display: inline-block;
 	width: auto;
+	height: auto;
+	line-height: 0;
+	background: transparent;
 	user-select: none;
 	-webkit-user-select: none;
 	-webkit-user-drag: none;
 }
 
-.logo-mark__hand {
-	transform-origin: 18% 90%;
-	will-change: transform;
-}
-
-.logo-mark--intro {
-	justify-content: center;
-	gap: 0.55rem;
-}
-
-.logo-mark--intro.logo-mark--hand-only {
-	justify-content: center;
-}
-
-.logo-mark--intro.logo-mark--hand-only .logo-mark__hand {
-	height: clamp(3rem, 8vw, 4.75rem);
-}
-
-.logo-mark--intro .logo-mark__name {
-	height: clamp(2.15rem, 5.6vw, 3.35rem);
-}
-
-.logo-mark--intro .logo-mark__page {
+.logo-mark .holo-logo__svg {
 	display: block;
-	color: #ffffff;
-	font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
-	font-size: clamp(2.2rem, 5.8vw, 3.45rem);
-	font-weight: 600;
-	letter-spacing: -0.04em;
-	line-height: 0.78;
-	white-space: nowrap;
-	text-transform: none;
-}
-
-.logo-mark--intro .logo-mark__hand {
-	height: clamp(2.3rem, 6vw, 3.6rem);
-}
-
-.logo-mark .is-hidden {
-	display: none !important;
+	width: auto;
+	height: 100%;
 }
 
 .logo-mark--nav {
-	gap: 0.32rem;
-}
-
-.logo-mark--nav .logo-mark__name {
 	height: 1.5rem;
 }
 
-.logo-mark--nav .logo-mark__hand {
-	height: 1.6rem;
+.logo-mark--footer {
+	width: auto;
+	height: 33px;
+}
+
+.logo-mark--intro {
+	height: clamp(2.15rem, 5.6vw, 3.35rem);
 }
 
 @media (min-width: 768px) {
-	.logo-mark--nav .logo-mark__name {
+	.logo-mark--nav {
 		height: 1.75rem;
 	}
 
-	.logo-mark--nav .logo-mark__hand {
-		height: 1.9rem;
-	}
-}
-
-.logo-mark__hand.is-waving {
-	animation: preloader-wave 800ms ease-in-out;
-}
-
-@keyframes preloader-wave {
-	0% {
-		transform: rotate(0deg);
-	}
-	20% {
-		transform: rotate(18deg);
-	}
-	40% {
-		transform: rotate(-12deg);
-	}
-	60% {
-		transform: rotate(20deg);
-	}
-	80% {
-		transform: rotate(-10deg);
-	}
-	100% {
-		transform: rotate(0deg);
+	.logo-mark--footer {
+		width: auto;
+		height: 33px;
 	}
 }
 

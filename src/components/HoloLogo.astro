@@ -1,0 +1,369 @@
+---
+interface Props {
+	size?: 'nav' | 'intro' | 'footer' | 'header';
+	class?: string;
+	overlayTile?: boolean;
+}
+
+const { size = 'nav', class: className, overlayTile = false } = Astro.props;
+const uid = `holo-${crypto.randomUUID().slice(0, 8)}`;
+const gradientId = `${uid}-holo-gradient`;
+const pinkId = `${uid}-holo-pink`;
+const blueId = `${uid}-holo-blue`;
+const specularId = `${uid}-holo-specular`;
+const bandId = `${uid}-holo-band`;
+const sheenId = `${uid}-holo-sheen`;
+const filterId = `${uid}-grain`;
+const faceC = `${uid}-face-c`;
+const faceH = `${uid}-face-h`;
+const faceR = `${uid}-face-r`;
+const faceI = `${uid}-face-i`;
+const faceS = `${uid}-face-s`;
+---
+
+<span
+	class:list={['holo-logo', `holo-logo--${size}`, className]}
+	data-holo-logo
+	data-overlay-tile={overlayTile ? true : undefined}
+	aria-hidden="true"
+>
+	<span class="holo-logo__stage" data-holo-stage>
+		<svg
+			class="holo-logo__svg"
+			width="301"
+			height="69"
+			viewBox="0 0 301 69"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+		>
+			<defs>
+				<linearGradient
+					id={gradientId}
+					data-holo-gradient
+					x1="16.18"
+					y1="-44.63"
+					x2="15.28"
+					y2="92.5"
+					gradientUnits="userSpaceOnUse"
+				>
+					<stop offset="0%" stop-color="#5a6375"></stop>
+					<stop offset="14%" stop-color="#c4a8cc" data-holo-pink-stop></stop>
+					<stop offset="28%" stop-color="#b3a0c0"></stop>
+					<stop offset="40%" stop-color="#c5ccd4"></stop>
+					<stop offset="50%" stop-color="#e2e6eb" data-holo-hot></stop>
+					<stop offset="60%" stop-color="#c5ccd4"></stop>
+					<stop offset="74%" stop-color="#9aafc8" data-holo-blue-stop></stop>
+					<stop offset="88%" stop-color="#b0bfd0"></stop>
+					<stop offset="100%" stop-color="#5a6375"></stop>
+				</linearGradient>
+				<radialGradient
+					id={pinkId}
+					data-holo-pink
+					cx="36%"
+					cy="28%"
+					r="42%"
+					fx="34%"
+					fy="24%"
+				>
+					<stop offset="0%" stop-color="#c4a8cc" stop-opacity="0.42"></stop>
+					<stop offset="46%" stop-color="#b3a0c0" stop-opacity="0.22"></stop>
+					<stop offset="100%" stop-color="#b3a0c0" stop-opacity="0"></stop>
+				</radialGradient>
+				<radialGradient
+					id={blueId}
+					data-holo-blue
+					cx="68%"
+					cy="74%"
+					r="46%"
+					fx="70%"
+					fy="78%"
+				>
+					<stop offset="0%" stop-color="#9aafc8" stop-opacity="0.4"></stop>
+					<stop offset="48%" stop-color="#b0bfd0" stop-opacity="0.2"></stop>
+					<stop offset="100%" stop-color="#b0bfd0" stop-opacity="0"></stop>
+				</radialGradient>
+				<linearGradient
+					id={specularId}
+					data-holo-specular
+					x1="147.56"
+					y1="-26.3"
+					x2="147.77"
+					y2="88.17"
+					gradientUnits="userSpaceOnUse"
+				>
+					<stop offset="0%" stop-color="#ffffff" stop-opacity="0.38"></stop>
+					<stop offset="14.0625%"></stop>
+					<stop offset="14.4348%"></stop>
+					<stop offset="24.4792%" stop-color="#ffffff" stop-opacity="0.38"></stop>
+					<stop offset="39.5833%"></stop>
+					<stop offset="54.6875%" stop-color="#ffffff" stop-opacity="0.38"></stop>
+					<stop offset="71.3542%"></stop>
+					<stop offset="83.3333%" stop-color="#ffffff" stop-opacity="0.38"></stop>
+					<stop offset="93.1117%"></stop>
+					<stop offset="93.1504%"></stop>
+				</linearGradient>
+				<linearGradient
+					id={bandId}
+					data-holo-band
+					x1="147.56"
+					y1="-30.68"
+					x2="147.56"
+					y2="88.64"
+					gradientUnits="userSpaceOnUse"
+				>
+					<stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"></stop>
+					<stop offset="14.0625%"></stop>
+					<stop offset="14.4348%"></stop>
+					<stop offset="24.4792%" stop-color="#ffffff" stop-opacity="0.32"></stop>
+					<stop offset="39.5833%"></stop>
+					<stop offset="54.6875%" stop-color="#ffffff" stop-opacity="0.32"></stop>
+					<stop offset="71.3542%"></stop>
+					<stop offset="83.3333%" stop-color="#ffffff" stop-opacity="0.32"></stop>
+					<stop offset="93.1117%"></stop>
+					<stop offset="93.1504%"></stop>
+				</linearGradient>
+				<radialGradient
+					id={sheenId}
+					data-holo-sheen
+					cx="50%"
+					cy="38%"
+					r="36%"
+					fx="48%"
+					fy="32%"
+				>
+					<stop offset="0%" stop-color="#f2f5f8" stop-opacity="0.36"></stop>
+					<stop offset="28%" stop-color="#ffffff" stop-opacity="0.14"></stop>
+					<stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+				</radialGradient>
+				<filter
+					id={filterId}
+					x="-2"
+					y="-2"
+					width="305"
+					height="73"
+					filterUnits="userSpaceOnUse"
+					color-interpolation-filters="sRGB"
+				>
+					<feTurbulence type="fractalNoise" baseFrequency="5 5" numOctaves="2" seed="6139" result="noise"
+					></feTurbulence>
+					<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise"></feColorMatrix>
+					<feComponentTransfer in="alphaNoise" result="softNoise">
+						<feFuncA type="table" tableValues="0 0.1"></feFuncA>
+					</feComponentTransfer>
+					<feComposite in="softNoise" in2="SourceGraphic" operator="in" result="clippedNoise"></feComposite>
+					<feFlood flood-color="#8f98a6" flood-opacity="0.1" result="grainColor"></feFlood>
+					<feComposite in="grainColor" in2="clippedNoise" operator="in" result="grain"></feComposite>
+					<feMerge>
+						<feMergeNode in="SourceGraphic"></feMergeNode>
+						<feMergeNode in="grain"></feMergeNode>
+					</feMerge>
+				</filter>
+				<path id={faceC} d="M74.806 15.64H47.0015L29.3844 46.2043H57.1889L48.1741 61.8443H0L35.6468 0H83.8209L74.806 15.64Z"
+				></path>
+				<path id={faceH} d="M96.6403 23.1022H114.973L128.289 0H148.659L113.012 61.8443H92.6422L105.958 38.7421H87.6256L74.3095 61.8443H53.9399L89.5867 0H109.956L96.6403 23.1022Z"
+				></path>
+				<path
+					id={faceR}
+					d="M208.158 8.75275L192.499 35.011L183.969 38.6527L186.643 46.3832L177.731 61.8443H157.362L164.584 48.7599L162.639 43.8532H149.399L139.029 61.8443H118.659L154.306 0L204.67 9.98261e-05L208.158 8.75275ZM158.414 28.2133H176.746L183.993 15.64H165.661L158.414 28.2133Z"
+					fill-rule="evenodd"
+					clip-rule="evenodd"></path>
+				<path id={faceI} d="M203.502 61.8443H183.132L218.779 0H239.149L203.502 61.8443Z"></path>
+				<path id={faceS} d="M288.013 15.64H255.625L251.324 23.1022H283.712L261.381 61.8443H209.235L218.25 46.2043H250.332L254.633 38.7421H222.551L244.882 0H297.028L288.013 15.64Z"
+				></path>
+			</defs>
+
+			<g class="holo-logo__extrude">
+				<path d="M239.149 0L243.12 7.15404L243.118 7.15563H243.121L207.474 68.9999H187.105L187.104 69L183.131 61.8451L183.132 61.8443L218.779 0H239.149Z" fill="#333333"
+				></path>
+				<path d="M83.8207 0.000199652L83.821 9.98261e-05L87.793 7.15563L78.7782 22.7956H50.9737L37.481 46.2043H57.1889L57.1882 46.2054L61.1598 53.3599H61.1611L52.1462 68.9999H3.97217L0.000696226 61.8443H0L35.6468 0H83.8209L83.8207 0.000199652Z" fill="#333333"
+				></path>
+				<path d="M109.956 0.000199652L109.956 9.98261e-05L113.928 7.15563L104.737 23.1022H114.973L128.289 0H148.659L148.658 0.000199652L148.659 9.98261e-05L152.631 7.15563L116.984 68.9999H96.6143L92.6438 61.8443H92.6422L101.834 45.8977H91.5977L78.2817 68.9999H57.9121L53.9408 61.8446L53.9413 61.8443H53.9399L89.5867 0H109.956L109.956 0.000199652Z" fill="#333333"
+				></path>
+				<path d="M204.67 9.98261e-05L208.642 7.15563L212.13 15.9084L196.471 42.1666L187.941 45.8083L190.615 53.5388L181.703 68.9999H161.334L157.36 61.8458L157.363 61.8443H157.362L163.342 51.0088H153.371L143.001 68.9999H122.632L118.66 61.8443H118.659L154.306 0L204.67 9.98261e-05ZM166.51 28.2133H176.746L179.869 22.7956H169.633L166.51 28.2133Z" fill-rule="evenodd" clip-rule="evenodd" fill="#333333"
+				></path>
+				<path d="M296.972 0.0962324L297.061 0.0456205L300.957 7.15563H301L300.978 7.19367L300.982 7.20116L300.97 7.20824L291.985 22.7956H259.598L259.421 23.1022H283.712L283.699 23.1235L283.737 23.1023L287.658 30.2578H287.684L265.353 68.9999H213.207L209.235 61.8443H209.235L218.25 46.2043H250.332L250.509 45.8977H226.523L226.536 45.8745L222.577 38.7422L222.577 38.7421H222.551L244.882 0H297.028L296.972 0.0962324Z" fill="#333333"
+				></path>
+			</g>
+
+			<g class="holo-logo__foil" filter={`url(#${filterId})`}>
+				<use href={`#${faceC}`} fill={`url(#${gradientId})`}></use>
+				<use href={`#${faceH}`} fill={`url(#${gradientId})`}></use>
+				<use href={`#${faceR}`} fill={`url(#${gradientId})`}></use>
+				<use href={`#${faceI}`} fill={`url(#${gradientId})`}></use>
+				<use href={`#${faceS}`} fill={`url(#${gradientId})`}></use>
+
+				<use class="holo-logo__pocket" href={`#${faceC}`} fill={`url(#${pinkId})`}></use>
+				<use class="holo-logo__pocket" href={`#${faceH}`} fill={`url(#${pinkId})`}></use>
+				<use class="holo-logo__pocket" href={`#${faceR}`} fill={`url(#${pinkId})`}></use>
+				<use class="holo-logo__pocket" href={`#${faceI}`} fill={`url(#${pinkId})`}></use>
+				<use class="holo-logo__pocket" href={`#${faceS}`} fill={`url(#${pinkId})`}></use>
+
+				<use class="holo-logo__pocket" href={`#${faceC}`} fill={`url(#${blueId})`}></use>
+				<use class="holo-logo__pocket" href={`#${faceH}`} fill={`url(#${blueId})`}></use>
+				<use class="holo-logo__pocket" href={`#${faceR}`} fill={`url(#${blueId})`}></use>
+				<use class="holo-logo__pocket" href={`#${faceI}`} fill={`url(#${blueId})`}></use>
+				<use class="holo-logo__pocket" href={`#${faceS}`} fill={`url(#${blueId})`}></use>
+
+				<use class="holo-logo__band" href={`#${faceC}`} fill={`url(#${specularId})`}></use>
+				<use class="holo-logo__band" href={`#${faceH}`} fill={`url(#${specularId})`}></use>
+				<use class="holo-logo__band" href={`#${faceR}`} fill={`url(#${specularId})`}></use>
+				<use class="holo-logo__band" href={`#${faceI}`} fill={`url(#${specularId})`}></use>
+				<use class="holo-logo__band" href={`#${faceS}`} fill={`url(#${specularId})`}></use>
+
+				<use class="holo-logo__specular" href={`#${faceC}`} fill={`url(#${bandId})`}></use>
+				<use class="holo-logo__specular" href={`#${faceH}`} fill={`url(#${bandId})`}></use>
+				<use class="holo-logo__specular" href={`#${faceR}`} fill={`url(#${bandId})`}></use>
+				<use class="holo-logo__specular" href={`#${faceI}`} fill={`url(#${bandId})`}></use>
+				<use class="holo-logo__specular" href={`#${faceS}`} fill={`url(#${bandId})`}></use>
+
+				<use class="holo-logo__sheen" href={`#${faceC}`} fill={`url(#${sheenId})`}></use>
+				<use class="holo-logo__sheen" href={`#${faceH}`} fill={`url(#${sheenId})`}></use>
+				<use class="holo-logo__sheen" href={`#${faceR}`} fill={`url(#${sheenId})`}></use>
+				<use class="holo-logo__sheen" href={`#${faceI}`} fill={`url(#${sheenId})`}></use>
+				<use class="holo-logo__sheen" href={`#${faceS}`} fill={`url(#${sheenId})`}></use>
+			</g>
+
+			<g class="holo-logo__outline">
+				<path d="M74.806 15.64H47.0015L29.3844 46.2043H57.1889L48.1741 61.8443H0L35.6468 0H83.8209L74.806 15.64ZM4.23803 59.3909H46.7642L52.9509 48.6576H25.1464L45.5917 13.1866H73.3962L79.5828 2.45333H37.0566L4.23803 59.3909Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"
+				></path>
+				<path d="M96.6403 23.1022H114.973L128.289 0H148.659L113.012 61.8443H92.6422L105.958 38.7421H87.6256L74.3095 61.8443H53.9399L89.5867 0H109.956L96.6403 23.1022ZM58.178 59.3909H72.8997L86.2157 36.2888H110.196L96.8802 59.3909H111.602L144.421 2.45333H129.699L116.383 25.5555H92.4023L105.718 2.45333H90.9966L58.178 59.3909Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"
+				></path>
+				<path d="M178.156 30.6666H154.176L164.251 13.1866H188.232L178.156 30.6666ZM158.414 28.2133H176.746L183.993 15.64H165.661L158.414 28.2133Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"
+				></path>
+				<path d="M208.158 8.75275L192.499 35.011L183.969 38.6527L186.643 46.3832L177.731 61.8443H157.362L164.584 48.7599L162.639 43.8532H149.399L139.029 61.8443H118.659L154.306 0L204.67 9.98261e-05L208.158 8.75275ZM122.897 59.3909H137.619L147.989 41.3999H164.298L167.283 48.9326L161.51 59.3909H176.321L183.967 46.1266L180.911 37.2921L190.81 33.0659L205.439 8.53543L203.015 2.45333H155.716L122.897 59.3909Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"
+				></path>
+				<path d="M203.502 61.8443H183.132L218.779 0H239.149L203.502 61.8443ZM187.37 59.3909H202.092L234.911 2.45333H220.189L187.37 59.3909Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"
+				></path>
+				<path d="M288.013 15.64H255.625L251.324 23.1022H283.712L261.381 61.8443H209.235L218.25 46.2043H250.332L254.633 38.7421H222.551L244.882 0H297.028L288.013 15.64ZM226.789 36.2888H258.871L251.742 48.6576H219.66L213.473 59.3909H259.971L279.474 25.5555H247.086L254.215 13.1866H286.603L292.79 2.45333H246.292L226.789 36.2888Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"
+				></path>
+			</g>
+		</svg>
+	</span>
+</span>
+
+<style>
+	.holo-logo {
+		--mouse-x: 0;
+		--mouse-y: 0;
+		--holo-angle: 118deg;
+		--holo-pos-x: 50%;
+		--holo-pos-y: 42%;
+		--holo-hover: 0;
+		display: inline-block;
+		line-height: 0;
+		background: transparent;
+		perspective: 1000px;
+		transform-style: preserve-3d;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+
+	.holo-logo__stage {
+		display: block;
+		background: transparent;
+		transform: perspective(1000px) rotateX(calc(var(--mouse-y) * -6deg))
+			rotateY(calc(var(--mouse-x) * 8deg));
+		transform-style: preserve-3d;
+		will-change: transform;
+	}
+
+	.holo-logo__svg {
+		display: block;
+		width: auto;
+		height: 100%;
+		overflow: visible;
+		background: transparent;
+	}
+
+	.holo-logo--nav {
+		height: 1.5rem;
+	}
+
+	.holo-logo--header,
+	.holo-logo--header .holo-logo__stage,
+	.holo-logo--header .holo-logo__svg {
+		display: block;
+		width: auto;
+		height: 23px;
+	}
+
+	.holo-logo--intro {
+		height: auto;
+		width: min(280px, 72vw);
+	}
+
+	.holo-logo--intro .holo-logo__svg {
+		width: 100%;
+		height: auto;
+	}
+
+	.holo-logo--footer,
+	.holo-logo--footer .holo-logo__stage,
+	.holo-logo--footer .holo-logo__svg {
+		display: block;
+		width: auto;
+		height: 33px;
+	}
+
+	.holo-logo__extrude {
+		transform: translate(
+			calc(var(--mouse-x) * -1.4px),
+			calc(var(--mouse-y) * -0.8px)
+		);
+	}
+
+	.holo-logo__pocket {
+		mix-blend-mode: overlay;
+	}
+
+	.holo-logo__band {
+		mix-blend-mode: exclusion;
+	}
+
+	.holo-logo__specular,
+	.holo-logo__sheen {
+		mix-blend-mode: screen;
+	}
+
+	@media (max-width: 767px) {
+		.holo-logo--intro {
+			width: min(220px, 68vw);
+		}
+	}
+
+	@media (min-width: 768px) {
+		.holo-logo--nav {
+			height: 1.75rem;
+		}
+
+		.holo-logo--header,
+		.holo-logo--header .holo-logo__stage,
+		.holo-logo--header .holo-logo__svg {
+			height: 33px;
+		}
+
+		.holo-logo--footer,
+		.holo-logo--footer .holo-logo__stage,
+		.holo-logo--footer .holo-logo__svg {
+			width: auto;
+			height: 33px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.holo-logo__stage,
+		.holo-logo__extrude,
+		.holo-logo__specular {
+			transform: none;
+			filter: none;
+			will-change: auto;
+		}
+	}
+</style>
+
+<script>
+	import { initHoloLogo } from '../scripts/initHoloLogo.ts';
+
+	initHoloLogo();
+	document.addEventListener('astro:page-load', initHoloLogo);
+</script>
