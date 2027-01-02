@@ -2,51 +2,140 @@
 import { t } from '../utils/i18n.ts';
 
 const clients = [
-	{ name: 'Snacks Lovers', src: '/logos/snacks-lovers.svg', height: 48 },
-	{ name: 'Detalles', src: '/logos/detalles.svg', height: 34 },
-	{ name: 'Rios Gun Attorney', src: '/logos/trg.svg', height: 48 },
-	{ name: 'Vega Alvarado Attorney', src: '/logos/andrea-vega.svg', height: 48 },
-	{ name: 'Fiesta House', src: '/logos/fiesta-house.svg', height: 44 },
-	{ name: 'See More Logistics', src: '/logos/see-more.svg', height: 42 },
-	{ name: 'NRV Control Systems', src: '/logos/nrv.svg', height: 38 },
-	{ name: 'Mexi Munchies', src: '/logos/meximunchies.svg', height: 48 },
-	{ name: 'Epic Realty', src: '/logos/epic-realty.svg', height: 34 },
-	{ name: 'Avendin', src: '/logos/avendin.svg', height: 27 },
-	{ name: 'Agencia Panamá Pacífico', src: '/logos/agencia-panama-pacifico.svg', height: 32 },
-	{ name: 'Military Recruitment Center', src: '/logos/wcr-krakow.svg', height: 48 },
-	{ name: 'Embassy of Poland in Panama', src: '/logos/embajada-de-polonia.svg', height: 44 },
-	{ name: 'PhotoAiD', src: '/logos/photoaid.svg', height: 34 },
-	{ name: 'Arte de Baile', src: '/logos/arte.svg', height: 42 },
+	{
+		name: 'PhotoAiD',
+		description: 'Shaped PhotoAiD products over five years, from startup to global leader.',
+		src: '/logos/photoaid.svg',
+		height: 34,
+	},
+	{
+		name: 'Embassy of Poland in Panama',
+		description: 'Designed exhibition and educational materials for the Polish Embassy in Panama.',
+		src: '/logos/embajada-de-polonia.svg',
+		height: 44,
+	},
+	{
+		name: 'Agencia Panamá Pacífico',
+		description: 'Designed branding for the governing body of the Panama Pacifico economic zone.',
+		src: '/logos/agencia-panama-pacifico.svg',
+		height: 32,
+	},
+	{
+		name: 'NRV Control Systems',
+		description: 'Guided NRV audience growth and positioning for the Panamanian market.',
+		src: '/logos/nrv.svg',
+		height: 38,
+	},
+	{
+		name: 'Arte',
+		description: 'Designed the first branding and landing page for Arte de Baile.',
+		src: '/logos/arte.svg',
+		height: 42,
+	},
+	{
+		name: 'Santander',
+		description: 'Designed UX/UI landing pages in collaboration with Santander Bank.',
+		src: '/logos/santander.svg',
+		height: 28,
+	},
+	{
+		name: 'TRG (Abogada)',
+		description: 'Crafted the first identity for a local attorney in Panama.',
+		src: '/logos/trg.svg',
+		height: 48,
+	},
+	{
+		name: 'See More Logistics',
+		description: 'Led the rebrand for See More Logistics and launched its first web presence.',
+		src: '/logos/see-more.svg',
+		height: 42,
+	},
+	{
+		name: 'Fiesta House',
+		description: 'Created the first identity system for Fiesta House, a local events brand in Panama.',
+		src: '/logos/fiesta-house.svg',
+		height: 44,
+	},
+	{
+		name: 'Mexi Munchies',
+		description: 'Built the visual identity and packaging direction for Mexi Munchies, a snack brand.',
+		src: '/logos/meximunchies.svg',
+		height: 48,
+	},
+	{
+		name: 'Epic Realty',
+		description: 'Led the Epic Realty rebrand, driving +8% follower growth in the first three months.',
+		src: '/logos/epic-realty.svg',
+		height: 34,
+	},
+	{
+		name: 'Avendin',
+		description: 'Created the first identity system for Avendin, built for smart vending and hardware.',
+		src: '/logos/avendin.svg',
+		height: 27,
+	},
+	{
+		name: 'WCR Kraków',
+		description: 'Created social media visuals for the Military Recruitment Center in Krakow.',
+		src: '/logos/wcr-krakow.svg',
+		height: 48,
+	},
+	{
+		name: 'Snacks Lovers',
+		description: 'Redesigned Snacks Lovers branding, driving +124% social growth in three months.',
+		src: '/logos/snacks-lovers.svg',
+		height: 48,
+	},
+	{
+		name: 'Detalles',
+		description: 'Rebranded Detalles, lifting social media followers by 16% in the first three months.',
+		src: '/logos/detalles.svg',
+		height: 34,
+	},
+	{
+		name: 'Vega Alvarado (Abogada)',
+		description: 'Crafted the first identity for an immigration-focused attorney in Panama.',
+		src: '/logos/andrea-vega.svg',
+		height: 48,
+	},
 ];
+
+const phrases = [t('tools.phrase1', 'en'), t('tools.phrase2', 'en'), t('tools.phrase3', 'en')];
 ---
 
-<section class="tools-section" aria-label={t('tools.heading', 'en')} data-i18n-aria="tools.heading">
-	<p class="tools-section__heading">
-		<span data-i18n="tools.line1">{t('tools.line1', 'en')}</span>
-		<span data-i18n="tools.line2">{t('tools.line2', 'en')}</span>
-	</p>
+<section
+	class="tools-section"
+	aria-label={t('tools.heading', 'en')}
+	data-i18n-aria="tools.heading"
+	data-tools-phrases={JSON.stringify(phrases)}
+>
+	<div class="tools-section__labels">
+		<p class="tools-section__label">
+			<span aria-hidden="true">///</span>
+			<span data-i18n="tools.label">{t('tools.label', 'en')}</span>
+		</p>
+		<p class="tools-section__label tools-section__label--end">
+			<span class="tools-section__phrase" data-tools-phrase>{phrases[0]}</span>
+			<span aria-hidden="true">///</span>
+		</p>
+	</div>
 
-	<div class="tools-section__marquee">
-		<div class="tools-section__track">
-			{
-				[0, 1].map((copy) => (
-					<div class="tools-section__group" aria-hidden={copy === 1 ? 'true' : undefined}>
-						{clients.map((client) => (
-							<div class="tools-section__cell" data-cursor-label={client.name}>
-								<img
-									src={client.src}
-									alt={copy === 0 ? client.name : ''}
-									class="tools-section__logo"
-									style={`--logo-height: ${client.height}px`}
-									loading="lazy"
-									decoding="async"
-								/>
-							</div>
-						))}
-					</div>
-				))
-			}
-		</div>
+	<div class="tools-section__grid">
+		{
+			clients.map((client) => (
+				<button type="button" class="tools-section__cell" aria-expanded="false">
+					<img
+						src={client.src}
+						alt={client.name}
+						class="tools-section__logo"
+						style={`--logo-height: ${client.height}px`}
+						loading="lazy"
+						decoding="async"
+					/>
+					<span class="tools-section__description" aria-hidden="true">{client.description}</span>
+				</button>
+			))
+		}
 	</div>
 </section>
 
@@ -54,59 +143,74 @@ const clients = [
 	.tools-section {
 		position: relative;
 		z-index: 1;
-		overflow: hidden;
 		background-color: #151515;
-		padding: 120px 0 calc(120px + var(--pixel-seam-height));
+		padding: 120px var(--page-gutter) calc(120px + var(--pixel-seam-height));
 	}
 
-	.tools-section__heading {
+	.tools-section__labels {
 		display: flex;
-		flex-direction: column;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
 		margin: 0 0 1.25rem;
-		padding: 0 var(--page-gutter);
+	}
+
+	.tools-section__label {
+		display: flex;
+		align-items: baseline;
+		gap: 0.45em;
+		margin: 0;
 		font-size: 0.78rem;
 		font-weight: 600;
 		line-height: 1.28;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: rgba(255, 255, 255, 0.55);
+		white-space: nowrap;
 	}
 
-	.tools-section__heading span:empty {
-		display: none;
-	}
-
-	.tools-section__marquee {
-		overflow: hidden;
-		width: 100%;
-		border-top: 1px solid rgba(255, 255, 255, 0.12);
-		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-		touch-action: pan-y;
-	}
-
-	.tools-section__track {
-		display: flex;
-		width: max-content;
-		animation: tools-marquee 48s linear infinite;
-	}
-
-	.tools-section__group {
-		display: flex;
+	.tools-section__label--end {
 		flex-shrink: 0;
+		margin-left: auto;
+		justify-content: flex-end;
+		text-align: right;
+	}
+
+	.tools-section__phrase {
+		text-align: right;
+	}
+
+	.tools-section__grid {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		border-left: 1px solid rgba(255, 255, 255, 0.12);
 	}
 
 	.tools-section__cell {
+		position: relative;
 		display: flex;
-		flex-shrink: 0;
 		align-items: center;
 		justify-content: center;
 		box-sizing: border-box;
-		width: 220px;
-		height: 128px;
-		padding: 1.25rem 1.5rem;
+		min-height: 156px;
+		margin: 0;
+		padding: 1.25rem 1.1rem;
+		border: 0;
 		border-right: 1px solid rgba(255, 255, 255, 0.12);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+		background: transparent;
+		color: #ffffff;
+		cursor: pointer;
+		overflow: hidden;
 		user-select: none;
 		-webkit-user-select: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.tools-section__cell:focus-visible {
+		outline: 1px solid rgba(255, 255, 255, 0.45);
+		outline-offset: -6px;
 	}
 
 	.tools-section__logo {
@@ -116,298 +220,268 @@ const clients = [
 		max-width: 78%;
 		max-height: var(--logo-height, 34px);
 		object-fit: contain;
-		opacity: 0.42;
+		opacity: 0.88;
 		filter: brightness(0) invert(1);
 		user-select: none;
 		-webkit-user-select: none;
 		-webkit-user-drag: none;
-		transition: opacity 0.28s ease;
+		transform: translate3d(0, 0, 0);
+		transition:
+			transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 0.32s ease;
+	}
+
+	.tools-section__description {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.85rem 0.9rem;
+		color: #ffffff;
+		font-size: 0.78rem;
+		font-weight: 500;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+		text-align: center;
+		opacity: 0;
+		pointer-events: none;
+		transform: translate3d(0, 18px, 0);
+		transition:
+			transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 0.32s ease;
+	}
+
+	.tools-section__cell.is-active .tools-section__logo,
+	.tools-section__cell:focus-visible .tools-section__logo {
+		opacity: 0;
+		transform: translate3d(0, -18px, 0);
+	}
+
+	.tools-section__cell.is-active .tools-section__description,
+	.tools-section__cell:focus-visible .tools-section__description {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.tools-section__cell:hover .tools-section__logo {
+			opacity: 0;
+			transform: translate3d(0, -18px, 0);
+		}
+
+		.tools-section__cell:hover .tools-section__description {
 			opacity: 1;
-		}
-	}
-
-	.tools-section__cell.is-active .tools-section__logo {
-		opacity: 1;
-	}
-
-	@media (pointer: coarse), (max-width: 767px) {
-		.site-cursor-label.is-logo-tap {
-			display: flex !important;
-		}
-	}
-
-	@keyframes tools-marquee {
-		from {
 			transform: translate3d(0, 0, 0);
-		}
-		to {
-			transform: translate3d(-50%, 0, 0);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.tools-section__track {
-			animation: none;
+		.tools-section__logo,
+		.tools-section__description,
+		.tools-section__cell.is-active .tools-section__logo,
+		.tools-section__cell.is-active .tools-section__description,
+		.tools-section__cell:focus-visible .tools-section__logo,
+		.tools-section__cell:focus-visible .tools-section__description,
+		.tools-section__cell:hover .tools-section__logo,
+		.tools-section__cell:hover .tools-section__description {
+			transition: none;
+			transform: none;
 		}
 	}
 
 	@media (max-width: 767px) {
 		.tools-section {
-			padding: 60px 0 calc(60px + var(--pixel-seam-height));
+			padding: 60px var(--page-gutter) calc(60px + var(--pixel-seam-height));
 		}
 
-		.tools-section__heading {
+		.tools-section__labels {
 			margin-bottom: 1rem;
+			gap: 0.75rem;
+		}
+
+		.tools-section__label {
 			font-size: 0.68rem;
 			font-weight: 500;
 			letter-spacing: 0.1em;
 		}
 
+		.tools-section__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
 		.tools-section__cell {
-			width: 148px;
-			height: 96px;
-			padding: 0.9rem 1rem;
+			min-height: 140px;
+			padding: 1rem 0.85rem;
 		}
 
 		.tools-section__logo {
-			max-height: calc(var(--logo-height, 34px) * 0.72);
+			max-width: 72%;
+			max-height: calc(var(--logo-height, 34px) * 0.86);
+		}
+
+		.tools-section__description {
+			padding: 0.8rem 0.75rem;
+			font-size: 0.82rem;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.tools-section__label {
+			font-size: 0.58rem;
+			letter-spacing: 0.06em;
 		}
 	}
 </style>
 
 <script>
-	import { playScramble } from '../scripts/scrambleText.ts';
+	import { playScramble, prefersReducedMotion, SCRAMBLE_MS } from '../scripts/scrambleText.ts';
 
-	let logoMarqueeAbort: AbortController | null = null;
+	const HOLD_MS = 3000;
 
-	function initLogoMarquee() {
-		const marquee = document.querySelector<HTMLElement>('.tools-section__marquee');
-		const track = marquee?.querySelector<HTMLElement>('.tools-section__track');
-		if (!marquee || !track || marquee.dataset.marqueeReady === 'true') return;
+	let clientsAbort: AbortController | null = null;
+	let phraseCleanup: (() => void) | null = null;
 
-		marquee.dataset.marqueeReady = 'true';
-		logoMarqueeAbort?.abort();
-		logoMarqueeAbort = new AbortController();
-		const { signal } = logoMarqueeAbort;
-
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		let hovering = false;
-		let rate = 1;
-		let targetRate = 1;
-		let rateRaf = 0;
-		let labelRaf = 0;
-		let activeCell: HTMLElement | null = null;
-		let tapLabelName = '';
-		let cancelTapScramble: (() => void) | null = null;
-		let followRaf = 0;
-		let touchId: number | null = null;
-		let touchStartX = 0;
-		let touchStartY = 0;
-		let touchMoved = false;
-
-		function trackAnimation() {
-			return track.getAnimations().find((animation) => animation instanceof CSSAnimation) ?? track.getAnimations()[0];
+	function readPhrases(section: HTMLElement) {
+		try {
+			const parsed = JSON.parse(section.dataset.toolsPhrases ?? '[]');
+			return Array.isArray(parsed) ? parsed.filter((phrase) => typeof phrase === 'string' && phrase.trim()) : [];
+		} catch {
+			return [];
 		}
+	}
 
-		function applyRate() {
-			rateRaf = 0;
-			const animation = trackAnimation();
-			if (!animation) {
-				rateRaf = window.requestAnimationFrame(applyRate);
+	function initPhraseCycle(section: HTMLElement, signal: AbortSignal) {
+		phraseCleanup?.();
+		phraseCleanup = null;
+
+		const textEl = section.querySelector<HTMLElement>('[data-tools-phrase]');
+		const phrases = readPhrases(section);
+		if (!textEl || phrases.length < 2) return;
+
+		let phraseIndex = 0;
+		let holdTimer = 0;
+		let cancelScramble: (() => void) | null = null;
+		let runId = 0;
+
+		const showPhrase = (index: number) => {
+			phraseIndex = index;
+			textEl.textContent = phrases[index] ?? phrases[0] ?? '';
+		};
+
+		const stop = () => {
+			window.clearTimeout(holdTimer);
+			holdTimer = 0;
+			cancelScramble?.();
+			cancelScramble = null;
+		};
+
+		const schedule = (currentRun: number) => {
+			window.clearTimeout(holdTimer);
+			holdTimer = window.setTimeout(() => {
+				changePhrase(currentRun);
+			}, HOLD_MS);
+		};
+
+		const changePhrase = (currentRun: number) => {
+			if (currentRun !== runId) return;
+
+			const nextIndex = (phraseIndex + 1) % phrases.length;
+			const target = phrases[nextIndex] ?? phrases[0] ?? '';
+
+			if (prefersReducedMotion()) {
+				showPhrase(nextIndex);
+				schedule(currentRun);
 				return;
 			}
-			rate += (targetRate - rate) * 0.16;
-			if (Math.abs(targetRate - rate) < 0.01) rate = targetRate;
-			animation.playbackRate = rate;
-			if (rate !== targetRate) rateRaf = window.requestAnimationFrame(applyRate);
-		}
 
-		function setTargetRate(next: number) {
-			targetRate = next;
-			if (!rateRaf) rateRaf = window.requestAnimationFrame(applyRate);
-		}
+			cancelScramble = playScramble(textEl, target, undefined, SCRAMBLE_MS);
+			holdTimer = window.setTimeout(() => {
+				if (currentRun !== runId) return;
+				phraseIndex = nextIndex;
+				textEl.textContent = target;
+				cancelScramble = null;
+				schedule(currentRun);
+			}, SCRAMBLE_MS);
+		};
 
-		function refreshLabel() {
-			if (!hovering) {
-				labelRaf = 0;
-				return;
+		runId += 1;
+		showPhrase(0);
+		schedule(runId);
+
+		const cleanup = () => {
+			runId += 1;
+			stop();
+			showPhrase(0);
+		};
+
+		signal.addEventListener('abort', cleanup, { once: true });
+		phraseCleanup = cleanup;
+	}
+
+	function initClientsGrid() {
+		const section = document.querySelector<HTMLElement>('.tools-section');
+		if (!section || section.dataset.clientsReady === 'true') return;
+
+		section.dataset.clientsReady = 'true';
+		clientsAbort?.abort();
+		clientsAbort = new AbortController();
+		const { signal } = clientsAbort;
+
+		initPhraseCycle(section, signal);
+
+		const cells = [...section.querySelectorAll<HTMLButtonElement>('.tools-section__cell')];
+		let activeCell: HTMLButtonElement | null = null;
+
+		const setActive = (cell: HTMLButtonElement | null) => {
+			if (activeCell && activeCell !== cell) {
+				activeCell.classList.remove('is-active');
+				activeCell.setAttribute('aria-expanded', 'false');
 			}
-			window.dispatchEvent(new Event('site-cursor-refresh'));
-			labelRaf = window.requestAnimationFrame(refreshLabel);
-		}
-
-		function clamp(value: number, min: number, max: number) {
-			return Math.min(max, Math.max(min, value));
-		}
-
-		function placeTapLabel() {
-			const label = document.getElementById('site-cursor-label');
-			const text = label?.querySelector<HTMLElement>('.site-cursor-label__text');
-			if (!label || !text || !activeCell) return;
-
-			const name = activeCell.dataset.cursorLabel?.trim() ?? '';
-			if (!name) return;
-
-			if (name !== tapLabelName) {
-				tapLabelName = name;
-				cancelTapScramble?.();
-				cancelTapScramble = playScramble(
-					text,
-					name,
-					() => {
-						placeTapLabel();
-					},
-					490,
-				);
-			}
-			label.classList.add('is-visible', 'is-logo-tap');
-
-			const cellRect = activeCell.getBoundingClientRect();
-			const width = label.offsetWidth || 0;
-			const height = label.offsetHeight || 0;
-			const x = clamp(
-				cellRect.left + cellRect.width / 2 - width / 2,
-				12,
-				Math.max(12, window.innerWidth - width - 12),
-			);
-			const above = cellRect.top - height / 2 - 10;
-			const y = above >= 12 + height / 2 ? above : cellRect.bottom + height / 2 + 10;
-
-			label.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translateY(-50%)`;
-		}
-
-		function cellStillVisible(cell: HTMLElement) {
-			const box = marquee.getBoundingClientRect();
-			const rect = cell.getBoundingClientRect();
-			return rect.right > box.left + 4 && rect.left < box.right - 4 && rect.bottom > 0 && rect.top < window.innerHeight;
-		}
-
-		function followActiveCell() {
-			if (!activeCell) {
-				followRaf = 0;
-				return;
-			}
-			if (!cellStillVisible(activeCell)) {
-				clearActiveCell();
-				return;
-			}
-			placeTapLabel();
-			followRaf = window.requestAnimationFrame(followActiveCell);
-		}
-
-		function clearActiveCell() {
-			activeCell?.classList.remove('is-active');
-			activeCell = null;
-			if (followRaf) {
-				window.cancelAnimationFrame(followRaf);
-				followRaf = 0;
-			}
-			const label = document.getElementById('site-cursor-label');
-			label?.classList.remove('is-visible', 'is-logo-tap');
-			tapLabelName = '';
-			cancelTapScramble?.();
-			cancelTapScramble = null;
-			if (!hovering && !reduceMotion) setTargetRate(1);
-		}
-
-		function activateCell(cell: HTMLElement) {
-			if (activeCell === cell) {
-				clearActiveCell();
-				return;
-			}
-			activeCell?.classList.remove('is-active');
 			activeCell = cell;
-			cell.classList.add('is-active');
-			if (!reduceMotion) setTargetRate(0.28);
-			placeTapLabel();
-			if (!followRaf) followRaf = window.requestAnimationFrame(followActiveCell);
-		}
+			if (!activeCell) return;
+			activeCell.classList.add('is-active');
+			activeCell.setAttribute('aria-expanded', 'true');
+		};
 
-		marquee.addEventListener(
-			'pointerenter',
-			(event) => {
-				if (event.pointerType !== 'mouse') return;
-				hovering = true;
-				if (!reduceMotion) setTargetRate(0.28);
-				if (!labelRaf) labelRaf = window.requestAnimationFrame(refreshLabel);
-			},
-			{ signal },
-		);
+		const clearActive = () => {
+			if (!activeCell) return;
+			activeCell.classList.remove('is-active');
+			activeCell.setAttribute('aria-expanded', 'false');
+			activeCell = null;
+		};
 
-		marquee.addEventListener(
-			'pointerleave',
-			(event) => {
-				if (event.pointerType !== 'mouse') return;
-				hovering = false;
-				if (!activeCell && !reduceMotion) setTargetRate(1);
-			},
-			{ signal },
-		);
-
-		marquee.addEventListener(
-			'pointerdown',
-			(event) => {
-				if (event.pointerType === 'mouse') return;
-				touchId = event.pointerId;
-				touchStartX = event.clientX;
-				touchStartY = event.clientY;
-				touchMoved = false;
-			},
-			{ signal },
-		);
-
-		marquee.addEventListener(
-			'pointermove',
-			(event) => {
-				if (event.pointerId !== touchId) return;
-				if (Math.hypot(event.clientX - touchStartX, event.clientY - touchStartY) > 10) touchMoved = true;
-			},
-			{ signal },
-		);
-
-		marquee.addEventListener(
-			'pointerup',
-			(event) => {
-				if (event.pointerId !== touchId) return;
-				touchId = null;
-				if (touchMoved) return;
-				const hit = document.elementFromPoint(event.clientX, event.clientY);
-				const cell = hit instanceof Element ? hit.closest<HTMLElement>('.tools-section__cell') : null;
-				if (!cell || !marquee.contains(cell)) return;
-				activateCell(cell);
-			},
-			{ signal },
-		);
-
-		marquee.addEventListener(
-			'pointercancel',
-			(event) => {
-				if (event.pointerId !== touchId) return;
-				touchId = null;
-			},
-			{ signal },
-		);
+		cells.forEach((cell) => {
+			cell.addEventListener(
+				'click',
+				() => {
+					if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+					if (activeCell === cell) {
+						clearActive();
+						return;
+					}
+					setActive(cell);
+				},
+				{ signal },
+			);
+		});
 
 		document.addEventListener(
 			'pointerdown',
 			(event) => {
-				if (event.pointerType === 'mouse' || !activeCell) return;
-				if (event.target instanceof Node && marquee.contains(event.target)) return;
-				clearActiveCell();
+				if (!activeCell) return;
+				if (event.target instanceof Node && section.contains(event.target)) return;
+				clearActive();
 			},
 			{ signal },
 		);
 	}
 
 	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', initLogoMarquee, { once: true });
+		document.addEventListener('DOMContentLoaded', initClientsGrid, { once: true });
 	} else {
-		initLogoMarquee();
+		initClientsGrid();
 	}
 
-	document.addEventListener('astro:page-load', initLogoMarquee);
+	document.addEventListener('astro:page-load', initClientsGrid);
 </script>

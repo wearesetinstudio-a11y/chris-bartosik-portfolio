@@ -125,9 +125,11 @@ export const dictionary = {
 				'Crafting digital products and brands worldwide, helping businesses of every scale, from ambitious startups to established enterprises.',
 		},
 		tools: {
-			heading: 'Worked with',
-			line1: 'Worked with',
-			line2: '',
+			heading: 'Clients',
+			label: 'Clients',
+			phrase1: 'From across the world',
+			phrase2: 'Those big and small',
+			phrase3: 'Over the last 6 years',
 		},
 		testimonials: {
 			line1: 'They say',
