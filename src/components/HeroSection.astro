@@ -11,6 +11,20 @@ const mobileNav = [
 ];
 const arrowSrc = withPublicAssetVersion('/icons/arrow.svg');
 const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
+const heroTaglineSizerLines = [
+	t('hero.taglineLine1', 'en'),
+	t('hero.taglineLine2', 'en'),
+	'I simplify dense flows',
+	'into clear interfaces.',
+	'I align brand systems',
+	'with business goals.',
+	'I ship fast builds',
+	'that hold up in traffic.',
+	'I turn AI workflows',
+	'into production code.',
+	'I use subtle motion',
+	'to guide user focus.',
+];
 ---
 
 <section
@@ -83,14 +97,19 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 						</a>
 					</div>
 				<p class="hero-tagline" data-cursor-label="business-first">
+					{
+						heroTaglineSizerLines.map((line) => (
+							<span class="hero-tagline__sizer" aria-hidden="true">{line}</span>
+						))
+					}
 					<span class="hero-tagline__clip">
 						<span class="hero-tagline__line" data-hero-follow-item data-hero-tagline-line>
-							<span data-i18n="hero.taglineLine1">{t('hero.taglineLine1', 'en')}</span>
+							<span class="hero-tagline__text" data-hero-tagline-text="1" data-i18n="hero.taglineLine1">{t('hero.taglineLine1', 'en')}</span>
 						</span>
 					</span>
 					<span class="hero-tagline__clip">
 						<span class="hero-tagline__line" data-hero-follow-item data-hero-tagline-line>
-							<span data-i18n="hero.taglineLine2">{t('hero.taglineLine2', 'en')}</span>
+							<span class="hero-tagline__text" data-hero-tagline-text="2" data-i18n="hero.taglineLine2">{t('hero.taglineLine2', 'en')}</span>
 						</span>
 					</span>
 				</p>
@@ -336,24 +355,61 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
+		align-items: stretch;
 		height: calc(var(--hero-block-height) / 3);
 		margin: 0;
+		width: max-content;
 		max-width: 16.5rem;
 		color: #6F6F6F;
 		font-size: 1.1rem;
 		font-weight: 500;
 		line-height: 1.35;
 		letter-spacing: -0.01em;
+		text-align: left;
 		text-transform: none;
+	}
+
+	.hero-tagline__sizer {
+		display: block;
+		width: max-content;
+		height: 0;
+		overflow: hidden;
+		visibility: hidden;
+		white-space: nowrap;
+		pointer-events: none;
 	}
 
 	.hero-tagline__clip {
 		display: block;
+		width: 100%;
 		overflow: hidden;
 	}
 
 	.hero-tagline__line {
 		display: block;
+		width: 100%;
+	}
+
+	.hero-tagline__text {
+		display: block;
+		width: 100%;
+		text-align: left;
+		white-space: nowrap;
+		transition: transform var(--hero-text-duration) var(--hero-text-ease);
+	}
+
+	.hero-tagline__text.is-role-out {
+		transform: translate3d(0, -110%, 0);
+	}
+
+	.hero-tagline__text.is-role-in {
+		transition: none;
+		transform: translate3d(0, 110%, 0);
+	}
+
+	.hero-section.is-hero-intro-resetting .hero-tagline__text {
+		transition: none;
+		transform: none;
 	}
 
 	.hero-portrait {
@@ -604,6 +660,13 @@ const portraitSrc = withPublicAssetVersion('/chris-buttons.webp');
 			height: auto;
 			margin: 1.5rem auto 0;
 			max-width: 16rem;
+			text-align: center;
+		}
+
+		.hero-tagline__clip,
+		.hero-tagline__line,
+		.hero-tagline__text {
+			width: auto;
 			text-align: center;
 		}
 
